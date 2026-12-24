@@ -34,7 +34,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Chart.js -->
@@ -60,7 +60,7 @@
         }
 
         .pb-nav-safe {
-            padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
         }
 
         /* Hide scrollbars on horizontal mobile strips */
@@ -110,18 +110,19 @@
             }
         }
 
-        /* Custom checkbox styling */
+        /* Custom animated checkbox */
         .workout-check {
-            transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
 
         .workout-check:active {
-            transform: scale(0.88);
+            transform: scale(0.84);
         }
 
         .workout-check:checked {
             background-color: #059669;
             border-color: #059669;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
             background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
             background-size: 85%;
             background-position: center;
@@ -129,11 +130,13 @@
         }
 
         .angkor-gradient {
-            background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.22), transparent 45%),
-                linear-gradient(145deg, #064e3b 0%, #065f46 52%, #0f172a 100%);
+            background:
+                radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.30), transparent 42%),
+                radial-gradient(circle at 12% 90%, rgba(16, 185, 129, 0.25), transparent 45%),
+                linear-gradient(145deg, #022c22 0%, #065f46 48%, #0f172a 100%);
         }
 
-        /* Bottom Sheet Animation */
+        /* Bottom Sheet & Modal Animation */
         #info-sheet-panel {
             transform: translateY(100%);
             transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
@@ -143,13 +146,46 @@
             transform: translateY(0);
         }
 
-        #info-sheet-backdrop {
+        #info-sheet-backdrop,
+        #modal-backdrop {
             opacity: 0;
             transition: opacity 0.24s ease;
         }
 
-        #info-sheet.open #info-sheet-backdrop {
+        #info-sheet.open #info-sheet-backdrop,
+        #custom-modal.open #modal-backdrop {
             opacity: 1;
+        }
+
+        #modal-card {
+            transform: scale(0.95) translateY(8px);
+            opacity: 0;
+            transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease;
+        }
+
+        #custom-modal.open #modal-card {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Highlight pulse for Jump to Week */
+        @keyframes weekPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+
+        .week-highlight {
+            animation: weekPulse 1.4s ease-out 2;
+            border-color: #f59e0b !important;
         }
     </style>
 </head>
@@ -157,14 +193,21 @@
 <body
     class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
 
-    <!-- Sticky Glass Header (Safe-area aware for iPhone 15 Pro Dynamic Island) -->
+    <!-- Sticky Glass Header -->
     <header
         class="sticky top-0 z-40 pt-safe border-b border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl">
+        <!-- Subtle Scroll Progress Bar -->
+        <div class="w-full h-[2.5px] bg-transparent overflow-hidden">
+            <div id="scroll-progress"
+                class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-[width] duration-75"
+                style="width: 0%"></div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
             <!-- Brand -->
-            <a href="#overview" class="flex items-center gap-2.5 shrink-0">
+            <a href="#overview" class="flex items-center gap-2.5 shrink-0 group">
                 <div
-                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-900 text-amber-300 flex items-center justify-center shadow-sm shadow-emerald-900/20">
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-950 text-amber-300 flex items-center justify-center shadow-sm shadow-emerald-900/25 group-hover:scale-105 transition">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -183,6 +226,8 @@
             <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
                 <a href="#overview"
                     class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-800/60 transition">Overview</a>
+                <a href="#training-zones"
+                    class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-800/60 transition">Zones</a>
                 <a href="#pace-guide"
                     class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-800/60 transition">Pace
                     Guide</a>
@@ -204,14 +249,14 @@
                     <span id="nav-countdown">--d left</span>
                 </div>
                 <button id="theme-toggle" aria-label="Toggle dark mode"
-                    class="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 flex items-center justify-center active:scale-95 transition">
-                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2"
-                        viewBox="0 0 24 24">
+                    class="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 flex items-center justify-center active:scale-95 transition hover:border-emerald-300 dark:hover:border-emerald-700">
+                    <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
-                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2"
-                        viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
@@ -222,18 +267,30 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-nav-safe md:pb-12 space-y-10 sm:space-y-16">
 
-        <!-- 1. HERO & PROGRESS DASHBOARD -->
+        <!-- 1. HERO & BENTO PROGRESS DASHBOARD -->
         <section id="overview" class="space-y-4 sm:space-y-6">
             <div
                 class="angkor-gradient relative overflow-hidden rounded-[28px] p-5 sm:p-10 text-white shadow-xl shadow-emerald-950/15 border border-emerald-700/30">
+                <!-- Decorative subtle Angkor grid lines -->
+                <div class="absolute inset-0 opacity-[0.06] pointer-events-none"
+                    style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 32px 32px;">
+                </div>
+
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-                    <!-- Title & Subtitle -->
                     <div class="lg:col-span-7 space-y-3 sm:space-y-4">
-                        <div
-                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">
-                            <span>🏁</span>
-                            <span>Sunday, 5 December 2027</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">
+                                <span>🏁</span>
+                                <span>Sunday, 5 December 2027 • 05:30 AM</span>
+                            </div>
+                            <button type="button" onclick="jumpToCurrentWeek()"
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/30 text-[11px] font-bold text-emerald-100 backdrop-blur-sm transition active:scale-95">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                                <span id="hero-current-week-badge">Week 1 • Next Workout</span>
+                            </button>
                         </div>
+
                         <h1 class="khmer-text text-xl sm:text-4xl font-bold tracking-tight leading-snug">
                             ផែនការហ្វឹកហាត់<br>
                             <span class="text-amber-300 font-sans font-extrabold">Angkor Wat Half Marathon 2027</span>
@@ -246,45 +303,44 @@
                             <span class="text-amber-400">•</span>
                             <span class="font-bold text-white">21.1 KM</span>
                         </p>
-                        <div class="pt-1 flex items-center gap-2.5">
+                        <div class="pt-1 flex flex-wrap items-center gap-2.5">
                             <a href="#training-plan"
-                                class="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition">
+                                class="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition">
                                 <span>មើលតារាង 50 សប្ដាហ៍</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                                 </svg>
                             </a>
-                            <a href="#race-week"
+                            <a href="#training-zones"
                                 class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white border border-white/20 font-semibold text-xs sm:text-sm backdrop-blur-sm transition">
-                                Race Day
+                                Training Zones
                             </a>
                         </div>
                     </div>
 
-                    <!-- Countdown -->
-                    <div class="lg:col-span-5">
-                        <div class="rounded-2xl bg-slate-950/35 border border-white/10 backdrop-blur-md p-3.5 sm:p-5">
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="rounded-2xl bg-slate-950/40 border border-white/15 backdrop-blur-md p-3.5 sm:p-5">
                             <p
                                 class="text-[10px] font-bold uppercase tracking-widest text-amber-300/90 mb-2.5 text-center">
                                 Countdown to Race Day</p>
                             <div class="grid grid-cols-4 gap-2 text-center">
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1">
+                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/5">
                                     <div id="cd-days" class="text-xl sm:text-3xl font-extrabold tabular-nums">000</div>
                                     <div class="text-[9px] sm:text-xs text-emerald-200 uppercase tracking-wider mt-0.5">
                                         Days</div>
                                 </div>
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1">
+                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/5">
                                     <div id="cd-hours" class="text-xl sm:text-3xl font-extrabold tabular-nums">00</div>
                                     <div class="text-[9px] sm:text-xs text-emerald-200 uppercase tracking-wider mt-0.5">
                                         Hrs</div>
                                 </div>
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1">
+                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/5">
                                     <div id="cd-mins" class="text-xl sm:text-3xl font-extrabold tabular-nums">00</div>
                                     <div class="text-[9px] sm:text-xs text-emerald-200 uppercase tracking-wider mt-0.5">
                                         Min</div>
                                 </div>
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1">
+                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/5">
                                     <div id="cd-secs"
                                         class="text-xl sm:text-3xl font-extrabold tabular-nums text-amber-300">00</div>
                                     <div class="text-[9px] sm:text-xs text-emerald-200 uppercase tracking-wider mt-0.5">
@@ -292,31 +348,62 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Next Workout Mini Card -->
+                        <div id="next-workout-card"
+                            class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span
+                                    class="block text-[10px] font-bold uppercase tracking-widest text-emerald-200">Next
+                                    Workout</span>
+                                <span id="next-workout-text" class="block text-sm font-bold text-white truncate">W1
+                                    Mon • 5KM Easy</span>
+                            </div>
+                            <button type="button" onclick="completeNextWorkout()"
+                                class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white text-xs font-bold shadow-sm transition khmer-text">
+                                ✓ រួចរាល់
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Compact Stats Grid (Optimized for iPhone 15 Pro 2-col + full progress card) -->
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+            <!-- Bento Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Overall Progress Ring Card -->
                 <div
-                    class="col-span-2 md:col-span-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-                    <div class="flex items-center justify-between mb-2.5">
+                    class="col-span-2 lg:col-span-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex items-center gap-4">
+                    <div class="relative w-14 h-14 shrink-0">
+                        <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-slate-100 dark:text-slate-800" stroke="currentColor" stroke-width="3.6"
+                                fill="none"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="stat-ring-arc" class="text-emerald-500 transition-all duration-700"
+                                stroke="currentColor" stroke-width="3.6" stroke-linecap="round"
+                                stroke-dasharray="0, 100" fill="none"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="stat-percent"
+                                class="text-xs font-extrabold text-slate-900 dark:text-white tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="min-w-0 flex-1">
                         <span
-                            class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall
-                            Progress</span>
-                        <span id="stat-percent"
-                            class="text-base font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">0%</span>
+                            class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall</span>
+                        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-1.5">
+                            <div id="stat-progress-bar"
+                                class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full transition-all duration-500"
+                                style="width: 0%"></div>
+                        </div>
+                        <p id="stat-phase"
+                            class="mt-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400 truncate">
+                            Phase 1: Foundation
+                        </p>
                     </div>
-                    <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                        <div id="stat-progress-bar"
-                            class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full transition-all duration-500"
-                            style="width: 0%"></div>
-                    </div>
-                    <p id="stat-phase" class="mt-2.5 text-xs font-semibold text-amber-700 dark:text-amber-400 truncate">
-                        Phase 1: Beginner Foundation
-                    </p>
                 </div>
 
+                <!-- Workouts Completed -->
                 <div
                     class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
                     <span
@@ -329,6 +416,7 @@
                     <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Mon • Wed • Fri</span>
                 </div>
 
+                <!-- Logged KM -->
                 <div
                     class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
                     <span
@@ -342,16 +430,69 @@
                     <span
                         class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5 khmer-text">រក្សាទុកស្វ័យប្រវត្តិ</span>
                 </div>
+
+                <!-- Consistency / Streak Card -->
+                <div
+                    class="col-span-2 lg:col-span-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span
+                            class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Consistency</span>
+                        <span class="text-base">🔥</span>
+                    </div>
+                    <div class="mt-1.5 flex items-baseline gap-1.5">
+                        <span id="stat-streak"
+                            class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0</span>
+                        <span class="text-xs font-semibold text-slate-400">weeks active</span>
+                    </div>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 khmer-text"
+                        id="stat-streak-label">ចាប់ផ្ដើមសប្ដាហ៍ទី 1 ថ្ងៃនេះ!</span>
+                </div>
             </div>
         </section>
 
-        <!-- 2. RUNNING PACE GUIDE (Horizontal swipe strip on mobile, grid on desktop) -->
+        <!-- 2. TRAINING ZONES (STRAVA STYLE) -->
+        <section id="training-zones" class="space-y-3.5 sm:space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span
+                        class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Section
+                        01</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Training Zones</h2>
+                </div>
+
+                <div
+                    class="flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2 shadow-sm self-start sm:self-auto">
+                    <label for="max-hr-input"
+                        class="text-[11px] font-bold text-slate-500 dark:text-slate-400 pl-1.5">Max HR</label>
+                    <input id="max-hr-input" type="number" min="150" max="225" value="192"
+                        class="w-16 px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-extrabold text-center tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="button" onclick="openAgeModal()"
+                        class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold active:scale-95 transition khmer-text">
+                        តាមអាយុ
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
+                <div class="flex h-3 w-full rounded-full overflow-hidden gap-0.5 bg-slate-100 dark:bg-slate-800">
+                    <div class="w-[15%] bg-sky-400" title="Z1 Recovery"></div>
+                    <div class="w-[55%] bg-emerald-500" title="Z2 Endurance"></div>
+                    <div class="w-[15%] bg-amber-400" title="Z3 Tempo"></div>
+                    <div class="w-[10%] bg-orange-500" title="Z4 Threshold"></div>
+                    <div class="w-[5%] bg-rose-600" title="Z5 Maximum"></div>
+                </div>
+                <div id="zones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1"></div>
+            </div>
+        </section>
+
+        <!-- 3. RUNNING PACE GUIDE -->
         <section id="pace-guide" class="space-y-3.5 sm:space-y-5">
             <div class="flex items-end justify-between gap-2">
                 <div>
                     <span
                         class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Section
-                        01</span>
+                        02</span>
                     <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Running Pace Guide</h2>
                 </div>
                 <span class="text-[11px] text-slate-400 sm:hidden">Swipe →</span>
@@ -359,17 +500,16 @@
 
             <div id="pace-cards-grid"
                 class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 no-scrollbar">
-                <!-- Populated by JS -->
             </div>
         </section>
 
-        <!-- 3. WEEKLY SCHEDULE -->
+        <!-- 4. WEEKLY SCHEDULE -->
         <section id="weekly-schedule" class="space-y-3.5 sm:space-y-5">
             <div class="flex items-end justify-between gap-2">
                 <div>
                     <span
                         class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Section
-                        02</span>
+                        03</span>
                     <h2 class="khmer-text text-xl sm:text-3xl font-bold tracking-tight">របៀបហ្វឹកហាត់ប្រចាំសប្ដាហ៍</h2>
                 </div>
                 <span class="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">Tap <strong
@@ -378,28 +518,51 @@
 
             <div id="weekly-grid"
                 class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-7 lg:gap-3 no-scrollbar">
-                <!-- Populated by JS -->
             </div>
         </section>
 
-        <!-- 4. 50-WEEK TRAINING PLAN -->
+        <!-- 5. 50-WEEK TRAINING PLAN -->
         <section id="training-plan" class="space-y-4 sm:space-y-6">
-            <div class="flex items-end justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                     <span
                         class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Section
-                        03</span>
+                        04</span>
                     <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">50-Week Training Plan</h2>
                     <p class="khmer-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                         ចុចធីកប្រអប់ដើម្បីកត់ត្រាវឌ្ឍនភាព</p>
                 </div>
-                <button id="reset-progress-btn"
-                    class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl active:scale-95 transition shrink-0">
-                    Reset
-                </button>
+
+                <!-- Data Controls: Jump, Export, Import, Reset -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div
+                        class="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                        <span class="pl-2.5 text-[11px] font-bold text-slate-400">W</span>
+                        <input id="jump-week-input" type="number" min="1" max="50" placeholder="1-50"
+                            class="w-12 px-1.5 py-1.5 text-xs font-bold bg-transparent text-slate-800 dark:text-white focus:outline-none tabular-nums">
+                        <button type="button" onclick="jumpToWeekFromInput()"
+                            class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition">
+                            Go
+                        </button>
+                    </div>
+                    <button type="button" onclick="exportProgress()" title="Export JSON Backup"
+                        class="text-[11px] font-semibold text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl active:scale-95 transition">
+                        Export
+                    </button>
+                    <label title="Import JSON Backup"
+                        class="cursor-pointer text-[11px] font-semibold text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl active:scale-95 transition">
+                        Import
+                        <input type="file" accept=".json,application/json" class="hidden"
+                            onchange="importProgress(event)">
+                    </label>
+                    <button id="reset-progress-btn" type="button"
+                        class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl active:scale-95 transition shrink-0">
+                        Reset
+                    </button>
+                </div>
             </div>
 
-            <!-- Weekly KM Progression Chart -->
+            <!-- Volume Chart -->
             <div
                 class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -416,31 +579,25 @@
                                 class="w-2 h-2 rounded-sm bg-amber-500"></span>P4</span>
                         <span class="flex items-center gap-1"><span
                                 class="w-2 h-2 rounded-sm bg-slate-500"></span>P5</span>
+                        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                        <span class="flex items-center gap-1"><span
+                                class="w-2 h-2 rounded-full bg-emerald-500"></span>Done</span>
                     </div>
                 </div>
-                <div class="relative w-full h-44 sm:h-60">
+                <div class="relative w-full h-48 sm:h-64">
                     <canvas id="kmChart"></canvas>
                 </div>
             </div>
 
-            <!-- Phase Tabs (Horizontal pill scroll on mobile) -->
             <div id="phase-tabs"
-                class="flex overflow-x-auto gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar">
-                <!-- Populated by JS -->
-            </div>
+                class="flex overflow-x-auto gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar"></div>
 
-            <!-- Active Phase Banner -->
             <div id="phase-banner"
                 class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
-                <!-- Populated by JS -->
             </div>
 
-            <!-- MOBILE CARD VIEW (Shown on iPhone / screens < md) -->
-            <div id="plan-cards-mobile" class="md:hidden space-y-3">
-                <!-- Populated by JS -->
-            </div>
+            <div id="plan-cards-mobile" class="md:hidden space-y-3"></div>
 
-            <!-- DESKTOP TABLE VIEW (Shown on md+) -->
             <div
                 class="hidden md:block rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                 <div class="overflow-x-auto">
@@ -448,7 +605,7 @@
                         <thead>
                             <tr
                                 class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                <th class="py-3.5 px-4 w-20">Week</th>
+                                <th class="py-3.5 px-4 w-24">Week</th>
                                 <th class="py-3.5 px-4">Monday</th>
                                 <th class="py-3.5 px-4">Wednesday</th>
                                 <th class="py-3.5 px-4">Friday (Long)</th>
@@ -457,32 +614,26 @@
                             </tr>
                         </thead>
                         <tbody id="plan-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm">
-                            <!-- Populated by JS -->
                         </tbody>
                     </table>
                 </div>
             </div>
-
-            <!-- Phase-specific Callout Cards -->
-            <div id="phase-callouts" class="space-y-4">
-                <!-- Populated by JS -->
-            </div>
         </section>
 
-        <!-- 5. RACE WEEK & STRATEGY -->
+        <!-- 6. RACE WEEK, STRATEGY & PRE-RACE CHECKLIST -->
         <section id="race-week" class="space-y-4 sm:space-y-6">
             <div>
                 <span
                     class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Section
-                    04</span>
+                    05</span>
                 <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight mt-0.5">Race Week — 29 Nov to 5 Dec 2027
                 </h2>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-                <!-- Race Week Schedule -->
+                <!-- Final 7 Days -->
                 <div
-                    class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                    class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
                     <div
                         class="px-4 sm:px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                         <h3 class="font-bold text-sm text-slate-900 dark:text-white">Final 7 Days</h3>
@@ -494,8 +645,9 @@
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
                             <tr>
                                 <td class="py-3 px-4 font-medium text-slate-700 dark:text-slate-300">Mon 29 Nov</td>
-                                <td class="py-3 px-3 font-semibold text-emerald-700 dark:text-emerald-400">3KM Easy</td>
-                                <td class="py-3 px-4 text-right font-mono text-slate-500">7:30–8:30</td>
+                                <td class="py-3 px-3 font-semibold text-emerald-700 dark:text-emerald-400">4KM Easy (Z2)
+                                </td>
+                                <td class="py-3 px-4 text-right font-mono text-slate-500">7:15–8:00</td>
                             </tr>
                             <tr>
                                 <td class="py-3 px-4 font-medium text-slate-700 dark:text-slate-300">Tue 30 Nov</td>
@@ -504,9 +656,9 @@
                             </tr>
                             <tr>
                                 <td class="py-3 px-4 font-medium text-slate-700 dark:text-slate-300">Wed 1 Dec</td>
-                                <td class="py-3 px-3 font-semibold text-emerald-700 dark:text-emerald-400">2–3KM Easy
-                                </td>
-                                <td class="py-3 px-4 text-right font-mono text-slate-500">7:30–8:30</td>
+                                <td class="py-3 px-3 font-semibold text-emerald-700 dark:text-emerald-400">3.5KM Easy
+                                    (Z2)</td>
+                                <td class="py-3 px-4 text-right font-mono text-slate-500">7:20–8:15</td>
                             </tr>
                             <tr>
                                 <td class="py-3 px-4 font-medium text-slate-700 dark:text-slate-300">Thu 2 Dec</td>
@@ -520,7 +672,7 @@
                             </tr>
                             <tr>
                                 <td class="py-3 px-4 font-medium text-slate-700 dark:text-slate-300">Sat 4 Dec</td>
-                                <td class="py-3 px-3 text-slate-400">Rest</td>
+                                <td class="py-3 px-3 text-slate-400">Rest + Carb-load</td>
                                 <td class="py-3 px-4 text-right font-mono text-slate-400">—</td>
                             </tr>
                             <tr class="bg-amber-50/90 dark:bg-amber-950/35 font-bold">
@@ -535,7 +687,7 @@
 
                 <!-- Race Day Strategy -->
                 <div
-                    class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+                    class="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
                     <div>
                         <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Race Day Strategy
                             (21.1 KM)</h3>
@@ -557,8 +709,7 @@
                             <span
                                 class="px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold tabular-nums">0–5
                                 KM</span>
-                            <span
-                                class="khmer-text text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">រត់ស្រាល
+                            <span class="khmer-text text-xs font-medium text-slate-700 dark:text-slate-200">រត់ស្រាល
                                 កុំប្រញាប់</span>
                         </div>
                         <div
@@ -566,8 +717,7 @@
                             <span
                                 class="px-2 py-0.5 rounded-lg bg-emerald-200 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold tabular-nums">5–10
                                 KM</span>
-                            <span
-                                class="khmer-text text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">រក្សា
+                            <span class="khmer-text text-xs font-medium text-slate-700 dark:text-slate-200">រក្សា
                                 Pace ឱ្យស្ថិរភាព</span>
                         </div>
                         <div
@@ -575,8 +725,7 @@
                             <span
                                 class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold tabular-nums">10–15
                                 KM</span>
-                            <span
-                                class="khmer-text text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">រក្សាដង្ហើម
+                            <span class="khmer-text text-xs font-medium text-slate-700 dark:text-slate-200">រក្សាដង្ហើម
                                 និងកម្លាំង</span>
                         </div>
                         <div
@@ -585,18 +734,28 @@
                                 class="px-2 py-0.5 rounded-lg bg-amber-500 text-white text-[11px] font-bold tabular-nums">15–20
                                 KM</span>
                             <span
-                                class="khmer-text text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">ផ្ដោតលើការគ្រប់គ្រងកម្លាំង</span>
+                                class="khmer-text text-xs font-medium text-slate-700 dark:text-slate-200">ផ្ដោតលើការគ្រប់គ្រងកម្លាំង</span>
                         </div>
                         <div
                             class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40">
                             <span
-                                class="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold tabular-nums">20–21.1
-                                KM</span>
+                                class="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold tabular-nums">20–21.1</span>
                             <span
-                                class="khmer-text text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-200">បើនៅមានកម្លាំង
-                                អាចបង្កើនល្បឿន</span>
+                                class="khmer-text text-xs font-semibold text-rose-800 dark:text-rose-200">បង្កើនល្បឿនដល់ទីបញ្ចប់!</span>
                         </div>
                     </div>
+                </div>
+
+                <!-- Pre-Race Checklist -->
+                <div
+                    class="lg:col-span-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-3.5">
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Pre-Race Checklist
+                        </h3>
+                        <p class="khmer-text text-xs text-slate-500 dark:text-slate-400 mt-0.5">ត្រៀមខ្លួនមុនថ្ងៃប្រកួត
+                        </p>
+                    </div>
+                    <div id="prerace-checklist" class="space-y-2"></div>
                 </div>
             </div>
         </section>
@@ -613,7 +772,7 @@
         </footer>
     </main>
 
-    <!-- MOBILE FIXED BOTTOM NAV BAR (Thumb-friendly for iPhone 15 Pro) -->
+    <!-- MOBILE FIXED BOTTOM NAV BAR -->
     <nav
         class="md:hidden fixed bottom-0 inset-x-0 z-40 pb-safe bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80">
         <div class="grid grid-cols-5 h-16 max-w-md mx-auto">
@@ -625,13 +784,13 @@
                 </svg>
                 <span class="text-[10px] font-semibold">Home</span>
             </a>
-            <a href="#pace-guide"
+            <a href="#training-zones"
                 class="flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 hover:text-emerald-600 active:scale-95 transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
-                <span class="text-[10px] font-semibold">Pace</span>
+                <span class="text-[10px] font-semibold">Zones</span>
             </a>
             <a href="#training-plan"
                 class="flex flex-col items-center justify-center gap-1 text-emerald-700 dark:text-emerald-400 active:scale-95 transition">
@@ -644,13 +803,13 @@
                 </div>
                 <span class="text-[10px] font-bold -mt-0.5">Log</span>
             </a>
-            <a href="#weekly-schedule"
+            <a href="#pace-guide"
                 class="flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 hover:text-emerald-600 active:scale-95 transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span class="text-[10px] font-semibold">Week</span>
+                <span class="text-[10px] font-semibold">Pace</span>
             </a>
             <a href="#race-week"
                 class="flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 hover:text-emerald-600 active:scale-95 transition">
@@ -663,7 +822,7 @@
         </div>
     </nav>
 
-    <!-- MOBILE BOTTOM SHEET FOR NOTES & TIPS -->
+    <!-- MOBILE BOTTOM SHEET -->
     <div id="info-sheet" class="fixed inset-0 z-50 hidden" aria-hidden="true">
         <div id="info-sheet-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
             onclick="closeInfoSheet()"></div>
@@ -680,11 +839,39 @@
         </div>
     </div>
 
-    <!-- Application Script -->
+    <!-- CUSTOM MODAL (Age Calculator & Reset Confirmation) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-hidden="true">
+        <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onclick="closeModal()">
+        </div>
+        <div id="modal-card"
+            class="relative w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <h4 id="modal-title" class="font-bold text-base text-slate-900 dark:text-white"></h4>
+                <button onclick="closeModal()"
+                    class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center text-xs font-bold">✕</button>
+            </div>
+            <div id="modal-body" class="text-sm text-slate-600 dark:text-slate-300"></div>
+            <div id="modal-actions" class="flex items-center justify-end gap-2 pt-1"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"
+        class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+        <div id="toast-inner"
+            class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl flex items-center gap-2 khmer-text">
+        </div>
+    </div>
+
     <script>
-        // ============================================================
-        // 1. DATA DEFINITIONS
-        // ============================================================
+        const stravaZones = [
+            { zone: "Z1", name: "Recovery", minPct: 0.50, maxPct: 0.60, pace: "7:45–8:45", color: "bg-sky-400", badge: "bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300", desc: "ស្តាររាងកាយក្រោយការហ្វឹកហាត់" },
+            { zone: "Z2", name: "Endurance", minPct: 0.60, maxPct: 0.75, pace: "7:15–8:15", color: "bg-emerald-500", badge: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300", desc: "Aerobic Base និង Long Run" },
+            { zone: "Z3", name: "Tempo", minPct: 0.75, maxPct: 0.85, pace: "6:30–6:50", color: "bg-amber-400", badge: "bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300", desc: "Steady / Tempo រក្សាល្បឿន" },
+            { zone: "Z4", name: "Threshold", minPct: 0.85, maxPct: 0.95, pace: "6:15–6:35", color: "bg-orange-500", badge: "bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300", desc: "Lactate Threshold" },
+            { zone: "Z5", name: "Maximum", minPct: 0.95, maxPct: 1.00, pace: "5:15–6:15", color: "bg-rose-600", badge: "bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300", desc: "Interval & Speed" }
+        ];
+
         const paceGuide = [
             { name: "Recovery Run", pace: "7:45–8:45", purpose: "ស្តាររាងកាយក្រោយការហ្វឹកហាត់", feel: "ស្រាលណាស់", color: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300", bar: "bg-slate-400" },
             { name: "Easy Run", pace: "7:15–8:15", purpose: "បង្កើត Aerobic Base និង Endurance", feel: "អាចនិយាយជាប្រយោគបាន", color: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300", bar: "bg-emerald-400" },
@@ -697,101 +884,129 @@
         ];
 
         const weeklyStructure = [
-            { day: "Monday", short: "Mon", title: "Easy Run", subtitle: "សាងសង់ Aerobic Base", type: "run", tip: "រត់តាមចម្ងាយដែលបានកំណត់។ Pace 7:15–8:15/km។ កុំប្រើកម្លាំងខ្លាំងពេក។" },
+            { day: "Monday", short: "Mon", title: "Easy Run", subtitle: "សាងសង់ Aerobic Base", type: "run", tip: "រត់តាមចម្ងាយដែលបានកំណត់។ Pace 7:15–8:15/km។" },
             { day: "Tuesday", short: "Tue", title: "Rest", subtitle: "សម្រាក និងស្តាររាងកាយ", type: "rest", tip: "ដើរស្រាលៗបាន។ Stretching 5–10 នាទី។" },
-            { day: "Wednesday", short: "Wed", title: "Quality Training", subtitle: "បង្កើនល្បឿន និងសមត្ថភាព", type: "quality", tip: "Easy / Steady / Tempo / Interval។ ត្រូវ Warm-up មុនហ្វឹកហាត់។ ត្រូវ Cool-down ក្រោយហ្វឹកហាត់។" },
-            { day: "Thursday", short: "Thu", title: "Rest", subtitle: "ស្តារសាច់ដុំ", type: "rest", tip: "សម្រាកដើម្បីត្រៀមកម្លាំងសម្រាប់ Long Run ថ្ងៃសុក្រ។" },
-            { day: "Friday", short: "Fri", title: "Long Run", subtitle: "បង្កើន Endurance", type: "long", tip: "រត់ចម្ងាយវែងតាមផែនការ។ Pace 7:30–8:30/km។ ផ្តោតលើការរត់បានយូរ មិនមែនលឿន។" },
-            { day: "Saturday", short: "Sat", title: "Strength Training", subtitle: "ពង្រឹងសាច់ដុំ", type: "strength", tip: "Squat 2 × 12, Glute Bridge 2 × 15, Calf Raise 2 × 15, Plank 2 × 30 វិនាទី។ បន្ទាប់ពី Long Run មិនត្រូវហ្វឹកហាត់ជើងខ្លាំងទេ។" },
+            { day: "Wednesday", short: "Wed", title: "Quality Training", subtitle: "បង្កើនល្បឿន និងសមត្ថភាព", type: "quality", tip: "ត្រូវ Warm-up និង Cool-down ជានិច្ច។" },
+            { day: "Thursday", short: "Thu", title: "Rest", subtitle: "ស្តារសាច់ដុំ", type: "rest", tip: "សម្រាកដើម្បីត្រៀមកម្លាំងសម្រាប់ Long Run។" },
+            { day: "Friday", short: "Fri", title: "Long Run", subtitle: "បង្កើន Endurance", type: "long", tip: "ផ្តោតលើការរត់បានយូរ មិនមែនលឿន។" },
+            { day: "Saturday", short: "Sat", title: "Strength Training", subtitle: "ពង្រឹងសាច់ដុំ", type: "strength", tip: "Squat 2 × 12, Glute Bridge 2 × 15, Calf Raise 2 × 15, Plank 2 × 30s។" },
             { day: "Sunday", short: "Sun", title: "Recovery", subtitle: "ស្តាររាងកាយ", type: "rest", tip: "សម្រាក ឬដើរស្រាលៗ 15–30 នាទី។" }
         ];
 
         const phases = [
-            { id: 1, name: "Phase 1", range: "Week 1–8", title: "Beginner Foundation", dates: "21 December 2026 – 14 February 2027", goal: "បង្កើតទម្លាប់រត់ និងឱ្យសាច់ដុំ សរសៃពួរ និងបេះដូងស៊ាំនឹងការរត់។", paces: ["Mon: 7:15–8:15/km", "Wed: 7:15–8:15/km", "Fri: 7:30–8:30/km"], color: "#34d399" },
-            { id: 2, name: "Phase 2", range: "Week 9–20", title: "Endurance Development", dates: "15 February – 9 May 2027", goal: "បង្កើនចម្ងាយរត់ពី 8KM ទៅ 14KM និងចាប់ផ្ដើមស្គាល់ Steady, Tempo និង Threshold។", paces: ["Mon: 7:15–8:15", "Wed Easy: 7:15–8:15", "Wed Steady: 6:45–7:15", "Wed Tempo: 6:30–6:50", "Wed Threshold: 6:15–6:35", "Fri: 7:30–8:30"], color: "#059669" },
-            { id: 3, name: "Phase 3", range: "Week 21–32", title: "Speed & Strength Endurance", dates: "10 May – 1 August 2027", goal: "បង្កើនសមត្ថភាពរត់ 14–19KM និងចាប់ផ្ដើមហ្វឹកហាត់ Interval ឱ្យបានត្រឹមត្រូវ។", paces: ["Mon: 7:00–8:00", "Wed Interval: 5:45–6:15", "Wed Tempo: 6:05–6:35", "Fri: 7:15–8:30"], color: "#0d9488" },
-            { id: 4, name: "Phase 4", range: "Week 33–41", title: "Half Marathon Preparation", dates: "2 August – 3 October 2027", goal: "បង្កើនភាពរឹងមាំ និងសមត្ថភាពរត់ចម្ងាយវែង។ ចាប់ផ្ដើមស្គាល់ Half Marathon Effort។", paces: ["Easy: 7:00–8:00", "Long Run: 7:15–8:30", "Steady: 6:40–7:00", "Tempo: 6:10–6:35", "Interval: 5:40–6:05", "HM Effort: តាមសមត្ថភាពពិត"], color: "#f59e0b" },
-            { id: 5, name: "Phase 5", range: "Week 42–50", title: "Peak Training & Tapering", dates: "4 October – 5 December 2027", goal: "រក្សាកម្លាំងដែលបានសាងសង់ និងកាត់បន្ថយការហ្វឹកហាត់ដើម្បីឱ្យរាងកាយស្រស់ថ្លានៅថ្ងៃប្រកួត។", paces: ["Tapering: កាត់បន្ថយចម្ងាយ", "រក្សាកម្លាំង", "គេង & ផឹកទឹកឱ្យគ្រប់គ្រាន់"], color: "#64748b" }
+            { id: 1, name: "Phase 1", range: "Week 1–8", title: "Foundation", dates: "21 December 2026 – 14 February 2027", goal: "បង្កើតទម្លាប់រត់ និងឱ្យសាច់ដុំ សរសៃពួរ និងបេះដូងស៊ាំនឹងការរត់។", paces: ["Mon: 7:15–8:15/km", "Wed: 7:15–8:15/km", "Fri: 7:30–8:30/km"], color: "#34d399" },
+            { id: 2, name: "Phase 2", range: "Week 9–20", title: "Endurance Development", dates: "15 February – 9 May 2027", goal: "បង្កើនចម្ងាយរត់ និងស្គាល់ Steady, Tempo, Threshold។", paces: ["Steady: 6:45–7:15", "Tempo: 6:30–6:50", "Threshold: 6:15–6:35"], color: "#059669" },
+            { id: 3, name: "Phase 3", range: "Week 21–32", title: "Speed & Strength Endurance", dates: "10 May – 1 August 2027", goal: "បង្កើនសមត្ថភាពរត់ចម្ងាយវែង និង Interval។", paces: ["Interval: 5:45–6:15", "Tempo: 6:05–6:35", "Long: 7:15–8:30"], color: "#0d9488" },
+            { id: 4, name: "Phase 4", range: "Week 33–41", title: "Half Marathon Preparation", dates: "2 August – 3 October 2027", goal: "បង្កើនភាពរឹងមាំ និងសាកល្បង Half Marathon Effort។", paces: ["Easy: 7:00–8:00", "Tempo: 6:10–6:35", "Interval: 5:40–6:05"], color: "#f59e0b" },
+            { id: 5, name: "Phase 5", range: "Week 42–50", title: "Peak Training & Tapering", dates: "4 October – 5 December 2027", goal: "រក្សាកម្លាំង និងកាត់បន្ថយចម្ងាយមុនថ្ងៃប្រកួត។", paces: ["Tapering", "Sleep", "Hydration"], color: "#64748b" }
         ];
 
+        const preRaceItems = [
+            { id: "pr_bib", label: "Race Bib & Safety Pins", kh: "លេខរត់ និងម្ជុលខ្ទាស់" },
+            { id: "pr_hydration", label: "Hydration & Electrolytes", kh: "ទឹក និងអេឡិចត្រូលីត" },
+            { id: "pr_carbs", label: "Carb-load Dinner (Sat)", kh: "អាហារ Carb ថ្ងៃសៅរ៍" },
+            { id: "pr_sleep", label: "Sleep 7–8 Hours", kh: "គេងឱ្យបានគ្រប់គ្រាន់" },
+            { id: "pr_shoes", label: "Broken-in Running Shoes", kh: "ស្បែកជើងដែលស៊ាំជើង" },
+            { id: "pr_gel", label: "Energy Gel / Dates", kh: "ជែលថាមពល ឬល្មើ" }
+        ];
+
+        // Fixed Week 4 duplicate monKm bug (4.5KM Recovery)
         const weeksData = [
-            { w: 1, p: 1, mon: "3KM Easy", monKm: 3, wed: "3KM Easy", wedKm: 3, fri: "5KM Long", friKm: 5, note: "រៀនគ្រប់គ្រងដង្ហើម និងកុំរត់លឿន។ ប្រសិនបើហត់ អាចដើរ 1–2 នាទី។" },
-            { w: 2, p: 1, mon: "3KM Easy", monKm: 3, wed: "3KM Easy", wedKm: 3, fri: "5.5KM Long", friKm: 5.5, note: "រក្សា Pace ឱ្យស្មើគ្នា កុំបង្កើនល្បឿននៅចុងក្រោយ។" },
-            { w: 3, p: 1, mon: "3.5KM Easy", monKm: 3.5, wed: "3.5KM Easy", wedKm: 3.5, fri: "6KM Long", friKm: 6, note: "បង្កើនចម្ងាយបន្តិចម្ដងៗ និងសង្កេតអារម្មណ៍ជើង។" },
-            { w: 4, p: 1, mon: "3KM Recovery", monKm: 3, wed: "3KM Easy", wedKm: 3, fri: "5KM Long", friKm: 5, note: "Recovery Week កាត់បន្ថយចម្ងាយដើម្បីឱ្យសាច់ដុំស្តារឡើងវិញ។" },
-            { w: 5, p: 1, mon: "3.5KM Easy", monKm: 3.5, wed: "4KM Easy", wedKm: 4, fri: "6.5KM Long", friKm: 6.5, note: "ចាប់ផ្ដើមបង្កើន Endurance។ កុំភ្លេចផឹកទឹក។" },
-            { w: 6, p: 1, mon: "4KM Easy", monKm: 4, wed: "4KM Easy", wedKm: 4, fri: "7KM Long", friKm: 7, note: "ហ្វឹកហាត់ការរក្សា Pace ឱ្យបានស្ថិរភាព។" },
-            { w: 7, p: 1, mon: "4KM Easy", monKm: 4, wed: "4KM Easy", wedKm: 4, fri: "8KM Long", friKm: 8, note: "សាកល្បងរត់ 8KM ដោយមិនប្រញាប់។" },
-            { w: 8, p: 1, mon: "3KM Recovery", monKm: 3, wed: "3KM Easy", wedKm: 3, fri: "6KM Long", friKm: 6, note: "Recovery Week កុំប្រើកម្លាំងច្រើនពេក។" },
-            { w: 9, p: 2, mon: "4KM", monKm: 4, wed: "4KM Easy + Strides", wedKm: 4, fri: "8KM", friKm: 8, note: "Easy + 4 Strides: រត់ Easy រួចបន្ថែមរត់លឿន 15–20 វិនាទី × 4" },
-            { w: 10, p: 2, mon: "4KM", monKm: 4, wed: "5KM Steady", wedKm: 5, fri: "9KM", friKm: 9, note: "Steady 2KM: រត់ Steady 2KM នៅកណ្ដាល Session" },
-            { w: 11, p: 2, mon: "4KM", monKm: 4, wed: "5KM Tempo", wedKm: 5, fri: "10KM", friKm: 10, note: "Tempo 3 × 5 នាទី: Tempo 5 នាទី × 3 សម្រាក Jog 2 នាទី" },
-            { w: 12, p: 2, mon: "3KM", monKm: 3, wed: "4KM Easy", wedKm: 4, fri: "7KM", friKm: 7, note: "Easy Run: រត់ស្រាលទាំងមូល (Recovery)" },
-            { w: 13, p: 2, mon: "4KM", monKm: 4, wed: "5KM Tempo", wedKm: 5, fri: "10KM", friKm: 10, note: "Tempo 2 × 8 នាទី: Tempo 8 នាទី × 2 សម្រាក 3 នាទី" },
-            { w: 14, p: 2, mon: "4KM", monKm: 4, wed: "5KM Steady", wedKm: 5, fri: "11KM", friKm: 11, note: "Steady 3KM: រក្សា Steady 3KM" },
-            { w: 15, p: 2, mon: "4KM", monKm: 4, wed: "6KM Tempo", wedKm: 6, fri: "12KM", friKm: 12, note: "Tempo 3 × 8 នាទី: Tempo 8 នាទី × 3 សម្រាក 3 នាទី" },
-            { w: 16, p: 2, mon: "3KM", monKm: 3, wed: "4KM Easy", wedKm: 4, fri: "8KM", friKm: 8, note: "Easy Run: Recovery" },
-            { w: 17, p: 2, mon: "5KM", monKm: 5, wed: "6KM Threshold", wedKm: 6, fri: "12KM", friKm: 12, note: "Threshold 4 × 5 នាទី: 5 នាទី × 4 សម្រាក Jog 2 នាទី" },
-            { w: 18, p: 2, mon: "5KM", monKm: 5, wed: "6KM Steady", wedKm: 6, fri: "13KM", friKm: 13, note: "Steady 4KM: រត់ Steady 4KM" },
-            { w: 19, p: 2, mon: "5KM", monKm: 5, wed: "6KM Tempo", wedKm: 6, fri: "14KM", friKm: 14, note: "Tempo 20 នាទី: រក្សា Tempo 20 នាទី" },
-            { w: 20, p: 2, mon: "4KM", monKm: 4, wed: "5KM Easy", wedKm: 5, fri: "10KM", friKm: 10, note: "Easy Run: Recovery" },
-            { w: 21, p: 3, mon: "5KM", monKm: 5, wed: "5 × 400m Interval", wedKm: 5, fri: "14KM", friKm: 14, note: "Wed Target Pace: 5:55–6:15/km" },
-            { w: 22, p: 3, mon: "5KM", monKm: 5, wed: "Tempo 3 × 8 នាទី", wedKm: 6, fri: "15KM", friKm: 15, note: "Wed Target Pace: 6:15–6:35/km" },
-            { w: 23, p: 3, mon: "5KM", monKm: 5, wed: "6 × 400m Interval", wedKm: 5.5, fri: "16KM", friKm: 16, note: "Wed Target Pace: 5:50–6:10/km" },
-            { w: 24, p: 3, mon: "4KM", monKm: 4, wed: "5KM Easy", wedKm: 5, fri: "12KM", friKm: 12, note: "Wed Target Pace: 7:15–8:15/km (Recovery)" },
-            { w: 25, p: 3, mon: "5KM", monKm: 5, wed: "Tempo 20 នាទី", wedKm: 6, fri: "16KM", friKm: 16, note: "Wed Target Pace: 6:15–6:30/km" },
-            { w: 26, p: 3, mon: "5KM", monKm: 5, wed: "5 × 600m Interval", wedKm: 6, fri: "17KM", friKm: 17, note: "Wed Target Pace: 5:45–6:05/km" },
-            { w: 27, p: 3, mon: "6KM", monKm: 6, wed: "Tempo 2 × 15 នាទី", wedKm: 7, fri: "18KM", friKm: 18, note: "Wed Target Pace: 6:10–6:30/km" },
-            { w: 28, p: 3, mon: "4KM", monKm: 4, wed: "6KM Easy", wedKm: 6, fri: "13KM", friKm: 13, note: "Wed Target Pace: 7:15–8:15/km (Recovery)" },
-            { w: 29, p: 3, mon: "6KM", monKm: 6, wed: "6 × 600m Interval", wedKm: 6.5, fri: "18KM", friKm: 18, note: "Wed Target Pace: 5:40–6:00/km" },
-            { w: 30, p: 3, mon: "6KM", monKm: 6, wed: "Tempo 25 នាទី", wedKm: 7, fri: "19KM", friKm: 19, note: "Wed Target Pace: 6:05–6:25/km" },
-            { w: 31, p: 3, mon: "6KM", monKm: 6, wed: "5 × 800m Interval", wedKm: 7, fri: "20KM", friKm: 20, note: "Wed Target Pace: 5:40–6:00/km" },
-            { w: 32, p: 3, mon: "5KM", monKm: 5, wed: "6KM Easy", wedKm: 6, fri: "14KM", friKm: 14, note: "Wed Target Pace: 7:15–8:15/km (Recovery)" },
-            { w: 33, p: 4, mon: "6KM", monKm: 6, wed: "3 × 8 នាទី Tempo", wedKm: 6.5, fri: "18KM", friKm: 18, note: "Tempo 8 នាទី × 3 ជុំ សម្រាក Jog 3 នាទី។" },
-            { w: 34, p: 4, mon: "6KM", monKm: 6, wed: "6 × 800m Interval", wedKm: 7.5, fri: "19KM", friKm: 19, note: "Interval 800m × 6 ជុំ សម្រាក Jog 2–3 នាទី។" },
-            { w: 35, p: 4, mon: "5KM", monKm: 5, wed: "Steady 4KM", wedKm: 6, fri: "16KM", friKm: 16, note: "Steady 4KM រក្សាល្បឿនស្មើគ្នា។" },
-            { w: 36, p: 4, mon: "5KM", monKm: 5, wed: "6KM Easy", wedKm: 6, fri: "12KM", friKm: 12, note: "Easy Run ដើម្បីស្តាររាងកាយ។" },
-            { w: 37, p: 4, mon: "6KM", monKm: 6, wed: "3 × 2KM HM Effort", wedKm: 8, fri: "18KM", friKm: 18, note: "HM Effort 2KM × 3 ជុំ សម្រាក Jog 3 នាទី។" },
-            { w: 38, p: 4, mon: "6KM", monKm: 6, wed: "5 × 1KM Interval", wedKm: 7.5, fri: "20KM", friKm: 20, note: "Interval 1KM × 5 ជុំ សម្រាក Jog 2–3 នាទី។" },
-            { w: 39, p: 4, mon: "5KM", monKm: 5, wed: "Easy + Strides", wedKm: 5, fri: "14KM", friKm: 14, note: "Easy Run បន្ថែម Strides 4 ជុំ។" },
-            { w: 40, p: 4, mon: "5KM", monKm: 5, wed: "Tempo 20 នាទី", wedKm: 6, fri: "12KM", friKm: 12, note: "Tempo 20 នាទី។" },
-            { w: 41, p: 4, mon: "4KM", monKm: 4, wed: "5KM Easy", wedKm: 5, fri: "10KM", friKm: 10, note: "Easy Run និងស្តារកម្លាំង។" },
-            { w: 42, p: 5, mon: "5KM", monKm: 5, wed: "Steady 3KM", wedKm: 5, fri: "14KM", friKm: 14, note: "Wed Pace: 6:30–6:50" },
-            { w: 43, p: 5, mon: "5KM", monKm: 5, wed: "Tempo 20 នាទី", wedKm: 6, fri: "16KM", friKm: 16, note: "Wed Pace: តាមសមត្ថភាព" },
-            { w: 44, p: 5, mon: "5KM", monKm: 5, wed: "Easy Run", wedKm: 5, fri: "13KM", friKm: 13, note: "Wed Pace: Recovery" },
-            { w: 45, p: 5, mon: "5KM", monKm: 5, wed: "4 × 1KM Interval", wedKm: 6.5, fri: "18KM", friKm: 18, note: "Wed Pace: តាមសមត្ថភាព" },
-            { w: 46, p: 5, mon: "5KM", monKm: 5, wed: "Easy + Strides", wedKm: 5, fri: "20KM", friKm: 20, note: "Wed Pace: ស្រាល" },
-            { w: 47, p: 5, mon: "4KM", monKm: 4, wed: "Tempo 10–15 នាទី", wedKm: 5, fri: "14KM", friKm: 14, note: "Wed Pace: ស្រាល" },
-            { w: 48, p: 5, mon: "4KM", monKm: 4, wed: "Easy + 4 Strides", wedKm: 4.5, fri: "10KM", friKm: 10, note: "Wed Pace: ស្រាល" },
-            { w: 49, p: 5, mon: "3KM", monKm: 3, wed: "Easy Run", wedKm: 4, fri: "6KM", friKm: 6, note: "Wed Pace: 7:30–8:30" },
-            { w: 50, p: 5, mon: "3KM", monKm: 3, wed: "2–3KM Easy", wedKm: 2.5, fri: "Race Week", friKm: 0, note: "Wed Pace: 7:30–8:30 • Sunday 5 Dec: 21.1KM Race!" }
+            { w: 1, p: 1, mon: "5KM Easy", monKm: 5, wed: "5KM Easy", wedKm: 5, fri: "6.5KM Long", friKm: 6.5, note: "រក្សា Zone 2 និងដង្ហើមស្ថិរភាព។" },
+            { w: 2, p: 1, mon: "5KM Easy", monKm: 5, wed: "5.5KM Easy", wedKm: 5.5, fri: "7KM Long", friKm: 7, note: "រក្សា Pace ឱ្យស្មើគ្នា។" },
+            { w: 3, p: 1, mon: "5.5KM Easy", monKm: 5.5, wed: "5.5KM Easy", wedKm: 5.5, fri: "8KM Long", friKm: 8, note: "បង្កើនចម្ងាយបន្តិចម្ដងៗ។" },
+            { w: 4, p: 1, mon: "4.5KM Recovery", monKm: 4.5, wed: "5KM Easy", wedKm: 5, fri: "6.5KM Long", friKm: 6.5, note: "Recovery Week។" },
+            { w: 5, p: 1, mon: "5.5KM Easy", monKm: 5.5, wed: "6KM Easy", wedKm: 6, fri: "8.5KM Long", friKm: 8.5, note: "កុំភ្លេចផឹកទឹក។" },
+            { w: 6, p: 1, mon: "6KM Easy", monKm: 6, wed: "6KM Easy", wedKm: 6, fri: "9KM Long", friKm: 9, note: "រក្សា Pace ស្ថិរភាព។" },
+            { w: 7, p: 1, mon: "6KM Easy", monKm: 6, wed: "6KM Easy", wedKm: 6, fri: "9.5KM Long", friKm: 9.5, note: "រត់ដោយមិនប្រញាប់។" },
+            { w: 8, p: 1, mon: "4.5KM Recovery", monKm: 4.5, wed: "5KM Easy", wedKm: 5, fri: "7.5KM Long", friKm: 7.5, note: "Recovery Week។" },
+            { w: 9, p: 2, mon: "5.5KM", monKm: 5.5, wed: "6KM Easy + Strides", wedKm: 6, fri: "10KM", friKm: 10, note: "Strides 15–20s × 4។" },
+            { w: 10, p: 2, mon: "5.5KM", monKm: 5.5, wed: "6.5KM Steady", wedKm: 6.5, fri: "11KM", friKm: 11, note: "Steady 3.5KM។" },
+            { w: 11, p: 2, mon: "5.5KM", monKm: 5.5, wed: "6.5KM Tempo", wedKm: 6.5, fri: "12KM", friKm: 12, note: "Tempo 3 × 6 នាទី។" },
+            { w: 12, p: 2, mon: "4.5KM", monKm: 4.5, wed: "5KM Easy", wedKm: 5, fri: "8.5KM", friKm: 8.5, note: "Recovery Week។" },
+            { w: 13, p: 2, mon: "6KM", monKm: 6, wed: "6.5KM Tempo", wedKm: 6.5, fri: "12KM", friKm: 12, note: "Tempo 2 × 10 នាទី។" },
+            { w: 14, p: 2, mon: "6KM", monKm: 6, wed: "6.5KM Steady", wedKm: 6.5, fri: "13KM", friKm: 13, note: "Steady 4.5KM។" },
+            { w: 15, p: 2, mon: "6KM", monKm: 6, wed: "7KM Tempo", wedKm: 7, fri: "14KM", friKm: 14, note: "Tempo 3 × 8 នាទី។" },
+            { w: 16, p: 2, mon: "4.5KM", monKm: 4.5, wed: "5KM Easy", wedKm: 5, fri: "9.5KM", friKm: 9.5, note: "Recovery Week។" },
+            { w: 17, p: 2, mon: "6.5KM", monKm: 6.5, wed: "7KM Threshold", wedKm: 7, fri: "14KM", friKm: 14, note: "Threshold 4 × 6 នាទី។" },
+            { w: 18, p: 2, mon: "6.5KM", monKm: 6.5, wed: "7KM Steady", wedKm: 7, fri: "15KM", friKm: 15, note: "Steady 5KM។" },
+            { w: 19, p: 2, mon: "6.5KM", monKm: 6.5, wed: "7KM Tempo", wedKm: 7, fri: "15.5KM", friKm: 15.5, note: "Tempo 22 នាទី។" },
+            { w: 20, p: 2, mon: "5KM", monKm: 5, wed: "5.5KM Easy", wedKm: 5.5, fri: "11KM", friKm: 11, note: "Recovery Week។" },
+            { w: 21, p: 3, mon: "6KM", monKm: 6, wed: "6KM Interval", wedKm: 6, fri: "15KM", friKm: 15, note: "5 × 400m Interval។" },
+            { w: 22, p: 3, mon: "6KM", monKm: 6, wed: "7KM Tempo", wedKm: 7, fri: "16KM", friKm: 16, note: "Tempo 3 × 9 នាទី។" },
+            { w: 23, p: 3, mon: "6KM", monKm: 6, wed: "6.5KM Interval", wedKm: 6.5, fri: "17KM", friKm: 17, note: "6 × 400m Interval។" },
+            { w: 24, p: 3, mon: "5KM", monKm: 5, wed: "5.5KM Easy", wedKm: 5.5, fri: "12.5KM", friKm: 12.5, note: "Recovery Week។" },
+            { w: 25, p: 3, mon: "6.5KM", monKm: 6.5, wed: "7KM Tempo", wedKm: 7, fri: "17KM", friKm: 17, note: "Tempo 25 នាទី។" },
+            { w: 26, p: 3, mon: "6.5KM", monKm: 6.5, wed: "7KM Interval", wedKm: 7, fri: "18KM", friKm: 18, note: "5 × 600m Interval។" },
+            { w: 27, p: 3, mon: "7KM", monKm: 7, wed: "7.5KM Tempo", wedKm: 7.5, fri: "18.5KM", friKm: 18.5, note: "Tempo 2 × 15 នាទី។" },
+            { w: 28, p: 3, mon: "5KM", monKm: 5, wed: "6KM Easy", wedKm: 6, fri: "13.5KM", friKm: 13.5, note: "Recovery Week។" },
+            { w: 29, p: 3, mon: "7KM", monKm: 7, wed: "7.5KM Interval", wedKm: 7.5, fri: "19KM", friKm: 19, note: "6 × 600m Interval។" },
+            { w: 30, p: 3, mon: "7KM", monKm: 7, wed: "7.5KM Tempo", wedKm: 7.5, fri: "19.5KM", friKm: 19.5, note: "Tempo 28 នាទី។" },
+            { w: 31, p: 3, mon: "7KM", monKm: 7, wed: "8KM Interval", wedKm: 8, fri: "20KM", friKm: 20, note: "5 × 800m Interval។" },
+            { w: 32, p: 3, mon: "5.5KM", monKm: 5.5, wed: "6KM Easy", wedKm: 6, fri: "14.5KM", friKm: 14.5, note: "Recovery Week។" },
+            { w: 33, p: 4, mon: "6.5KM", monKm: 6.5, wed: "7.5KM Tempo", wedKm: 7.5, fri: "18.5KM", friKm: 18.5, note: "3 × 8 នាទី Tempo។" },
+            { w: 34, p: 4, mon: "6.5KM", monKm: 6.5, wed: "8KM Interval", wedKm: 8, fri: "19.5KM", friKm: 19.5, note: "6 × 800m Interval។" },
+            { w: 35, p: 4, mon: "6KM", monKm: 6, wed: "7KM Steady", wedKm: 7, fri: "16.5KM", friKm: 16.5, note: "Steady 5KM។" },
+            { w: 36, p: 4, mon: "5.5KM", monKm: 5.5, wed: "6KM Easy", wedKm: 6, fri: "13KM", friKm: 13, note: "Recovery Week។" },
+            { w: 37, p: 4, mon: "6.5KM", monKm: 6.5, wed: "8.5KM HM Effort", wedKm: 8.5, fri: "19KM", friKm: 19, note: "3 × 2KM HM Effort។" },
+            { w: 38, p: 4, mon: "6.5KM", monKm: 6.5, wed: "8KM Interval", wedKm: 8, fri: "20KM", friKm: 20, note: "5 × 1KM Interval។" },
+            { w: 39, p: 4, mon: "6KM", monKm: 6, wed: "6KM Easy + Strides", wedKm: 6, fri: "15KM", friKm: 15, note: "Strides 4 ជុំ។" },
+            { w: 40, p: 4, mon: "5.5KM", monKm: 5.5, wed: "6.5KM Tempo", wedKm: 6.5, fri: "13KM", friKm: 13, note: "Tempo 22 នាទី។" },
+            { w: 41, p: 4, mon: "5KM", monKm: 5, wed: "5.5KM Easy", wedKm: 5.5, fri: "11KM", friKm: 11, note: "Easy Run។" },
+            { w: 42, p: 5, mon: "6KM", monKm: 6, wed: "6KM Steady", wedKm: 6, fri: "15KM", friKm: 15, note: "Steady 4KM។" },
+            { w: 43, p: 5, mon: "6KM", monKm: 6, wed: "7KM Tempo", wedKm: 7, fri: "17KM", friKm: 17, note: "Tempo 22 នាទី។" },
+            { w: 44, p: 5, mon: "5.5KM", monKm: 5.5, wed: "6KM Easy", wedKm: 6, fri: "14KM", friKm: 14, note: "Recovery។" },
+            { w: 45, p: 5, mon: "6KM", monKm: 6, wed: "7KM Interval", wedKm: 7, fri: "19KM", friKm: 19, note: "4 × 1KM Interval។" },
+            { w: 46, p: 5, mon: "5.5KM", monKm: 5.5, wed: "5.5KM Easy + Strides", wedKm: 5.5, fri: "20KM", friKm: 20, note: "Long Run 20KM។" },
+            { w: 47, p: 5, mon: "5KM", monKm: 5, wed: "5.5KM Tempo", wedKm: 5.5, fri: "15KM", friKm: 15, note: "Tapering។" },
+            { w: 48, p: 5, mon: "4.5KM", monKm: 4.5, wed: "5KM Easy + Strides", wedKm: 5, fri: "11KM", friKm: 11, note: "Tapering។" },
+            { w: 49, p: 5, mon: "4KM", monKm: 4, wed: "4.5KM Easy", wedKm: 4.5, fri: "7KM", friKm: 7, note: "Tapering។" },
+            { w: 50, p: 5, mon: "4KM", monKm: 4, wed: "3.5KM Easy", wedKm: 3.5, fri: "Race Week", friKm: 0, note: "Sunday 5 Dec: 21.1KM Race!" }
         ];
 
-        // ============================================================
-        // 2. STATE & LOCALSTORAGE
-        // ============================================================
         const STORAGE_KEY = "angkor_hm_2027_progress";
+        const PRERACE_KEY = "angkor_hm_2027_prerace";
         const THEME_KEY = "angkor_hm_2027_theme";
+        const MAX_HR_KEY = "angkor_hm_2027_max_hr";
 
         let completedMap = {};
+        let preRaceMap = {};
         let activeTab = 1;
         let kmChartInstance = null;
+        let maxHr = 192;
+        let toastTimer = null;
 
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) completedMap = JSON.parse(saved);
-        } catch (e) {
-            completedMap = {};
+            const savedPre = localStorage.getItem(PRERACE_KEY);
+            if (savedPre) preRaceMap = JSON.parse(savedPre);
+            const savedHr = Number(localStorage.getItem(MAX_HR_KEY));
+            if (savedHr >= 150 && savedHr <= 225) maxHr = savedHr;
+        } catch (e) { completedMap = {}; }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-inner").textContent = msg;
+            toast.classList.remove("opacity-0", "-translate-y-2");
+            toast.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "-translate-y-2");
+            }, 2200);
         }
 
         function saveProgress() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
-            } catch (e) { }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap)); } catch (e) { }
             updateStats();
+            renderChart();
         }
 
-        // Bottom Sheet Helper (Mobile touch tooltips)
+        function savePreRace() {
+            try { localStorage.setItem(PRERACE_KEY, JSON.stringify(preRaceMap)); } catch (e) { }
+        }
+
         function openInfoSheet(title, body) {
             const sheet = document.getElementById("info-sheet");
             document.getElementById("info-sheet-title").textContent = title;
@@ -806,17 +1021,131 @@
             setTimeout(() => sheet.classList.add("hidden"), 250);
         }
 
-        function escapeAttr(str) {
-            return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        function openModal(title, bodyHtml, actionsHtml) {
+            const modal = document.getElementById("custom-modal");
+            document.getElementById("modal-title").textContent = title;
+            document.getElementById("modal-body").innerHTML = bodyHtml;
+            document.getElementById("modal-actions").innerHTML = actionsHtml;
+            modal.classList.remove("hidden");
+            requestAnimationFrame(() => modal.classList.add("open"));
         }
 
-        // ============================================================
-        // 3. RENDER FUNCTIONS
-        // ============================================================
+        function closeModal() {
+            const modal = document.getElementById("custom-modal");
+            modal.classList.remove("open");
+            setTimeout(() => modal.classList.add("hidden"), 220);
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        }
+
+        function getNextIncompleteWorkout() {
+            for (const row of weeksData) {
+                if (!completedMap[`w${row.w}_mon`]) return { key: `w${row.w}_mon`, week: row.w, phase: row.p, label: `W${row.w} Mon • ${row.mon}` };
+                if (!completedMap[`w${row.w}_wed`]) return { key: `w${row.w}_wed`, week: row.w, phase: row.p, label: `W${row.w} Wed • ${row.wed}` };
+                if (row.w !== 50 && !completedMap[`w${row.w}_fri`]) return { key: `w${row.w}_fri`, week: row.w, phase: row.p, label: `W${row.w} Fri • ${row.fri}` };
+            }
+            return null;
+        }
+
+        function completeNextWorkout() {
+            const next = getNextIncompleteWorkout();
+            if (!next) {
+                showToast("🎉 អបអរសាទរ! អ្នកបានបញ្ចប់ផែនការ 50 សប្ដាហ៍ហើយ!");
+                return;
+            }
+            completedMap[next.key] = true;
+            saveProgress();
+            renderPlanTable();
+            showToast(`✓ បានកត់ត្រា ${next.label}`);
+        }
+
+        function jumpToCurrentWeek() {
+            const next = getNextIncompleteWorkout();
+            const targetWeek = next ? next.week : 50;
+            jumpToWeek(targetWeek);
+        }
+
+        function jumpToWeekFromInput() {
+            const val = Number(document.getElementById("jump-week-input").value);
+            if (!val || val < 1 || val > 50) {
+                showToast("សូមបញ្ចូលលេខសប្ដាហ៍ 1 ដល់ 50");
+                return;
+            }
+            jumpToWeek(val);
+        }
+
+        function jumpToWeek(weekNum) {
+            const row = weeksData.find(w => w.w === weekNum);
+            if (!row) return;
+            activeTab = row.p;
+            renderPhaseTabs();
+            renderPlanTable();
+            const el = document.getElementById(`week-card-${weekNum}`) || document.getElementById(`week-row-${weekNum}`);
+            const target = (window.innerWidth < 768 ? document.getElementById(`week-card-${weekNum}`) : document.getElementById(`week-row-${weekNum}`)) || el;
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "center" });
+                target.classList.remove("week-highlight");
+                void target.offsetWidth;
+                target.classList.add("week-highlight");
+            }
+        }
+
+        function renderTrainingZones() {
+            const input = document.getElementById("max-hr-input");
+            input.value = maxHr;
+            const grid = document.getElementById("zones-grid");
+
+            grid.innerHTML = stravaZones.map(z => {
+                const minBpm = Math.round(maxHr * z.minPct);
+                const maxBpm = Math.round(maxHr * z.maxPct);
+                return `
+                    <button type="button" onclick="openInfoSheet('${escapeAttr(z.zone + ' — ' + z.name)}', '${escapeAttr(z.desc + ' • ' + minBpm + '–' + maxBpm + ' bpm • ' + z.pace + '/km')}')"
+                        class="text-left rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 active:scale-[0.98] hover:border-emerald-300 dark:hover:border-emerald-700 transition">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
+                                <span class="w-2.5 h-2.5 rounded-full ${z.color}"></span>
+                                ${z.zone} ${z.name}
+                            </span>
+                            <span class="text-[10px] font-bold text-slate-500 tabular-nums">${Math.round(z.minPct * 100)}–${Math.round(z.maxPct * 100)}%</span>
+                        </div>
+                        <div class="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">${minBpm}–${maxBpm} <span class="text-[10px] font-semibold text-slate-400">bpm</span></div>
+                        <div class="mt-1.5 inline-block px-2 py-0.5 rounded-md text-[10px] font-bold tabular-nums ${z.badge}">${z.pace} /km</div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function openAgeModal() {
+            openModal(
+                "គណនា Max HR តាមអាយុ",
+                `<p class="khmer-text text-xs text-slate-500 dark:text-slate-400 mb-3">ប្រើរូបមន្ត Tanaka (208 − 0.7 × អាយុ)</p>
+                 <input id="age-modal-input" type="number" min="12" max="90" value="25"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base font-bold text-center text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">`,
+                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                 <button type="button" onclick="applyAgeMaxHr()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition">Apply</button>`
+            );
+            setTimeout(() => document.getElementById("age-modal-input")?.focus(), 100);
+        }
+
+        function applyAgeMaxHr() {
+            const age = Number(document.getElementById("age-modal-input").value);
+            if (!age || age < 12 || age > 90) {
+                showToast("សូមបញ្ចូលអាយុចន្លោះ 12–90");
+                return;
+            }
+            maxHr = Math.round(208 - 0.7 * age);
+            try { localStorage.setItem(MAX_HR_KEY, String(maxHr)); } catch (e) { }
+            renderTrainingZones();
+            closeModal();
+            showToast(`Max HR បានកំណត់ជា ${maxHr} bpm`);
+        }
+
         function renderPaceGuide() {
             const container = document.getElementById("pace-cards-grid");
             container.innerHTML = paceGuide.map(item => `
-                <div class="snap-start shrink-0 w-[72vw] sm:w-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between gap-3">
+                <div class="snap-start shrink-0 w-[72vw] sm:w-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between gap-3 hover:border-emerald-300/80 dark:hover:border-emerald-700/60 transition">
                     <div>
                         <div class="h-1.5 w-10 rounded-full ${item.bar} mb-3"></div>
                         <div class="flex items-start justify-between gap-2">
@@ -824,14 +1153,10 @@
                             <button type="button" onclick="openInfoSheet('${escapeAttr(item.name)}', '${escapeAttr(item.purpose)}')"
                                 class="tooltip-trigger w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0">
                                 <span class="text-xs font-bold leading-none">ⓘ</span>
-                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">
-                                    ${item.purpose}
-                                </span>
+                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${item.purpose}</span>
                             </button>
                         </div>
-                        <div class="mt-2 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold tabular-nums ${item.color}">
-                            ${item.pace} /km
-                        </div>
+                        <div class="mt-2 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold tabular-nums ${item.color}">${item.pace} /km</div>
                     </div>
                     <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 khmer-text">
                         អារម្មណ៍៖ <span class="font-medium text-slate-700 dark:text-slate-300">${item.feel}</span>
@@ -857,9 +1182,7 @@
                             <button type="button" onclick="openInfoSheet('${escapeAttr(d.day + ' — ' + d.title)}', '${escapeAttr(d.tip)}')"
                                 class="tooltip-trigger w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0">
                                 <span class="text-xs font-bold">ⓘ</span>
-                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">
-                                    ${d.tip}
-                                </span>
+                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${d.tip}</span>
                             </button>
                         </div>
                         <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${badgeStyles[d.type]}">${d.title}</span>
@@ -867,6 +1190,27 @@
                     <p class="khmer-text text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">${d.subtitle}</p>
                 </div>
             `).join("");
+        }
+
+        function renderPreRaceChecklist() {
+            const container = document.getElementById("prerace-checklist");
+            container.innerHTML = preRaceItems.map(item => `
+                <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 cursor-pointer hover:bg-emerald-50/60 dark:hover:bg-emerald-950/25 transition">
+                    <input type="checkbox" class="workout-check w-4 h-4 rounded border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0"
+                        ${preRaceMap[item.id] ? 'checked' : ''} onchange="togglePreRace('${item.id}', this.checked)">
+                    <div class="min-w-0 leading-tight">
+                        <span class="block text-xs font-bold ${preRaceMap[item.id] ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${item.label}</span>
+                        <span class="block khmer-text text-[11px] text-slate-500 dark:text-slate-400">${item.kh}</span>
+                    </div>
+                </label>
+            `).join("");
+        }
+
+        function togglePreRace(id, checked) {
+            if (checked) preRaceMap[id] = true;
+            else delete preRaceMap[id];
+            savePreRace();
+            renderPreRaceChecklist();
         }
 
         function renderPhaseTabs() {
@@ -882,9 +1226,7 @@
                         class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition border active:scale-95 ${isActive
                         ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm dark:bg-emerald-600 dark:border-emerald-600'
                         : 'bg-white text-slate-600 border-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800'
-                    }">
-                        ${t.label}
-                    </button>
+                    }">${t.label}</button>
                 `;
             }).join("");
         }
@@ -899,7 +1241,6 @@
             const banner = document.getElementById("phase-banner");
             const tbody = document.getElementById("plan-table-body");
             const mobileCards = document.getElementById("plan-cards-mobile");
-            const callouts = document.getElementById("phase-callouts");
 
             const filtered = activeTab === "all" ? weeksData : weeksData.filter(w => w.p === activeTab);
 
@@ -910,7 +1251,6 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">21 Dec 2026 – 5 Dec 2027 • Progressive build to 21.1 KM</p>
                     </div>
                 `;
-                callouts.innerHTML = "";
             } else {
                 const p = phases.find(x => x.id === activeTab);
                 banner.innerHTML = `
@@ -928,112 +1268,51 @@
                         </div>
                     </div>
                 `;
-
-                if (activeTab === 2) {
-                    callouts.innerHTML = `
-                        <details class="group rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 p-4">
-                            <summary class="cursor-pointer font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-300 flex items-center justify-between list-none">
-                                <span>💡 ឧទាហរណ៍៖ Week 11 — Wednesday Tempo</span>
-                                <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </summary>
-                            <ol class="khmer-text mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-decimal list-inside">
-                                <li>Warm-up — 10 នាទី (Jog ស្រាលៗ Pace 7:45–8:30/km)</li>
-                                <li>Tempo — 5 នាទី (រត់ Pace 6:30–6:50/km)</li>
-                                <li>Recovery — 2 នាទី (Jog ឬដើរដើម្បីស្តារដង្ហើម)</li>
-                                <li>Tempo — 5 នាទី × 2 ជុំទៀត (សរុប 3 ជុំ)</li>
-                                <li>Cool-down — 5–10 នាទី (រត់យឺតៗ ឬដើរ)</li>
-                            </ol>
-                        </details>
-                    `;
-                } else if (activeTab === 3) {
-                    callouts.innerHTML = `
-                        <details class="group rounded-2xl bg-teal-50/70 dark:bg-teal-950/20 border border-teal-200/80 dark:border-teal-900/50 p-4">
-                            <summary class="cursor-pointer font-bold text-xs sm:text-sm text-teal-900 dark:text-teal-300 flex items-center justify-between list-none">
-                                <span>⚡ របៀបរត់ Interval (ឧទាហរណ៍ Week 26 — 5 × 600m)</span>
-                                <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </summary>
-                            <div class="khmer-text mt-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1.5">
-                                <p><span class="font-semibold">600m</span> រត់លឿន (Pace 5:45–6:05/km) + <span class="font-semibold">2–3 min</span> Jog/Walk — 5 ជុំ។</p>
-                                <p>Warm-up 10–15 នាទី និង Cool-down 10 នាទី។</p>
-                            </div>
-                        </details>
-                    `;
-                } else if (activeTab === 4) {
-                    callouts.innerHTML = `
-                        <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 p-4">
-                            <h4 class="font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-300 mb-2">ចំណុចសំខាន់នៅ Phase 4</h4>
-                            <ul class="khmer-text space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                                <li>☐ រៀនរក្សាល្បឿននៅចម្ងាយ 15–20KM</li>
-                                <li>☐ សាកល្បងស្បែកជើងថ្ងៃប្រកួត</li>
-                                <li>☐ សាកល្បងផឹកទឹក និងថាមពលពេលរត់យូរ</li>
-                                <li>☐ កុំយក Pace 5:00/km ទៅប្រើលើ Long Run ទាំងមូល</li>
-                            </ul>
-                        </div>
-                    `;
-                } else if (activeTab === 5) {
-                    callouts.innerHTML = `
-                        <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4">
-                            <h4 class="khmer-text font-bold text-xs sm:text-sm text-slate-900 dark:text-white mb-1.5">Tapering — កាត់បន្ថយចម្ងាយមុនប្រកួត</h4>
-                            <p class="khmer-text text-xs sm:text-sm text-slate-600 dark:text-slate-300">ឱ្យសាច់ដុំស្តារឡើងវិញ គេងឱ្យបានគ្រប់គ្រាន់ ផឹកទឹក និងកុំសាកល្បងស្បែកជើង ឬអាហារថ្មី។</p>
-                        </div>
-                    `;
-                } else {
-                    callouts.innerHTML = "";
-                }
             }
 
-            // MOBILE CARD LIST (iPhone 15 Pro optimized tap targets)
             mobileCards.innerHTML = filtered.map(row => {
-                const totalKm = (row.monKm + row.wedKm + row.friKm).toFixed(row.monKm % 1 || row.friKm % 1 ? 1 : 0);
+                const totalKm = (row.monKm + row.wedKm + row.friKm).toFixed(row.monKm % 1 || row.wedKm % 1 || row.friKm % 1 ? 1 : 0);
                 const kMon = `w${row.w}_mon`, kWed = `w${row.w}_wed`, kFri = `w${row.w}_fri`;
                 const isRaceWeek = row.w === 50;
                 const doneCount = (completedMap[kMon] ? 1 : 0) + (completedMap[kWed] ? 1 : 0) + (!isRaceWeek && completedMap[kFri] ? 1 : 0);
-                const targetCount = isRaceWeek ? 2 : 3;
-                const isAllDone = doneCount === targetCount;
+                const isAllDone = doneCount === (isRaceWeek ? 2 : 3);
 
                 return `
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border ${isAllDone ? 'border-emerald-300 dark:border-emerald-700/70' : 'border-slate-200/80 dark:border-slate-800'} p-3.5 shadow-sm transition">
+                    <div id="week-card-${row.w}" class="rounded-2xl bg-white dark:bg-slate-900 border ${isAllDone ? 'border-emerald-300 dark:border-emerald-700/70' : 'border-slate-200/80 dark:border-slate-800'} p-3.5 shadow-sm transition">
                         <div class="flex items-center justify-between mb-2.5">
                             <div class="flex items-center gap-2">
                                 <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold tabular-nums ${isAllDone ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white'}">W${row.w}</span>
                                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">~${totalKm} km</span>
-                                ${isAllDone ? '<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">✓ Done</span>' : ''}
                             </div>
                             <button type="button" onclick="openInfoSheet('Week ${row.w} Note', '${escapeAttr(row.note)}')"
                                 class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center active:scale-90 transition">
                                 <span class="text-xs font-bold">ⓘ</span>
                             </button>
                         </div>
-
                         <div class="space-y-1.5">
-                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kMon] ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : 'bg-slate-50 dark:bg-slate-800/40'} cursor-pointer active:scale-[0.99] transition">
+                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kMon] ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : 'bg-slate-50 dark:bg-slate-800/40'} cursor-pointer">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0"
-                                        ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)">
+                                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0" ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)">
                                     <span class="text-xs font-semibold ${completedMap[kMon] ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'} truncate">${row.mon}</span>
                                 </div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Mon</span>
                             </label>
-
-                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kWed] ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : 'bg-slate-50 dark:bg-slate-800/40'} cursor-pointer active:scale-[0.99] transition">
+                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kWed] ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : 'bg-slate-50 dark:bg-slate-800/40'} cursor-pointer">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0"
-                                        ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)">
+                                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0" ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)">
                                     <span class="text-xs font-semibold ${completedMap[kWed] ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'} truncate">${row.wed}</span>
                                 </div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0">Wed</span>
                             </label>
-
                             ${isRaceWeek ? `
                                 <div class="flex items-center justify-between p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50">
                                     <span class="text-xs font-bold text-amber-800 dark:text-amber-300">🏁 Sunday 5 Dec: 21.1KM Race</span>
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Race</span>
                                 </div>
                             ` : `
-                                <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kFri] ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : 'bg-emerald-50/40 dark:bg-emerald-950/15'} cursor-pointer active:scale-[0.99] transition">
+                                <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kFri] ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : 'bg-emerald-50/40 dark:bg-emerald-950/15'} cursor-pointer">
                                     <div class="flex items-center gap-3 min-w-0">
-                                        <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-emerald-400/70 dark:border-emerald-700 appearance-none shrink-0"
-                                            ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)">
+                                        <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-emerald-400/70 dark:border-emerald-700 appearance-none shrink-0" ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)">
                                         <span class="text-xs font-bold ${completedMap[kFri] ? 'line-through text-slate-400' : 'text-emerald-700 dark:text-emerald-400'} truncate">${row.fri}</span>
                                     </div>
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0">Fri Long</span>
@@ -1044,52 +1323,45 @@
                 `;
             }).join("");
 
-            // DESKTOP TABLE ROWS
             tbody.innerHTML = filtered.map(row => {
-                const totalKm = (row.monKm + row.wedKm + row.friKm).toFixed(row.monKm % 1 || row.friKm % 1 ? 1 : 0);
+                const totalKm = (row.monKm + row.wedKm + row.friKm).toFixed(row.monKm % 1 || row.wedKm % 1 || row.friKm % 1 ? 1 : 0);
                 const kMon = `w${row.w}_mon`, kWed = `w${row.w}_wed`, kFri = `w${row.w}_fri`;
                 const isRaceWeek = row.w === 50;
+                const isAllDone = completedMap[kMon] && completedMap[kWed] && (isRaceWeek || completedMap[kFri]);
 
                 return `
-                    <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/30 transition">
+                    <tr id="week-row-${row.w}" class="hover:bg-slate-50/90 dark:hover:bg-slate-800/30 transition border-l-4 ${isAllDone ? 'border-l-emerald-500' : 'border-l-transparent'}">
                         <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white tabular-nums">
-                            W${row.w}
-                            ${activeTab === 'all' ? `<span class="block text-[10px] font-medium text-slate-400">P${row.p}</span>` : ''}
+                            <span class="inline-flex items-center gap-1.5">
+                                W${row.w}
+                                ${isAllDone ? '<span class="text-[10px] text-emerald-600 dark:text-emerald-400">✓</span>' : ''}
+                            </span>
                         </td>
                         <td class="py-3.5 px-4">
                             <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                                <input type="checkbox" class="workout-check w-4 h-4 rounded border border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0"
-                                    ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)">
+                                <input type="checkbox" class="workout-check w-4 h-4 rounded border border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0" ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)">
                                 <span class="text-sm ${completedMap[kMon] ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${row.mon}</span>
                             </label>
                         </td>
                         <td class="py-3.5 px-4">
                             <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                                <input type="checkbox" class="workout-check w-4 h-4 rounded border border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0"
-                                    ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)">
+                                <input type="checkbox" class="workout-check w-4 h-4 rounded border border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0" ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)">
                                 <span class="text-sm font-medium ${completedMap[kWed] ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${row.wed}</span>
                             </label>
                         </td>
                         <td class="py-3.5 px-4">
-                            ${isRaceWeek ? `
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold">🏁 Race Week</span>
-                            ` : `
+                            ${isRaceWeek ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold">🏁 Race Week</span>` : `
                                 <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                                    <input type="checkbox" class="workout-check w-4 h-4 rounded border border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0"
-                                        ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)">
+                                    <input type="checkbox" class="workout-check w-4 h-4 rounded border border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0" ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)">
                                     <span class="text-sm font-semibold ${completedMap[kFri] ? 'line-through text-slate-400' : 'text-emerald-700 dark:text-emerald-400'}">${row.fri}</span>
                                 </label>
                             `}
                         </td>
-                        <td class="py-3.5 px-4 text-right font-semibold text-sm tabular-nums text-slate-600 dark:text-slate-300">
-                            ~${totalKm} km
-                        </td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-sm tabular-nums text-slate-600 dark:text-slate-300">~${totalKm} km</td>
                         <td class="py-3.5 px-4 text-center">
                             <span class="tooltip-trigger text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400" tabindex="0">
                                 <span class="text-xs font-bold">ⓘ</span>
-                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">
-                                    ${row.note}
-                                </span>
+                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${row.note}</span>
                             </span>
                         </td>
                     </tr>
@@ -1098,101 +1370,176 @@
         }
 
         function toggleWorkout(key, checked) {
-            if (checked) {
-                completedMap[key] = true;
-            } else {
-                delete completedMap[key];
-            }
+            if (checked) completedMap[key] = true;
+            else delete completedMap[key];
             saveProgress();
             renderPlanTable();
         }
 
         function updateStats() {
-            let totalWorkouts = 0, doneWorkouts = 0, totalKmPlan = 0, doneKm = 0, highestPhase = 1;
-
+            let totalWorkouts = 0, doneWorkouts = 0, totalKmPlan = 0, doneKm = 0, highestPhase = 1, activeWeeks = 0;
             weeksData.forEach(row => {
-                totalWorkouts++;
-                totalKmPlan += row.monKm;
-                if (completedMap[`w${row.w}_mon`]) { doneWorkouts++; doneKm += row.monKm; highestPhase = Math.max(highestPhase, row.p); }
-
-                totalWorkouts++;
-                totalKmPlan += row.wedKm;
-                if (completedMap[`w${row.w}_wed`]) { doneWorkouts++; doneKm += row.wedKm; highestPhase = Math.max(highestPhase, row.p); }
-
+                let weekDone = false;
+                totalWorkouts++; totalKmPlan += row.monKm;
+                if (completedMap[`w${row.w}_mon`]) { doneWorkouts++; doneKm += row.monKm; highestPhase = Math.max(highestPhase, row.p); weekDone = true; }
+                totalWorkouts++; totalKmPlan += row.wedKm;
+                if (completedMap[`w${row.w}_wed`]) { doneWorkouts++; doneKm += row.wedKm; highestPhase = Math.max(highestPhase, row.p); weekDone = true; }
                 if (row.w !== 50) {
-                    totalWorkouts++;
-                    totalKmPlan += row.friKm;
-                    if (completedMap[`w${row.w}_fri`]) { doneWorkouts++; doneKm += row.friKm; highestPhase = Math.max(highestPhase, row.p); }
+                    totalWorkouts++; totalKmPlan += row.friKm;
+                    if (completedMap[`w${row.w}_fri`]) { doneWorkouts++; doneKm += row.friKm; highestPhase = Math.max(highestPhase, row.p); weekDone = true; }
                 }
+                if (weekDone) activeWeeks++;
             });
 
             const pct = totalWorkouts ? Math.round((doneWorkouts / totalWorkouts) * 100) : 0;
             document.getElementById("stat-percent").textContent = `${pct}%`;
             document.getElementById("stat-progress-bar").style.width = `${pct}%`;
+            document.getElementById("stat-ring-arc").setAttribute("stroke-dasharray", `${pct}, 100`);
             document.getElementById("stat-workouts").textContent = doneWorkouts;
             document.getElementById("stat-workouts-total").textContent = `/ ${totalWorkouts}`;
             document.getElementById("stat-km").textContent = doneKm.toFixed(1);
             document.getElementById("stat-km-total").textContent = `/ ${Math.round(totalKmPlan)} KM`;
+            document.getElementById("stat-streak").textContent = activeWeeks;
+            document.getElementById("stat-streak-label").textContent = activeWeeks > 0 ? `បន្តភាពទៀងទាត់បាន ${activeWeeks} សប្ដាហ៍!` : "ចាប់ផ្ដើមសប្ដាហ៍ទី 1 ថ្ងៃនេះ!";
 
             const pObj = phases.find(p => p.id === highestPhase);
             document.getElementById("stat-phase").textContent = `${pObj.name}: ${pObj.title}`;
+
+            const next = getNextIncompleteWorkout();
+            if (next) {
+                document.getElementById("hero-current-week-badge").textContent = `Week ${next.week} • Jump`;
+                document.getElementById("next-workout-text").textContent = next.label;
+            } else {
+                document.getElementById("hero-current-week-badge").textContent = "All 50 Weeks Done!";
+                document.getElementById("next-workout-text").textContent = "🏁 Ready for Race Day!";
+            }
         }
 
-        // ============================================================
-        // 4. CHART.JS WEEKLY VOLUME
-        // ============================================================
         function renderChart() {
             const ctx = document.getElementById("kmChart").getContext("2d");
             const isDark = document.documentElement.classList.contains("dark");
             const gridColor = isDark ? "rgba(148,163,184,0.12)" : "rgba(148,163,184,0.2)";
             const textColor = isDark ? "#94a3b8" : "#64748b";
-
             if (kmChartInstance) kmChartInstance.destroy();
+
+            const completedData = weeksData.map(w => {
+                let km = 0;
+                if (completedMap[`w${w.w}_mon`]) km += w.monKm;
+                if (completedMap[`w${w.w}_wed`]) km += w.wedKm;
+                if (w.w !== 50 && completedMap[`w${w.w}_fri`]) km += w.friKm;
+                return +km.toFixed(1);
+            });
+
+            const remainingData = weeksData.map((w, i) => {
+                const total = +(w.monKm + w.wedKm + w.friKm).toFixed(1);
+                return Math.max(0, +(total - completedData[i]).toFixed(1));
+            });
 
             kmChartInstance = new Chart(ctx, {
                 type: "bar",
                 data: {
                     labels: weeksData.map(w => `W${w.w}`),
-                    datasets: [{
-                        label: "Total KM",
-                        data: weeksData.map(w => +(w.monKm + w.wedKm + w.friKm).toFixed(1)),
-                        backgroundColor: weeksData.map(w => phases.find(p => p.id === w.p).color),
-                        borderRadius: 4,
-                        borderSkipped: false
-                    }]
+                    datasets: [
+                        {
+                            label: "Completed KM",
+                            data: completedData,
+                            backgroundColor: "#10b981",
+                            borderRadius: 4,
+                            stack: "vol"
+                        },
+                        {
+                            label: "Planned / Remaining KM",
+                            data: remainingData,
+                            backgroundColor: weeksData.map(w => {
+                                const hex = phases.find(p => p.id === w.p).color;
+                                return hex + (isDark ? "66" : "80");
+                            }),
+                            borderRadius: 4,
+                            stack: "vol"
+                        }
+                    ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { mode: "index", intersect: false },
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: isDark ? "#1e293b" : "#0f172a",
-                            padding: 10,
-                            cornerRadius: 8,
-                            callbacks: { label: (ctx) => ` ${ctx.parsed.y} KM (approx.)` }
+                            callbacks: {
+                                footer: (items) => {
+                                    const sum = items.reduce((a, b) => a + b.parsed.y, 0);
+                                    return `Total: ${sum.toFixed(1)} KM`;
+                                }
+                            }
                         }
                     },
                     scales: {
-                        x: { grid: { display: false }, ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 10, font: { size: 10 } } },
-                        y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } }
+                        x: { stacked: true, grid: { display: false }, ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 10, font: { size: 10 } } },
+                        y: { stacked: true, beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } }
                     }
                 }
             });
         }
 
-        // ============================================================
-        // 5. LIVE COUNTDOWN TIMER (Sunday, 5 Dec 2027 05:30 ICT)
-        // ============================================================
+        function exportProgress() {
+            const payload = {
+                app: "Angkor Wat Half Marathon 2027",
+                exportedAt: new Date().toISOString(),
+                maxHr,
+                completedMap,
+                preRaceMap
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "angkor-hm-2027-progress.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("✓ បាន Export ឯកសារ Backup");
+        }
+
+        function importProgress(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.completedMap && typeof data.completedMap === "object") {
+                        completedMap = data.completedMap;
+                        saveProgress();
+                    }
+                    if (data.preRaceMap && typeof data.preRaceMap === "object") {
+                        preRaceMap = data.preRaceMap;
+                        savePreRace();
+                        renderPreRaceChecklist();
+                    }
+                    if (data.maxHr >= 150 && data.maxHr <= 225) {
+                        maxHr = Number(data.maxHr);
+                        try { localStorage.setItem(MAX_HR_KEY, String(maxHr)); } catch (err) { }
+                        renderTrainingZones();
+                    }
+                    renderPlanTable();
+                    showToast("✓ បាន Import ទិន្នន័យជោគជ័យ");
+                } catch (err) {
+                    showToast("ឯកសារ JSON មិនត្រឹមត្រូវទេ");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+
         function updateCountdown() {
             const raceDate = new Date("2027-12-05T05:30:00+07:00").getTime();
             const diff = Math.max(0, raceDate - Date.now());
-
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const mins = Math.floor((diff / (1000 * 60)) % 60);
             const secs = Math.floor((diff / 1000) % 60);
-
             document.getElementById("cd-days").textContent = String(days).padStart(3, "0");
             document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
             document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
@@ -1200,38 +1547,57 @@
             document.getElementById("nav-countdown").textContent = `${days}d left`;
         }
 
-        // ============================================================
-        // 6. THEME TOGGLE & RESET
-        // ============================================================
         function initTheme() {
-            try {
-                if (localStorage.getItem(THEME_KEY) === "dark") document.documentElement.classList.add("dark");
-            } catch (e) { }
-
+            try { if (localStorage.getItem(THEME_KEY) === "dark") document.documentElement.classList.add("dark"); } catch (e) { }
             document.getElementById("theme-toggle").addEventListener("click", () => {
                 document.documentElement.classList.toggle("dark");
-                try {
-                    localStorage.setItem(THEME_KEY, document.documentElement.classList.contains("dark") ? "dark" : "light");
-                } catch (e) { }
+                try { localStorage.setItem(THEME_KEY, document.documentElement.classList.contains("dark") ? "dark" : "light"); } catch (e) { }
                 renderChart();
             });
         }
 
-        document.getElementById("reset-progress-btn").addEventListener("click", () => {
-            if (confirm("Reset all running progress?")) {
-                completedMap = {};
-                saveProgress();
-                renderPlanTable();
+        function initScrollProgress() {
+            window.addEventListener("scroll", () => {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+                document.getElementById("scroll-progress").style.width = `${pct}%`;
+            }, { passive: true });
+        }
+
+        document.getElementById("max-hr-input").addEventListener("change", (e) => {
+            const val = Number(e.target.value);
+            if (val >= 150 && val <= 225) {
+                maxHr = val;
+                try { localStorage.setItem(MAX_HR_KEY, String(maxHr)); } catch (err) { }
+                renderTrainingZones();
+                showToast(`Max HR: ${maxHr} bpm`);
             }
         });
 
-        // ============================================================
-        // 7. INITIALIZE
-        // ============================================================
+        document.getElementById("reset-progress-btn").addEventListener("click", () => {
+            openModal(
+                "Reset Training Progress?",
+                `<p class="khmer-text text-sm text-slate-600 dark:text-slate-300">តើអ្នកប្រាកដជាចង់លុបវឌ្ឍនភាពហ្វឹកហាត់ទាំងអស់មែនទេ? (អ្នកអាច Export backup មុនពេលលុបបាន)</p>`,
+                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                 <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 transition">Yes, Reset</button>`
+            );
+        });
+
+        function confirmResetProgress() {
+            completedMap = {};
+            saveProgress();
+            renderPlanTable();
+            closeModal();
+            showToast("បាន Reset ទិន្នន័យរួចរាល់");
+        }
+
         window.addEventListener("DOMContentLoaded", () => {
             initTheme();
+            initScrollProgress();
+            renderTrainingZones();
             renderPaceGuide();
             renderWeeklySchedule();
+            renderPreRaceChecklist();
             renderPhaseTabs();
             renderPlanTable();
             updateStats();
