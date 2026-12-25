@@ -50,8 +50,8 @@
         body {
             font-family: 'Inter', 'Kantumruy Pro', sans-serif;
             -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-            touch-action: manipulation;
+            overflow-x: clip;
+            touch-action: pan-y pinch-zoom;
         }
 
         .khmer-text {
@@ -78,6 +78,30 @@
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }
+
+        /* Smooth Native iOS Carousel Track */
+        .ios-swipe-track {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scroll-padding-inline: 1rem;
+            scroll-snap-type: x proximity;
+            touch-action: pan-x pan-y;
+            transform: translateZ(0);
+        }
+
+        /* GPU Acceleration for Swipeable Cards */
+        .ios-swipe-card {
+            scroll-snap-align: start;
+            scroll-snap-stop: normal;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+        }
+
+        .ios-swipe-card:active {
+            transform: scale(0.985) translate3d(0, 0, 0);
         }
 
         /* Modern Glass */
@@ -194,7 +218,10 @@
 
         .mobile-dock {
             bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-            box-shadow: 0 18px 40px -10px rgba(2, 44, 34, 0.32), 0 4px 16px rgba(0, 0, 0, 0.12);
+            box-shadow:
+                0 20px 44px -12px rgba(2, 44, 34, 0.28),
+                0 2px 10px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.55);
         }
 
         #info-sheet-panel {
@@ -256,8 +283,8 @@
             --app-ink: #10231d;
             --app-muted: #64748b;
             --app-line: rgba(15, 55, 39, .09);
-            --app-surface: rgba(255, 255, 255, .92);
-            --app-shadow: 0 12px 36px -24px rgba(11, 55, 39, .22), 0 2px 8px rgba(15, 45, 34, .03);
+            --app-surface: rgba(255, 255, 255, .96);
+            --app-shadow: 0 8px 24px -16px rgba(11, 55, 39, .16), 0 1px 3px rgba(15, 45, 34, .04);
             --ease-out: cubic-bezier(.2, .75, .25, 1);
         }
 
@@ -343,10 +370,11 @@
         }
 
         .dark .surface-card {
-            --app-line: rgba(148, 163, 184, .13);
-            --app-surface: rgba(15, 27, 23, .88);
+            --app-line: rgba(148, 163, 184, .12);
+            --app-surface: rgba(13, 25, 21, .92);
             background: var(--app-surface);
             border-color: var(--app-line);
+            box-shadow: 0 10px 28px -18px rgba(0, 0, 0, .5);
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -785,9 +813,8 @@
                 <span class="text-[11px] font-medium text-slate-400 sm:hidden shrink-0">Swipe →</span>
             </div>
 
-            <!-- 6 cards in balanced sm:grid-cols-2 lg:grid-cols-3 -->
             <div id="pace-cards-grid"
-                class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4 no-scrollbar">
+                class="ios-swipe-track flex overflow-x-auto gap-3.5 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4 no-scrollbar">
             </div>
         </section>
 
@@ -806,7 +833,7 @@
             </div>
 
             <div id="weekly-grid"
-                class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-7 lg:gap-3 no-scrollbar">
+                class="ios-swipe-track flex overflow-x-auto gap-3 pb-3 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-7 lg:gap-3 no-scrollbar">
             </div>
         </section>
 
@@ -1792,11 +1819,11 @@
 
         function renderPaceGuide() {
             document.getElementById("pace-cards-grid").innerHTML = paceGuide.map(item => `
-                <div class="surface-card snap-start shrink-0 w-[76vw] max-w-[290px] sm:max-w-none sm:w-auto rounded-2xl border p-5 flex flex-col justify-between gap-4 transition">
+                <div class="ios-swipe-card surface-card shrink-0 w-[82vw] max-w-[310px] sm:max-w-none sm:w-auto rounded-[22px] border p-5 flex flex-col justify-between gap-4">
                     <div>
                         <div class="h-1.5 w-12 rounded-full ${item.bar} mb-3.5"></div>
                         <div class="flex items-start justify-between gap-2">
-                            <h3 class="font-bold text-base text-slate-900 dark:text-white">${item.name}</h3>
+                            <h3 class="font-bold text-[15px] text-slate-900 dark:text-white">${item.name}</h3>
                             <button type="button" onclick="openInfoSheet('${escapeAttr(item.name)}', '${escapeAttr(item.purpose)}')"
                                 class="tooltip-trigger w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition">
                                 <span class="text-xs font-bold leading-none">ⓘ</span>
@@ -1828,7 +1855,7 @@
                 rest: "bg-slate-300 dark:bg-slate-700"
             };
             document.getElementById("weekly-grid").innerHTML = weeklyStructure.map(d => `
-                <div class="surface-card snap-start shrink-0 w-[46vw] max-w-[185px] sm:max-w-none sm:w-44 lg:w-auto rounded-2xl border overflow-hidden flex flex-col transition">
+                <div class="ios-swipe-card surface-card shrink-0 w-[52vw] max-w-[200px] sm:max-w-none sm:w-44 lg:w-auto rounded-[20px] border overflow-hidden flex flex-col">
                     <div class="h-1.5 w-full ${topBars[d.type]}"></div>
                     <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
                         <div>
@@ -1840,7 +1867,7 @@
                                     <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${d.tip}</span>
                                 </button>
                             </div>
-                            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${badgeStyles[d.type]}">${d.title}</span>
+                            <span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${badgeStyles[d.type]}">${d.title}</span>
                         </div>
                         <p class="khmer-text text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">${d.subtitle}</p>
                     </div>
@@ -2175,7 +2202,7 @@
 
         function refreshRevealTargets() {
             if (!revealObserver) return;
-            const targets = document.querySelectorAll('main > section, #best-records-grid > div, #pace-cards-grid > div, #weekly-grid > div, #plan-cards-mobile > div');
+            const targets = document.querySelectorAll('main > section, #best-records-grid > div, #plan-cards-mobile > div');
             targets.forEach(el => {
                 if (el.dataset.revealBound === "true") return;
                 el.dataset.revealBound = "true";
@@ -2186,7 +2213,7 @@
 
         function initMotionEffects() {
             const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            const targets = document.querySelectorAll('main > section, #best-records-grid > div, #pace-cards-grid > div, #weekly-grid > div, #plan-cards-mobile > div');
+            const targets = document.querySelectorAll('main > section, #best-records-grid > div, #plan-cards-mobile > div');
             if (reduceMotion || !("IntersectionObserver" in window)) {
                 targets.forEach(el => el.classList.add("is-visible"));
                 return;
