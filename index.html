@@ -364,27 +364,55 @@
         }
 
         .surface-card {
-            background: var(--app-surface);
-            border-color: var(--app-line);
-            box-shadow: var(--app-shadow);
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(15, 55, 39, 0.08);
+            box-shadow:
+                0 1px 2px rgba(15, 45, 34, 0.03),
+                0 10px 30px -18px rgba(11, 55, 39, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
         }
 
         .dark .surface-card {
-            --app-line: rgba(148, 163, 184, .12);
-            --app-surface: rgba(13, 25, 21, .92);
-            background: var(--app-surface);
-            border-color: var(--app-line);
-            box-shadow: 0 10px 28px -18px rgba(0, 0, 0, .5);
+            background: linear-gradient(180deg, rgba(16, 32, 26, 0.94) 0%, rgba(10, 22, 18, 0.96) 100%);
+            border-color: rgba(148, 163, 184, 0.12);
+            box-shadow:
+                0 1px 2px rgba(0, 0, 0, 0.35),
+                0 14px 34px -20px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .modern-tile {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
+            border: 1px solid rgba(15, 55, 39, 0.08);
+            box-shadow:
+                0 1px 2px rgba(15, 45, 34, 0.03),
+                0 8px 20px -16px rgba(6, 78, 59, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s ease;
+        }
+
+        .dark .modern-tile {
+            background: linear-gradient(180deg, rgba(22, 39, 33, 0.72) 0%, rgba(13, 25, 21, 0.85) 100%);
+            border-color: rgba(148, 163, 184, 0.12);
+            box-shadow:
+                0 10px 24px -18px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
 
         @media (hover: hover) and (pointer: fine) {
 
+            .modern-tile:hover,
             #pace-cards-grid>div:hover,
             #weekly-grid>div:hover,
             #best-records-grid>div:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 16px 32px -22px rgba(6, 78, 59, .30);
-                border-color: rgba(16, 185, 129, .32);
+                transform: translateY(-3px);
+                box-shadow: 0 20px 36px -22px rgba(6, 78, 59, 0.28), 0 0 0 1px rgba(16, 185, 129, 0.18);
+                border-color: rgba(16, 185, 129, 0.35);
             }
         }
 
@@ -909,7 +937,7 @@
 
             <!-- Sticky Phase Tabs Bar -->
             <div id="phase-tabs"
-                class="flex overflow-x-auto gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar"></div>
+                class="flex overflow-x-auto gap-2 pb-1 px-4 sm:px-0 sm:flex-wrap no-scrollbar"></div>
 
             <!-- Upgraded Phase Banner -->
             <div id="phase-banner" class="surface-card rounded-2xl border p-4 sm:p-6"></div>
@@ -1471,43 +1499,39 @@
                     icon: "🏅",
                     value: best5 ? formatPace(best5.paceSec) : "—",
                     sub: best5 ? `/km (${best5.distKm.toFixed(2)}k)` : "No 5k yet",
-                    accent: "text-emerald-600 dark:text-emerald-400",
-                    border: "border-emerald-200/60 dark:border-emerald-900/50"
+                    accent: "text-emerald-600 dark:text-emerald-400"
                 },
                 {
                     label: "Best 3 KM",
                     icon: "⚡",
                     value: best3 ? formatPace(best3.paceSec) : "—",
                     sub: best3 ? `/km (${best3.distKm.toFixed(2)}k)` : "No 3k yet",
-                    accent: "text-teal-600 dark:text-teal-400",
-                    border: "border-slate-200/70 dark:border-slate-800"
+                    accent: "text-teal-600 dark:text-teal-400"
                 },
                 {
                     label: "Longest Run",
                     icon: "🛣️",
                     value: longestRun ? `${longestRun.distKm.toFixed(2)}k` : "—",
                     sub: longestRun ? `@ ${formatPace(longestRun.paceSec)}/km` : "—",
-                    accent: "text-amber-600 dark:text-amber-400",
-                    border: "border-amber-200/60 dark:border-amber-900/50"
+                    accent: "text-amber-600 dark:text-amber-400"
                 },
                 {
                     label: "Fastest Pace",
                     icon: "🚀",
                     value: fastestOverall ? formatPace(fastestOverall.paceSec) : "—",
                     sub: fastestOverall ? `${fastestOverall.distKm.toFixed(2)}k (${fastestOverall.label || formatDateLabel(fastestOverall.date)})` : "—",
-                    accent: "text-slate-500 dark:text-slate-400",
-                    border: "border-slate-200/70 dark:border-slate-800"
+                    accent: "text-slate-500 dark:text-slate-400"
                 }
             ];
 
             document.getElementById("best-records-grid").innerHTML = cards.map(c => `
-                <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/40 border ${c.border} transition">
+                <div class="modern-tile p-4 rounded-2xl flex flex-col justify-between gap-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${c.label}</span>
-                        <span class="text-sm leading-none">${c.icon}</span>
+                        <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 shadow-sm flex items-center justify-center text-sm leading-none">${c.icon}</span>
                     </div>
-                    <div class="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
-                        <span class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">${c.value}</span>
+                    <div class="flex flex-wrap items-baseline gap-x-1.5">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">${c.value}</span>
                         <span class="text-[11px] font-semibold ${c.accent}">${c.sub}</span>
                     </div>
                 </div>
@@ -1819,21 +1843,25 @@
 
         function renderPaceGuide() {
             document.getElementById("pace-cards-grid").innerHTML = paceGuide.map(item => `
-                <div class="ios-swipe-card surface-card shrink-0 w-[82vw] max-w-[310px] sm:max-w-none sm:w-auto rounded-[22px] border p-5 flex flex-col justify-between gap-4">
+                <div class="ios-swipe-card modern-tile shrink-0 w-[82vw] max-w-[310px] sm:max-w-none sm:w-auto rounded-[24px] p-5 flex flex-col justify-between gap-4">
                     <div>
-                        <div class="h-1.5 w-12 rounded-full ${item.bar} mb-3.5"></div>
-                        <div class="flex items-start justify-between gap-2">
-                            <h3 class="font-bold text-[15px] text-slate-900 dark:text-white">${item.name}</h3>
+                        <div class="flex items-center justify-between gap-2 mb-3.5">
+                            <div class="h-1.5 w-10 rounded-full ${item.bar}"></div>
                             <button type="button" onclick="openInfoSheet('${escapeAttr(item.name)}', '${escapeAttr(item.purpose)}')"
-                                class="tooltip-trigger w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition">
+                                class="tooltip-trigger w-7 h-7 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition shadow-sm">
                                 <span class="text-xs font-bold leading-none">ⓘ</span>
                                 <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${item.purpose}</span>
                             </button>
                         </div>
-                        <div class="mt-2.5 inline-flex items-center px-3 py-1.5 rounded-xl text-sm font-extrabold tabular-nums ${item.color}">${item.pace} /km</div>
+                        <h3 class="font-bold text-[15px] tracking-tight text-slate-900 dark:text-white">${item.name}</h3>
+                        <div class="mt-2.5 inline-flex items-baseline gap-1 px-3 py-1.5 rounded-xl text-sm font-extrabold tabular-nums border border-current/10 ${item.color}">
+                            <span>${item.pace}</span>
+                            <span class="text-[11px] font-semibold opacity-75">/km</span>
+                        </div>
                     </div>
-                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 khmer-text leading-relaxed">
-                        អារម្មណ៍៖ <span class="font-medium text-slate-700 dark:text-slate-200">${item.feel}</span>
+                    <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80 flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400 khmer-text leading-relaxed">
+                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full ${item.bar} shrink-0"></span>
+                        <span>អារម្មណ៍៖ <span class="font-medium text-slate-700 dark:text-slate-200">${item.feel}</span></span>
                     </div>
                 </div>
             `).join("");
@@ -1855,19 +1883,19 @@
                 rest: "bg-slate-300 dark:bg-slate-700"
             };
             document.getElementById("weekly-grid").innerHTML = weeklyStructure.map(d => `
-                <div class="ios-swipe-card surface-card shrink-0 w-[52vw] max-w-[200px] sm:max-w-none sm:w-44 lg:w-auto rounded-[20px] border overflow-hidden flex flex-col">
-                    <div class="h-1.5 w-full ${topBars[d.type]}"></div>
-                    <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+                <div class="ios-swipe-card modern-tile shrink-0 w-[52vw] max-w-[200px] sm:max-w-none sm:w-44 lg:w-auto rounded-[22px] flex flex-col">
+                    <div class="h-1 w-full ${topBars[d.type]} opacity-90"></div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                         <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">${d.short}</span>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">${d.short}</span>
                                 <button type="button" onclick="openInfoSheet('${escapeAttr(d.day + ' — ' + d.title)}', '${escapeAttr(d.tip)}')"
-                                    class="tooltip-trigger w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition">
-                                    <span class="text-xs font-bold">ⓘ</span>
+                                    class="tooltip-trigger w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition shadow-sm">
+                                    <span class="text-[11px] font-bold">ⓘ</span>
                                     <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${d.tip}</span>
                                 </button>
                             </div>
-                            <span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${badgeStyles[d.type]}">${d.title}</span>
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm ${badgeStyles[d.type]}">${d.title}</span>
                         </div>
                         <p class="khmer-text text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">${d.subtitle}</p>
                     </div>
@@ -1877,7 +1905,9 @@
 
         function renderPreRaceChecklist() {
             document.getElementById("prerace-checklist").innerHTML = preRaceItems.map(item => `
-                <label class="flex items-center gap-3 p-3 rounded-xl border transition cursor-pointer ${preRaceMap[item.id] ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/70 dark:border-emerald-800/40' : 'bg-slate-50/80 dark:bg-slate-800/40 border-transparent hover:border-emerald-200 dark:hover:border-emerald-800/40'}">
+                <label class="flex items-center gap-3 p-3 rounded-2xl border transition-all duration-200 cursor-pointer ${preRaceMap[item.id]
+                    ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-300/70 dark:border-emerald-700/50 shadow-sm'
+                    : 'bg-slate-50/90 dark:bg-slate-800/45 border-slate-200/60 dark:border-slate-700/50 hover:border-emerald-300 dark:hover:border-emerald-700/60 hover:-translate-y-0.5'}">
                     <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0"
                         ${preRaceMap[item.id] ? 'checked' : ''} onchange="togglePreRace('${item.id}', this.checked)">
                     <div class="min-w-0 leading-tight">
@@ -1938,18 +1968,26 @@
                 const totalKm = sum.toFixed(sum % 1 ? 1 : 0);
                 const kMon = `w${row.w}_mon`, kWed = `w${row.w}_wed`, kFri = `w${row.w}_fri`;
                 const isRaceWeek = row.w === 50;
+                const totalCount = isRaceWeek ? 2 : 3;
                 const doneCount = (completedMap[kMon] ? 1 : 0) + (completedMap[kWed] ? 1 : 0) + (!isRaceWeek && completedMap[kFri] ? 1 : 0);
-                const isAllDone = doneCount === (isRaceWeek ? 2 : 3);
+                const isAllDone = doneCount === totalCount;
+                const weekPct = Math.round((doneCount / totalCount) * 100);
 
                 return `
                     <div id="week-card-${row.w}" class="surface-card rounded-2xl border ${isAllDone ? 'border-emerald-400/80 dark:border-emerald-700/80' : ''} p-4 transition">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold tabular-nums ${isAllDone ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white'}">W${row.w}</span>
-                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">~${totalKm} km</span>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold tabular-nums shadow-sm ${isAllDone ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100'}">W${row.w}</span>
+                                <div>
+                                    <span class="block text-xs font-bold text-slate-800 dark:text-slate-100 tabular-nums">~${totalKm} km</span>
+                                    <span class="block text-[10px] font-semibold text-slate-400 tabular-nums">${doneCount}/${totalCount} completed</span>
+                                </div>
                             </div>
                             <button type="button" onclick="openInfoSheet('Week ${row.w} Note', '${escapeAttr(row.note)}')"
-                                class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center active:scale-90 transition"><span class="text-xs font-bold">ⓘ</span></button>
+                                class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-500 flex items-center justify-center active:scale-90 transition"><span class="text-xs font-bold">ⓘ</span></button>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full rounded-full transition-all duration-300 ${isAllDone ? 'bg-emerald-500' : 'bg-emerald-400/80'}" style="width: ${weekPct}%"></div>
                         </div>
                         <div class="space-y-2">
                             <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kMon] ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : 'bg-slate-50 dark:bg-slate-800/40'} cursor-pointer">
