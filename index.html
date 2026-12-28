@@ -48,22 +48,30 @@
 
     <style>
         /* ================================================================
-           ANGKOR DUAL 21.1K 2027 — ULTRA-LUXURY EDITORIAL UI SYSTEM
+           ANGKOR DUAL 21.1K 2027 — iPHONE 15 PRO EDITORIAL UI SYSTEM
            ================================================================ */
         :root {
             color-scheme: light;
             --app-bg: #f6f5f1;
             --app-ink: #0d1f18;
             --app-muted: #5e6d66;
-            --app-line: rgba(13, 31, 24, 0.075);
+            --app-line: rgba(13, 31, 24, 0.08);
             --app-surface: rgba(255, 255, 255, 0.88);
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-            --gold-glow: rgba(245, 158, 11, 0.28);
-            --emerald-glow: rgba(16, 185, 129, 0.22);
+            --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+            --gold-glow: rgba(245, 158, 11, 0.32);
+            --emerald-glow: rgba(16, 185, 129, 0.24);
+            --header-h: 56px;
+        }
+
+        @media (min-width: 640px) {
+            :root {
+                --header-h: 64px;
+            }
         }
 
         html {
-            scroll-padding-top: 88px;
+            scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 56px);
         }
 
         html,
@@ -79,31 +87,30 @@
             min-height: 100svh;
             background-color: var(--app-bg);
             background-image:
-                radial-gradient(ellipse 65% 45% at 8% 0%, rgba(16, 185, 129, 0.09), transparent 60%),
-                radial-gradient(ellipse 55% 40% at 96% 10%, rgba(245, 158, 11, 0.08), transparent 55%),
-                radial-gradient(ellipse 70% 50% at 50% 100%, rgba(13, 148, 136, 0.05), transparent 65%),
-                linear-gradient(180deg, #faf9f6 0%, #f1f0ea 100%);
+                radial-gradient(ellipse 70% 42% at 10% 0%, rgba(16, 185, 129, 0.11), transparent 60%),
+                radial-gradient(ellipse 58% 38% at 95% 8%, rgba(245, 158, 11, 0.11), transparent 55%),
+                linear-gradient(180deg, #faf9f6 0%, #f0efe9 100%);
             color: var(--app-ink);
             text-rendering: optimizeLegibility;
             -webkit-font-smoothing: antialiased;
         }
 
-        .dark {
+        html.dark {
             color-scheme: dark;
         }
 
-        .dark body {
+        html.dark body {
             background-color: #050a08;
             background-image:
-                radial-gradient(ellipse 60% 45% at 5% -5%, rgba(16, 185, 129, 0.16), transparent 60%),
-                radial-gradient(ellipse 50% 35% at 95% 15%, rgba(217, 119, 6, 0.11), transparent 55%),
-                radial-gradient(ellipse 70% 40% at 50% 100%, rgba(6, 78, 59, 0.14), transparent 60%),
-                linear-gradient(180deg, #050a08 0%, #070e0c 100%);
+                radial-gradient(ellipse 65% 42% at 8% -4%, rgba(16, 185, 129, 0.19), transparent 60%),
+                radial-gradient(ellipse 55% 36% at 94% 12%, rgba(245, 158, 11, 0.13), transparent 55%),
+                linear-gradient(180deg, #050a08 0%, #070f0c 100%);
             color: #f1f5f3;
         }
 
         .khmer-text {
             font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            line-height: 1.65;
         }
 
         /* iPhone 15 Pro Safe Area Helpers */
@@ -116,7 +123,7 @@
         }
 
         .pb-nav-safe {
-            padding-bottom: calc(6.8rem + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -128,62 +135,69 @@
             scrollbar-width: none;
         }
 
-        /* Smooth Native iOS Carousel Track */
+        /* Smooth Native iOS Carousel Track with Edge Fade */
         .ios-swipe-track {
             -webkit-overflow-scrolling: touch;
             overscroll-behavior-x: contain;
             scroll-padding-inline: 1rem;
             scroll-snap-type: x proximity;
             touch-action: pan-x pan-y;
-            transform: translateZ(0);
+            mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+        }
+
+        @media (min-width: 640px) {
+            .ios-swipe-track {
+                mask-image: none;
+                -webkit-mask-image: none;
+            }
         }
 
         .ios-swipe-card {
             scroll-snap-align: start;
             scroll-snap-stop: normal;
-            transform: translate3d(0, 0, 0);
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease;
+            transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
         }
 
         .ios-swipe-card:active {
-            transform: scale(0.985) translate3d(0, 0, 0);
+            transform: scale(0.982);
         }
 
         /* Modern Glass Header */
         header {
-            background: rgba(250, 249, 246, 0.78);
-            border-color: rgba(13, 31, 24, 0.07);
-            box-shadow: 0 4px 24px -18px rgba(3, 29, 22, 0.28);
+            background: rgba(250, 249, 246, 0.8);
+            border-color: rgba(13, 31, 24, 0.08);
+            box-shadow: 0 6px 24px -18px rgba(3, 29, 22, 0.3);
             -webkit-backdrop-filter: blur(24px) saturate(190%);
             backdrop-filter: blur(24px) saturate(190%);
         }
 
-        .dark header {
+        html.dark header {
             background: rgba(5, 10, 8, 0.78);
-            border-color: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 4px 28px -18px rgba(0, 0, 0, 0.75);
+            border-color: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 6px 28px -18px rgba(0, 0, 0, 0.8);
         }
 
         #scroll-progress {
-            background: linear-gradient(90deg, #059669 0%, #34d399 45%, #fbbf24 100%);
-            box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+            background: linear-gradient(90deg, #059669 0%, #34d399 48%, #fbbf24 100%);
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
         }
 
         /* Floating Mobile Glass Dock */
         .glass-dock {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.84);
             backdrop-filter: blur(26px) saturate(200%);
             -webkit-backdrop-filter: blur(26px) saturate(200%);
         }
 
-        .dark .glass-dock {
-            background: rgba(10, 18, 15, 0.82);
+        html.dark .glass-dock {
+            background: rgba(10, 18, 15, 0.84);
         }
 
         #nav-active-pill {
-            transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+            transition: transform 0.36s var(--ease-ios);
             will-change: transform;
         }
 
@@ -191,7 +205,7 @@
             color: #047857;
         }
 
-        .dark .mobile-nav-item.active {
+        html.dark .mobile-nav-item.active {
             color: #34d399;
         }
 
@@ -200,15 +214,21 @@
         }
 
         .mobile-nav-item svg {
-            transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+            transition: transform 0.25s var(--ease-ios);
         }
 
         .mobile-dock {
-            bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+            bottom: max(0.65rem, env(safe-area-inset-bottom, 0px));
             box-shadow:
-                0 22px 48px -14px rgba(3, 29, 22, 0.32),
-                0 2px 10px rgba(0, 0, 0, 0.06),
+                0 20px 44px -14px rgba(3, 29, 22, 0.36),
+                0 2px 10px rgba(0, 0, 0, 0.08),
                 inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        html.dark .mobile-dock {
+            box-shadow:
+                0 22px 48px -12px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
 
         /* Desktop Hover Tooltip */
@@ -261,7 +281,7 @@
             box-shadow: 0 2px 8px -2px rgba(3, 29, 22, 0.12), 0 0 0 1px rgba(16, 185, 129, 0.15);
         }
 
-        .dark .desktop-nav-link.active {
+        html.dark .desktop-nav-link.active {
             color: #fbbf24;
             background: rgba(255, 255, 255, 0.08);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(251, 191, 36, 0.2);
@@ -269,17 +289,19 @@
 
         /* Luxury Checkbox */
         .workout-check {
-            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+            min-width: 20px;
+            min-height: 20px;
+            transition: transform 0.16s var(--ease-ios), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
 
         .workout-check:active {
-            transform: scale(0.82);
+            transform: scale(0.84);
         }
 
         .workout-check:checked {
             background-color: #059669;
             border-color: #059669;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.38);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
             background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
             background-size: 85%;
             background-position: center;
@@ -290,14 +312,13 @@
         .angkor-gradient {
             isolation: isolate;
             background:
-                radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.34), transparent 38%),
-                radial-gradient(circle at 12% 92%, rgba(16, 185, 129, 0.32), transparent 44%),
-                radial-gradient(circle at 55% 50%, rgba(4, 120, 87, 0.25), transparent 55%),
-                linear-gradient(135deg, #021a14 0%, #064e3b 48%, #090d11 100%);
+                radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.36), transparent 40%),
+                radial-gradient(circle at 12% 92%, rgba(16, 185, 129, 0.34), transparent 46%),
+                linear-gradient(135deg, #021a14 0%, #064e3b 50%, #090d11 100%);
             box-shadow:
-                0 28px 70px -28px rgba(2, 26, 20, 0.65),
-                0 0 0 1px rgba(251, 191, 36, 0.14),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+                0 26px 64px -26px rgba(2, 26, 20, 0.7),
+                0 0 0 1px rgba(251, 191, 36, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         .angkor-gradient::after {
@@ -318,23 +339,22 @@
 
         /* Luxury Surface Card */
         .surface-card {
-            background: rgba(255, 255, 255, 0.88);
-            border-color: rgba(13, 31, 24, 0.07);
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(13, 31, 24, 0.08);
             box-shadow:
                 0 1px 2px rgba(13, 31, 24, 0.03),
-                0 12px 32px -20px rgba(3, 29, 22, 0.14),
+                0 12px 30px -20px rgba(3, 29, 22, 0.15),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), border-color 0.26s ease;
         }
 
-        .dark .surface-card {
-            background: linear-gradient(180deg, rgba(16, 28, 24, 0.86) 0%, rgba(9, 16, 14, 0.92) 100%);
-            border-color: rgba(255, 255, 255, 0.07);
+        html.dark .surface-card {
+            background: linear-gradient(180deg, rgba(16, 28, 24, 0.88) 0%, rgba(9, 16, 14, 0.94) 100%);
+            border-color: rgba(255, 255, 255, 0.08);
             box-shadow:
-                0 1px 2px rgba(0, 0, 0, 0.45),
-                0 18px 40px -22px rgba(0, 0, 0, 0.72),
+                0 16px 38px -22px rgba(0, 0, 0, 0.75),
                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
@@ -343,17 +363,16 @@
             position: relative;
             overflow: hidden;
             background: linear-gradient(180deg, #ffffff 0%, #f8f7f3 100%);
-            border: 1px solid rgba(13, 31, 24, 0.075);
+            border: 1px solid rgba(13, 31, 24, 0.08);
             box-shadow:
-                0 1px 2px rgba(13, 31, 24, 0.03),
                 0 10px 24px -18px rgba(3, 29, 22, 0.16),
                 inset 0 1px 0 rgba(255, 255, 255, 0.98);
-            transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), border-color 0.26s ease;
+            transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
         }
 
-        .dark .modern-tile {
-            background: linear-gradient(180deg, rgba(20, 34, 29, 0.78) 0%, rgba(11, 20, 17, 0.88) 100%);
-            border-color: rgba(255, 255, 255, 0.075);
+        html.dark .modern-tile {
+            background: linear-gradient(180deg, rgba(20, 34, 29, 0.82) 0%, rgba(11, 20, 17, 0.92) 100%);
+            border-color: rgba(255, 255, 255, 0.08);
             box-shadow:
                 0 12px 28px -18px rgba(0, 0, 0, 0.65),
                 inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -372,10 +391,10 @@
                 border-color: rgba(245, 158, 11, 0.35);
             }
 
-            .dark .modern-tile:hover,
-            .dark #pace-cards-grid>div:hover,
-            .dark #weekly-grid>div:hover,
-            .dark #best-records-grid>div:hover {
+            html.dark .modern-tile:hover,
+            html.dark #pace-cards-grid>div:hover,
+            html.dark #weekly-grid>div:hover,
+            html.dark #best-records-grid>div:hover {
                 box-shadow:
                     0 24px 44px -20px rgba(0, 0, 0, 0.75),
                     0 0 0 1px rgba(52, 211, 153, 0.32);
@@ -383,32 +402,37 @@
             }
         }
 
-        /* Sticky Phase Tabs */
+        /* Sticky Phase Tabs aligned cleanly under Header */
         #phase-tabs {
             position: sticky;
-            top: calc(64px + env(safe-area-inset-top, 0px));
+            top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
             z-index: 25;
-            padding: 10px 4px 12px;
-            background: linear-gradient(180deg, rgba(246, 245, 241, 0.94), rgba(246, 245, 241, 0.80));
+            padding: 10px 16px 12px;
+            margin-inline: -16px;
+            background: linear-gradient(180deg, rgba(246, 245, 241, 0.95), rgba(246, 245, 241, 0.82));
             -webkit-backdrop-filter: blur(18px) saturate(170%);
             backdrop-filter: blur(18px) saturate(170%);
-            border-radius: 0 0 18px 18px;
+            border-bottom: 1px solid rgba(13, 31, 24, 0.06);
         }
 
-        .dark #phase-tabs {
-            background: linear-gradient(180deg, rgba(5, 10, 8, 0.94), rgba(5, 10, 8, 0.80));
+        html.dark #phase-tabs {
+            background: linear-gradient(180deg, rgba(5, 10, 8, 0.95), rgba(5, 10, 8, 0.82));
+            border-bottom-color: rgba(255, 255, 255, 0.06);
         }
 
-        @media (max-width: 767px) {
+        @media (min-width: 640px) {
             #phase-tabs {
-                top: calc(56px + env(safe-area-inset-top, 0px));
+                margin-inline: 0;
+                padding: 10px 4px 12px;
+                border-radius: 0 0 18px 18px;
+                border-bottom: none;
             }
         }
 
         /* Modals & Sheets */
         #info-sheet-panel {
             transform: translateY(100%);
-            transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+            transition: transform 0.3s var(--ease-ios);
             max-height: min(78svh, 640px);
             overflow-y: auto;
             overscroll-behavior: contain;
@@ -431,9 +455,9 @@
         }
 
         #modal-card {
-            transform: scale(0.94) translateY(10px);
+            transform: scale(0.95) translateY(8px);
             opacity: 0;
-            transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease;
+            transition: transform 0.24s var(--ease-ios), opacity 0.22s ease;
             max-height: min(84svh, 720px);
             overflow-y: auto;
             overscroll-behavior: contain;
