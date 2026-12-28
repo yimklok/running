@@ -4,15 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description"
-        content="ផែនការហ្វឹកហាត់ 50 សប្ដាហ៍សម្រាប់ Angkor Empire Marathon (8 Aug 2027) & Angkor Wat International Half Marathon (5 Dec 2027) — 21.1KM × 2។">
+    <meta name="description" content="ផែនការហ្វឹកហាត់ 50 សប្ដាហ៍សម្រាប់ Angkor Empire Marathon (8 Aug 2027) & Angkor Wat International Half Marathon (5 Dec 2027) — 21.1KM">
     <meta name="color-scheme" content="light dark">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Angkor Dual 21.1K">
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#022c22" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#041f18" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#050a08" media="(prefers-color-scheme: dark)">
     <title>ផែនការហ្វឹកហាត់ Dual 21.1KM 2027 — យីម ឃ្លោក</title>
 
     <!-- Tailwind CSS -->
@@ -27,8 +26,9 @@
                         sans: ['"Inter"', '"Kantumruy Pro"', 'sans-serif'],
                     },
                     colors: {
-                        emerald: { 950: '#022c22' },
-                        amber: { 450: '#f59e0b' }
+                        emerald: { 950: '#031d16' },
+                        amber: { 450: '#f59e0b' },
+                        obsidian: { 950: '#050a08', 900: '#0a120f', 850: '#0f1b17' }
                     }
                 }
             }
@@ -46,12 +46,59 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <style>
+        /* ================================================================
+           ANGKOR DUAL 21.1K 2027 — ULTRA-LUXURY EDITORIAL UI SYSTEM
+           ================================================================ */
+        :root {
+            color-scheme: light;
+            --app-bg: #f6f5f1;
+            --app-ink: #0d1f18;
+            --app-muted: #5e6d66;
+            --app-line: rgba(13, 31, 24, 0.075);
+            --app-surface: rgba(255, 255, 255, 0.88);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --gold-glow: rgba(245, 158, 11, 0.28);
+            --emerald-glow: rgba(16, 185, 129, 0.22);
+        }
+
+        html {
+            scroll-padding-top: 88px;
+        }
+
         html,
         body {
             font-family: 'Inter', 'Kantumruy Pro', sans-serif;
             -webkit-tap-highlight-color: transparent;
             overflow-x: clip;
             touch-action: pan-y pinch-zoom;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            background-color: var(--app-bg);
+            background-image:
+                radial-gradient(ellipse 65% 45% at 8% 0%, rgba(16, 185, 129, 0.09), transparent 60%),
+                radial-gradient(ellipse 55% 40% at 96% 10%, rgba(245, 158, 11, 0.08), transparent 55%),
+                radial-gradient(ellipse 70% 50% at 50% 100%, rgba(13, 148, 136, 0.05), transparent 65%),
+                linear-gradient(180deg, #faf9f6 0%, #f1f0ea 100%);
+            color: var(--app-ink);
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .dark {
+            color-scheme: dark;
+        }
+
+        .dark body {
+            background-color: #050a08;
+            background-image:
+                radial-gradient(ellipse 60% 45% at 5% -5%, rgba(16, 185, 129, 0.16), transparent 60%),
+                radial-gradient(ellipse 50% 35% at 95% 15%, rgba(217, 119, 6, 0.11), transparent 55%),
+                radial-gradient(ellipse 70% 40% at 50% 100%, rgba(6, 78, 59, 0.14), transparent 60%),
+                linear-gradient(180deg, #050a08 0%, #070e0c 100%);
+            color: #f1f5f3;
         }
 
         .khmer-text {
@@ -90,34 +137,52 @@
             transform: translateZ(0);
         }
 
-        /* GPU Acceleration for Swipeable Cards */
         .ios-swipe-card {
             scroll-snap-align: start;
             scroll-snap-stop: normal;
             transform: translate3d(0, 0, 0);
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+            transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease;
         }
 
         .ios-swipe-card:active {
             transform: scale(0.985) translate3d(0, 0, 0);
         }
 
-        /* Modern Glass */
+        /* Modern Glass Header */
+        header {
+            background: rgba(250, 249, 246, 0.78);
+            border-color: rgba(13, 31, 24, 0.07);
+            box-shadow: 0 4px 24px -18px rgba(3, 29, 22, 0.28);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            backdrop-filter: blur(24px) saturate(190%);
+        }
+
+        .dark header {
+            background: rgba(5, 10, 8, 0.78);
+            border-color: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 4px 28px -18px rgba(0, 0, 0, 0.75);
+        }
+
+        #scroll-progress {
+            background: linear-gradient(90deg, #059669 0%, #34d399 45%, #fbbf24 100%);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+        }
+
+        /* Floating Mobile Glass Dock */
         .glass-dock {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
         }
 
         .dark .glass-dock {
-            background: rgba(10, 23, 18, 0.84);
+            background: rgba(10, 18, 15, 0.82);
         }
 
-        /* Dynamic Sliding Pill for iPhone Nav Bar */
         #nav-active-pill {
-            transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+            transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
             will-change: transform;
         }
 
@@ -130,11 +195,19 @@
         }
 
         .mobile-nav-item.active svg {
-            transform: translateY(-1px) scale(1.06);
+            transform: translateY(-1px) scale(1.08);
         }
 
         .mobile-nav-item svg {
             transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .mobile-dock {
+            bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+            box-shadow:
+                0 22px 48px -14px rgba(3, 29, 22, 0.32),
+                0 2px 10px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
         /* Desktop Hover Tooltip */
@@ -150,13 +223,13 @@
                 visibility: hidden;
                 opacity: 0;
                 position: absolute;
-                bottom: calc(100% + 8px);
+                bottom: calc(100% + 10px);
                 left: 50%;
-                transform: translateX(-50%) translateY(4px);
+                transform: translateX(-50%) translateY(6px);
                 width: max-content;
-                max-width: 260px;
+                max-width: 270px;
                 z-index: 50;
-                transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+                transition: opacity 0.2s ease, transform 0.2s var(--ease-out), visibility 0.2s ease;
                 pointer-events: none;
             }
 
@@ -177,56 +250,168 @@
         /* Desktop nav active link */
         .desktop-nav-link {
             position: relative;
+            transition: all 0.2s ease;
         }
 
         .desktop-nav-link.active {
             color: #047857;
-            background: rgba(16, 185, 129, 0.1);
-            font-weight: 600;
+            background: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 8px -2px rgba(3, 29, 22, 0.12), 0 0 0 1px rgba(16, 185, 129, 0.15);
         }
 
         .dark .desktop-nav-link.active {
-            color: #34d399;
-            background: rgba(16, 185, 129, 0.16);
+            color: #fbbf24;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(251, 191, 36, 0.2);
         }
 
-        /* Checkbox */
+        /* Luxury Checkbox */
         .workout-check {
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
 
         .workout-check:active {
-            transform: scale(0.84);
+            transform: scale(0.82);
         }
 
         .workout-check:checked {
             background-color: #059669;
             border-color: #059669;
-            box-shadow: 0 3px 10px rgba(5, 150, 105, 0.35);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.38);
             background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
             background-size: 85%;
             background-position: center;
             background-repeat: no-repeat;
         }
 
+        /* Masterpiece Hero Gradient */
         .angkor-gradient {
+            isolation: isolate;
             background:
-                radial-gradient(circle at 86% 10%, rgba(251, 191, 36, 0.30), transparent 40%),
-                radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.25), transparent 44%),
-                linear-gradient(140deg, #022c22 0%, #065f46 48%, #0f172a 100%);
-        }
-
-        .mobile-dock {
-            bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+                radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.34), transparent 38%),
+                radial-gradient(circle at 12% 92%, rgba(16, 185, 129, 0.32), transparent 44%),
+                radial-gradient(circle at 55% 50%, rgba(4, 120, 87, 0.25), transparent 55%),
+                linear-gradient(135deg, #021a14 0%, #064e3b 48%, #090d11 100%);
             box-shadow:
-                0 20px 44px -12px rgba(2, 44, 34, 0.28),
-                0 2px 10px rgba(0, 0, 0, 0.08),
-                inset 0 1px 0 rgba(255, 255, 255, 0.55);
+                0 28px 70px -28px rgba(2, 26, 20, 0.65),
+                0 0 0 1px rgba(251, 191, 36, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
         }
 
+        .angkor-gradient::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: clamp(220px, 34vw, 380px);
+            aspect-ratio: 1;
+            right: -8%;
+            top: -36%;
+            border-radius: 50%;
+            border: 1px solid rgba(251, 191, 36, 0.18);
+            box-shadow:
+                0 0 0 32px rgba(251, 191, 36, 0.04),
+                0 0 0 68px rgba(255, 255, 255, 0.02);
+            pointer-events: none;
+        }
+
+        /* Luxury Surface Card */
+        .surface-card {
+            background: rgba(255, 255, 255, 0.88);
+            border-color: rgba(13, 31, 24, 0.07);
+            box-shadow:
+                0 1px 2px rgba(13, 31, 24, 0.03),
+                0 12px 32px -20px rgba(3, 29, 22, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), border-color 0.26s ease;
+        }
+
+        .dark .surface-card {
+            background: linear-gradient(180deg, rgba(16, 28, 24, 0.86) 0%, rgba(9, 16, 14, 0.92) 100%);
+            border-color: rgba(255, 255, 255, 0.07);
+            box-shadow:
+                0 1px 2px rgba(0, 0, 0, 0.45),
+                0 18px 40px -22px rgba(0, 0, 0, 0.72),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        /* Luxury Micro-Tile */
+        .modern-tile {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f7f3 100%);
+            border: 1px solid rgba(13, 31, 24, 0.075);
+            box-shadow:
+                0 1px 2px rgba(13, 31, 24, 0.03),
+                0 10px 24px -18px rgba(3, 29, 22, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), border-color 0.26s ease;
+        }
+
+        .dark .modern-tile {
+            background: linear-gradient(180deg, rgba(20, 34, 29, 0.78) 0%, rgba(11, 20, 17, 0.88) 100%);
+            border-color: rgba(255, 255, 255, 0.075);
+            box-shadow:
+                0 12px 28px -18px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+
+            .modern-tile:hover,
+            #pace-cards-grid>div:hover,
+            #weekly-grid>div:hover,
+            #best-records-grid>div:hover {
+                transform: translateY(-4px);
+                box-shadow:
+                    0 22px 42px -22px rgba(6, 78, 59, 0.26),
+                    0 0 0 1px rgba(245, 158, 11, 0.28);
+                border-color: rgba(245, 158, 11, 0.35);
+            }
+
+            .dark .modern-tile:hover,
+            .dark #pace-cards-grid>div:hover,
+            .dark #weekly-grid>div:hover,
+            .dark #best-records-grid>div:hover {
+                box-shadow:
+                    0 24px 44px -20px rgba(0, 0, 0, 0.75),
+                    0 0 0 1px rgba(52, 211, 153, 0.32);
+                border-color: rgba(52, 211, 153, 0.35);
+            }
+        }
+
+        /* Sticky Phase Tabs */
+        #phase-tabs {
+            position: sticky;
+            top: calc(64px + env(safe-area-inset-top, 0px));
+            z-index: 25;
+            padding: 10px 4px 12px;
+            background: linear-gradient(180deg, rgba(246, 245, 241, 0.94), rgba(246, 245, 241, 0.80));
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            backdrop-filter: blur(18px) saturate(170%);
+            border-radius: 0 0 18px 18px;
+        }
+
+        .dark #phase-tabs {
+            background: linear-gradient(180deg, rgba(5, 10, 8, 0.94), rgba(5, 10, 8, 0.80));
+        }
+
+        @media (max-width: 767px) {
+            #phase-tabs {
+                top: calc(56px + env(safe-area-inset-top, 0px));
+            }
+        }
+
+        /* Modals & Sheets */
         #info-sheet-panel {
             transform: translateY(100%);
-            transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+            transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+            max-height: min(78svh, 640px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
         }
 
         #info-sheet.open #info-sheet-panel {
@@ -245,9 +430,12 @@
         }
 
         #modal-card {
-            transform: scale(0.95) translateY(8px);
+            transform: scale(0.94) translateY(10px);
             opacity: 0;
-            transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease;
+            transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease;
+            max-height: min(84svh, 720px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         #custom-modal.open #modal-card {
@@ -255,13 +443,18 @@
             opacity: 1;
         }
 
+        body.overlay-open {
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
         @keyframes weekPulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
             }
 
             70% {
-                box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+                box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
             }
 
             100% {
@@ -274,47 +467,18 @@
             border-color: #f59e0b !important;
         }
 
-        /* ================================================================
-           ANGKOR DUAL 21.1K 2027 — MODERN UI & LAYOUT SYSTEM
-           ================================================================ */
-        :root {
-            color-scheme: light;
-            --app-bg: #f4f8f6;
-            --app-ink: #10231d;
-            --app-muted: #64748b;
-            --app-line: rgba(15, 55, 39, .09);
-            --app-surface: rgba(255, 255, 255, .96);
-            --app-shadow: 0 8px 24px -16px rgba(11, 55, 39, .16), 0 1px 3px rgba(15, 45, 34, .04);
-            --ease-out: cubic-bezier(.2, .75, .25, 1);
+        [data-reveal] {
+            transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
         }
 
-        html {
-            scroll-padding-top: 86px;
+        html.motion-ready [data-reveal]:not(.is-visible) {
+            opacity: 0;
+            transform: translateY(14px);
         }
 
-        body {
-            min-height: 100vh;
-            min-height: 100svh;
-            background-color: var(--app-bg);
-            background-image:
-                radial-gradient(ellipse at 5% 0%, rgba(16, 185, 129, .07), transparent 34rem),
-                radial-gradient(ellipse at 100% 28%, rgba(245, 158, 11, .04), transparent 30rem),
-                linear-gradient(180deg, #f8fbf9 0%, #f1f6f3 100%);
-            color: var(--app-ink);
-            text-rendering: optimizeLegibility;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .dark {
-            color-scheme: dark;
-        }
-
-        .dark body {
-            background-color: #07130f;
-            background-image:
-                radial-gradient(ellipse at 0% 0%, rgba(5, 150, 105, .15), transparent 35rem),
-                radial-gradient(ellipse at 100% 28%, rgba(180, 125, 28, .06), transparent 30rem),
-                linear-gradient(180deg, #07130f 0%, #091410 100%);
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         button:focus-visible,
@@ -322,151 +486,8 @@
         input:focus-visible,
         label:has(input:focus-visible),
         [tabindex="0"]:focus-visible {
-            outline: 3px solid rgba(16, 185, 129, .55);
+            outline: 2.5px solid rgba(16, 185, 129, 0.6);
             outline-offset: 2px;
-        }
-
-        header {
-            background: rgba(250, 253, 251, .84);
-            border-color: rgba(15, 55, 39, .09);
-            box-shadow: 0 4px 20px -18px rgba(6, 47, 34, .35);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
-            backdrop-filter: blur(22px) saturate(180%);
-        }
-
-        .dark header {
-            background: rgba(7, 19, 15, .84);
-            border-color: rgba(148, 163, 184, .12);
-        }
-
-        #scroll-progress {
-            background: linear-gradient(90deg, #10b981 0%, #2dd4bf 58%, #f5b942 100%);
-            box-shadow: 0 0 10px rgba(16, 185, 129, .4);
-        }
-
-        .angkor-gradient {
-            isolation: isolate;
-            box-shadow: 0 24px 64px -30px rgba(2, 44, 34, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
-        }
-
-        .angkor-gradient::after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: clamp(180px, 32vw, 340px);
-            aspect-ratio: 1;
-            right: -6%;
-            top: -34%;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, .10);
-            box-shadow: 0 0 0 26px rgba(255, 255, 255, .02), 0 0 0 56px rgba(255, 255, 255, .015);
-            pointer-events: none;
-        }
-
-        .surface-card {
-            background: rgba(255, 255, 255, 0.92);
-            border-color: rgba(15, 55, 39, 0.08);
-            box-shadow:
-                0 1px 2px rgba(15, 45, 34, 0.03),
-                0 10px 30px -18px rgba(11, 55, 39, 0.14),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
-        }
-
-        .dark .surface-card {
-            background: linear-gradient(180deg, rgba(16, 32, 26, 0.94) 0%, rgba(10, 22, 18, 0.96) 100%);
-            border-color: rgba(148, 163, 184, 0.12);
-            box-shadow:
-                0 1px 2px rgba(0, 0, 0, 0.35),
-                0 14px 34px -20px rgba(0, 0, 0, 0.65),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
-        }
-
-        .modern-tile {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
-            border: 1px solid rgba(15, 55, 39, 0.08);
-            box-shadow:
-                0 1px 2px rgba(15, 45, 34, 0.03),
-                0 8px 20px -16px rgba(6, 78, 59, 0.18),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95);
-            transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s ease;
-        }
-
-        .dark .modern-tile {
-            background: linear-gradient(180deg, rgba(22, 39, 33, 0.72) 0%, rgba(13, 25, 21, 0.85) 100%);
-            border-color: rgba(148, 163, 184, 0.12);
-            box-shadow:
-                0 10px 24px -18px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.04);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-
-            .modern-tile:hover,
-            #pace-cards-grid>div:hover,
-            #weekly-grid>div:hover,
-            #best-records-grid>div:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 20px 36px -22px rgba(6, 78, 59, 0.28), 0 0 0 1px rgba(16, 185, 129, 0.18);
-                border-color: rgba(16, 185, 129, 0.35);
-            }
-        }
-
-        #phase-tabs {
-            position: sticky;
-            top: calc(64px + env(safe-area-inset-top, 0px));
-            z-index: 25;
-            padding: 8px 2px 10px;
-            background: linear-gradient(180deg, rgba(244, 248, 246, .95), rgba(244, 248, 246, .82));
-            -webkit-backdrop-filter: blur(14px) saturate(150%);
-            backdrop-filter: blur(14px) saturate(150%);
-            border-radius: 0 0 16px 16px;
-        }
-
-        .dark #phase-tabs {
-            background: linear-gradient(180deg, rgba(7, 19, 15, .95), rgba(7, 19, 15, .82));
-        }
-
-        @media (max-width: 767px) {
-            #phase-tabs {
-                top: calc(56px + env(safe-area-inset-top, 0px));
-            }
-        }
-
-        body.overlay-open {
-            overflow: hidden;
-            overscroll-behavior: none;
-        }
-
-        #info-sheet-panel {
-            max-height: min(78svh, 640px);
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
-        }
-
-        #modal-card {
-            max-height: min(84svh, 720px);
-            overflow-y: auto;
-            overscroll-behavior: contain;
-        }
-
-        [data-reveal] {
-            transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
-        }
-
-        html.motion-ready [data-reveal]:not(.is-visible) {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-
-        [data-reveal].is-visible {
-            opacity: 1;
-            transform: translateY(0);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -489,18 +510,18 @@
 </head>
 
 <body
-    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+    class="antialiased transition-colors duration-300 selection:bg-amber-400/30 selection:text-emerald-950 dark:selection:text-amber-200">
 
     <!-- 1. STICKY GLASS HEADER -->
     <header class="sticky top-0 z-40 pt-safe border-b">
-        <div class="w-full h-[2.5px] bg-transparent overflow-hidden">
+        <div class="w-full h-[3px] bg-transparent overflow-hidden">
             <div id="scroll-progress" class="h-full transition-[width] duration-75" style="width: 0%"></div>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
             <a href="#overview" class="flex items-center gap-2.5 shrink-0 group">
                 <div
-                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-950 text-amber-300 flex items-center justify-center shadow-md shadow-emerald-900/20 group-hover:scale-105 transition">
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 via-emerald-800 to-obsidian-950 text-amber-300 flex items-center justify-center shadow-lg shadow-emerald-950/25 ring-1 ring-amber-400/30 group-hover:scale-105 transition">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -508,41 +529,41 @@
                 </div>
                 <div class="leading-tight">
                     <span
-                        class="block text-[13px] sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">Angkor
-                        Dual 21.1K</span>
+                        class="block text-[13px] sm:text-sm font-black tracking-tight text-slate-900 dark:text-white">Angkor
+                        Dual <span class="text-amber-600 dark:text-amber-400">21.1K</span></span>
                     <span
                         class="block text-[10px] sm:text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 khmer-text">យីម
                         ឃ្លោក • 2 Races • 50W</span>
                 </div>
             </a>
 
-            <!-- Desktop Navigation with Active Indicator -->
+            <!-- Desktop Navigation -->
             <nav aria-label="Primary Navigation"
-                class="hidden md:flex items-center gap-1 p-1 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800/80 text-xs lg:text-sm font-medium">
+                class="hidden md:flex items-center gap-1 p-1 rounded-2xl bg-slate-200/55 dark:bg-white/5 border border-slate-300/40 dark:border-white/10 text-xs lg:text-sm font-medium">
                 <a href="#overview" data-desktop-nav="overview"
-                    class="desktop-nav-link active px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400 transition">Overview</a>
+                    class="desktop-nav-link active px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-amber-300">Overview</a>
                 <a href="#pace-guide" data-desktop-nav="pace-guide"
-                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400 transition">Pace
+                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-amber-300">Pace
                     Guide</a>
                 <a href="#weekly-schedule" data-desktop-nav="weekly-schedule"
-                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400 transition">Schedule</a>
+                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-amber-300">Schedule</a>
                 <a href="#training-plan" data-desktop-nav="training-plan"
-                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400 transition">50-Week
+                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-amber-300">50-Week
                     Plan</a>
                 <a href="#race-week" data-desktop-nav="race-week"
-                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400 transition">Race
+                    class="desktop-nav-link px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-amber-300">Race
                     Weeks</a>
             </nav>
 
             <!-- Right Actions -->
             <div class="flex items-center gap-2 shrink-0">
                 <div
-                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/50 text-[11px] font-bold text-amber-800 dark:text-amber-300 tabular-nums shadow-sm">
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/30 dark:border-amber-400/25 text-[11px] font-bold text-amber-800 dark:text-amber-300 tabular-nums shadow-sm">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                     <span id="nav-countdown">--d left</span>
                 </div>
                 <button id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"
-                    class="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 flex items-center justify-center active:scale-95 transition hover:border-emerald-300 dark:hover:border-emerald-700 shadow-sm">
+                    class="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 flex items-center justify-center active:scale-95 transition hover:border-amber-400/60 shadow-sm">
                     <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor"
                         stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -558,68 +579,70 @@
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-nav-safe md:pb-16 space-y-10 sm:space-y-14">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-nav-safe md:pb-16 space-y-12 sm:space-y-16">
 
         <!-- 2. HERO & OVERVIEW -->
-        <section id="overview" class="space-y-5 sm:space-y-6 scroll-mt-20">
-            <!-- Asymmetric 12-Col Hero Card -->
+        <section id="overview" class="space-y-6 scroll-mt-20">
             <div
-                class="angkor-gradient relative overflow-hidden rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 lg:p-10 text-white border border-emerald-500/25">
-                <div class="absolute inset-0 opacity-[0.045] pointer-events-none"
-                    style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 32px 32px;">
+                class="angkor-gradient relative overflow-hidden rounded-[30px] sm:rounded-[36px] p-6 sm:p-9 lg:p-11 text-white">
+                <div class="absolute inset-0 opacity-[0.04] pointer-events-none"
+                    style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 36px 36px;">
                 </div>
 
-                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="flex flex-wrap items-center gap-2">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center gap-2.5">
                             <div
-                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-300/25 text-[11px] font-semibold text-amber-200 backdrop-blur-md">
                                 <span>🏁</span>
                                 <span>8 Aug 2027 &amp; 5 Dec 2027</span>
                             </div>
                             <button type="button" onclick="jumpToCurrentWeek()"
-                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/30 text-[11px] font-bold text-emerald-100 backdrop-blur-sm transition active:scale-95">
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/30 text-[11px] font-bold text-emerald-100 backdrop-blur-md transition active:scale-95">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
                                 <span id="hero-current-week-badge">Week 1 • Jump</span>
                             </button>
                         </div>
 
                         <h1
-                            class="khmer-text text-2xl sm:text-4xl lg:text-[2.45rem] font-bold tracking-tight leading-[1.24]">
+                            class="khmer-text text-2xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight leading-[1.24]">
                             ផែនការហ្វឹកហាត់ 21.1KM × 2<br>
-                            <span class="text-amber-300 font-sans font-extrabold tracking-tight">Angkor Empire &amp;
-                                Angkor Wat 2027</span>
+                            <span
+                                class="bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-400 bg-clip-text text-transparent font-sans font-black tracking-tight">Angkor
+                                Empire &amp; Angkor Wat 2027</span>
                         </h1>
 
                         <p
-                            class="text-emerald-100/85 text-xs sm:text-sm font-medium flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                            class="text-emerald-100/85 text-xs sm:text-sm font-medium flex flex-wrap items-center gap-x-3 gap-y-1.5">
                             <span>R1: 8 Aug 2027 (W33)</span>
                             <span class="text-amber-400">•</span>
                             <span>R2: 5 Dec 2027 (W50)</span>
                             <span class="text-amber-400">•</span>
-                            <span class="font-bold text-white px-2 py-0.5 rounded-md bg-white/10">21.1 KM Each</span>
+                            <span
+                                class="font-bold text-amber-200 px-2.5 py-0.5 rounded-lg bg-white/10 border border-white/10">21.1
+                                KM Each</span>
                         </p>
 
-                        <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                        <div class="pt-1 flex flex-wrap items-center gap-3">
                             <a href="#training-plan"
-                                class="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/25 transition">
+                                class="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 active:scale-[0.98] text-obsidian-950 font-extrabold text-xs sm:text-sm shadow-xl shadow-amber-500/25 transition">
                                 <span class="khmer-text">មើលតារាង 50 សប្ដាហ៍</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                                 </svg>
                             </a>
                             <a href="#race-week"
-                                class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white border border-white/20 font-semibold text-xs sm:text-sm backdrop-blur-sm transition shrink-0">
+                                class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white border border-white/20 font-semibold text-xs sm:text-sm backdrop-blur-md transition shrink-0">
                                 Race Weeks
                             </a>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 space-y-3">
+                    <div class="lg:col-span-5 space-y-3.5">
                         <!-- Dual Race Countdown Glass Panel -->
                         <div
-                            class="rounded-2xl bg-slate-950/35 border border-white/15 backdrop-blur-md p-4 sm:p-5 space-y-3">
+                            class="rounded-3xl bg-black/30 border border-white/15 backdrop-blur-xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="inline-flex p-0.5 rounded-xl bg-white/10 border border-white/10">
                                     <button type="button" id="cd-tab-r1" onclick="selectCountdownRace(1)"
@@ -632,64 +655,61 @@
                                     </button>
                                 </div>
                                 <span id="cd-race-date-label"
-                                    class="text-[10px] font-semibold text-emerald-200/90 tabular-nums">8 Aug 2027</span>
+                                    class="text-[10px] font-semibold text-amber-200/90 tabular-nums">8 Aug 2027</span>
                             </div>
 
                             <div class="grid grid-cols-4 gap-2 text-center">
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/10">
-                                    <div id="cd-days" class="text-xl sm:text-3xl font-extrabold tabular-nums">000</div>
+                                <div class="rounded-2xl bg-white/10 py-3 px-1 border border-white/10">
+                                    <div id="cd-days" class="text-xl sm:text-3xl font-black tabular-nums">000</div>
                                     <div
-                                        class="text-[9px] sm:text-[10px] text-emerald-200 uppercase tracking-wider mt-0.5">
+                                        class="text-[9px] sm:text-[10px] text-emerald-200 uppercase tracking-widest mt-0.5">
                                         Days</div>
                                 </div>
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/10">
-                                    <div id="cd-hours" class="text-xl sm:text-3xl font-extrabold tabular-nums">00</div>
+                                <div class="rounded-2xl bg-white/10 py-3 px-1 border border-white/10">
+                                    <div id="cd-hours" class="text-xl sm:text-3xl font-black tabular-nums">00</div>
                                     <div
-                                        class="text-[9px] sm:text-[10px] text-emerald-200 uppercase tracking-wider mt-0.5">
+                                        class="text-[9px] sm:text-[10px] text-emerald-200 uppercase tracking-widest mt-0.5">
                                         Hrs</div>
                                 </div>
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/10">
-                                    <div id="cd-mins" class="text-xl sm:text-3xl font-extrabold tabular-nums">00</div>
+                                <div class="rounded-2xl bg-white/10 py-3 px-1 border border-white/10">
+                                    <div id="cd-mins" class="text-xl sm:text-3xl font-black tabular-nums">00</div>
                                     <div
-                                        class="text-[9px] sm:text-[10px] text-emerald-200 uppercase tracking-wider mt-0.5">
+                                        class="text-[9px] sm:text-[10px] text-emerald-200 uppercase tracking-widest mt-0.5">
                                         Min</div>
                                 </div>
-                                <div class="rounded-xl bg-white/10 py-2.5 px-1 border border-white/10">
+                                <div
+                                    class="rounded-2xl bg-white/10 py-3 px-1 border border-amber-300/30 bg-amber-400/10">
                                     <div id="cd-secs"
-                                        class="text-xl sm:text-3xl font-extrabold tabular-nums text-amber-300">00</div>
+                                        class="text-xl sm:text-3xl font-black tabular-nums text-amber-300">00</div>
                                     <div
-                                        class="text-[9px] sm:text-[10px] text-emerald-200 uppercase tracking-wider mt-0.5">
+                                        class="text-[9px] sm:text-[10px] text-amber-200 uppercase tracking-widest mt-0.5">
                                         Sec</div>
                                 </div>
                             </div>
 
-                            <!-- Compact Both Races Strip -->
                             <div
-                                class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-emerald-100/90 tabular-nums">
+                                class="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-emerald-100/90 tabular-nums">
                                 <span id="cd-mini-r1" class="flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                                    Empire 21.1K: --d
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> Empire 21.1K: --d
                                 </span>
                                 <span id="cd-mini-r2" class="flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                    Angkor Wat 21.1K: --d
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Angkor Wat 21.1K: --d
                                 </span>
                             </div>
                         </div>
 
                         <!-- Next Workout Action Panel -->
                         <div id="next-workout-card"
-                            class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md p-3.5 sm:px-4 sm:py-3.5 flex items-center justify-between gap-3">
+                            class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xl p-4 flex items-center justify-between gap-3">
                             <div class="min-w-0">
-                                <span
-                                    class="block text-[10px] font-bold uppercase tracking-widest text-emerald-200">Next
+                                <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-300">Next
                                     Workout</span>
                                 <span id="next-workout-text"
                                     class="block text-[13px] sm:text-sm font-bold text-white truncate mt-0.5">W1 Fri •
                                     5.5KM Long</span>
                             </div>
                             <button type="button" onclick="completeNextWorkout()"
-                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white text-xs font-bold shadow-md shadow-emerald-950/30 transition khmer-text">
+                                class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white text-xs font-bold shadow-lg shadow-emerald-950/35 transition khmer-text">
                                 ✓ រួចរាល់
                             </button>
                         </div>
@@ -697,14 +717,13 @@
                 </div>
             </div>
 
-            <!-- Reorganized Athlete Profile & Live Run Log Card -->
-            <div class="surface-card rounded-3xl border p-4 sm:p-6 space-y-5">
+            <!-- Athlete Profile & Live Run Log Card -->
+            <div class="surface-card rounded-[28px] border p-5 sm:p-6 space-y-5">
                 <div
-                    class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
-                    <!-- Left: Avatar + Name & BMI Meta -->
+                    class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200/70 dark:border-white/10">
                     <div class="flex items-center gap-3.5">
                         <div
-                            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-emerald-900/15 shrink-0">
+                            class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-700 to-obsidian-900 text-amber-300 font-black text-base flex items-center justify-center shadow-lg shadow-emerald-950/20 ring-1 ring-amber-400/30 shrink-0">
                             YK
                         </div>
                         <div class="min-w-0 leading-tight">
@@ -712,65 +731,61 @@
                                 <h2 class="khmer-text font-bold text-base sm:text-lg text-slate-900 dark:text-white">យីម
                                     ឃ្លោក</h2>
                                 <span id="athlete-summary-badge"
-                                    class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 tabular-nums">9
+                                    class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300 border border-emerald-500/20 tabular-nums">9
                                     Runs • 33.17 KM</span>
                             </div>
                             <p id="athlete-meta-line"
                                 class="khmer-text text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-                                អាយុ 24 ឆ្នាំ • 1.75m • 60kg • BMI 19.6</p>
+                                អាយុ 24 ឆ្នាំ • 1.75m • 60kg • BMI 19.6
+                            </p>
                         </div>
                     </div>
 
-                    <!-- Right: Action Buttons Neatly Grouped -->
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="openAddRunModal()"
-                            class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 rounded-xl khmer-text active:scale-95 transition shadow-sm">
+                            class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 px-4 py-2.5 rounded-xl khmer-text active:scale-95 transition shadow-md shadow-emerald-900/15">
                             <span>+ កត់ត្រារត់ថ្មី</span>
                         </button>
                         <button type="button" onclick="openBodyModal()"
-                            class="text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-3.5 py-2 rounded-xl khmer-text active:scale-95 transition">
+                            class="text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 border border-slate-200/70 dark:border-white/10 px-3.5 py-2.5 rounded-xl khmer-text active:scale-95 transition">
                             កែ កម្ពស់/ទម្ងន់
                         </button>
                         <button type="button" onclick="toggleRunLog()"
-                            class="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 px-3.5 py-2 rounded-xl w-fit khmer-text active:scale-95 transition">
+                            class="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-500/20 px-3.5 py-2.5 rounded-xl w-fit khmer-text active:scale-95 transition">
                             <span id="run-log-toggle-text">មើលកំណត់ត្រារត់ 9 លើក ▾</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Balanced 4-Column Best Records Grid -->
-                <div id="best-records-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                <div id="best-records-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
 
-                <!-- Expandable Live Run History Log -->
-                <div id="run-log-panel" class="hidden pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div id="run-log-panel" class="hidden pt-3 border-t border-slate-200/60 dark:border-white/10">
                     <div
-                        class="overflow-x-auto no-scrollbar rounded-2xl border border-slate-100 dark:border-slate-800/80">
+                        class="overflow-x-auto no-scrollbar rounded-2xl border border-slate-200/70 dark:border-white/10">
                         <table class="w-full text-left text-xs sm:text-[13px]">
                             <thead>
                                 <tr
-                                    class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800">
-                                    <th class="py-2.5 px-3.5">Date</th>
-                                    <th class="py-2.5 px-3">Distance</th>
-                                    <th class="py-2.5 px-3">Pace</th>
-                                    <th class="py-2.5 px-3">Status / Note</th>
-                                    <th class="py-2.5 px-3.5 text-right w-16">Action</th>
+                                    class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-white/5 border-b border-slate-200/70 dark:border-white/10">
+                                    <th class="py-3 px-3.5">Date</th>
+                                    <th class="py-3 px-3">Distance</th>
+                                    <th class="py-3 px-3">Pace</th>
+                                    <th class="py-3 px-3">Status / Note</th>
+                                    <th class="py-3 px-3.5 text-right w-16">Action</th>
                                 </tr>
                             </thead>
-                            <tbody id="run-history-body" class="divide-y divide-slate-100 dark:divide-slate-800/60">
-                            </tbody>
+                            <tbody id="run-history-body" class="divide-y divide-slate-100 dark:divide-white/5"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- Polished 4 Equal-Height Bento Stats Grid -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-                <!-- Overall Progress Ring -->
+            <!-- 4 Equal-Height Bento Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 items-stretch">
                 <div
-                    class="surface-card col-span-2 lg:col-span-1 rounded-2xl border p-4 sm:p-5 flex items-center gap-4 h-full">
+                    class="surface-card col-span-2 lg:col-span-1 rounded-3xl border p-4 sm:p-5 flex items-center gap-4 h-full">
                     <div class="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0">
                         <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
-                            <path class="text-slate-100 dark:text-slate-800" stroke="currentColor" stroke-width="3.6"
+                            <path class="text-slate-200/80 dark:text-white/10" stroke="currentColor" stroke-width="3.6"
                                 fill="none"
                                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                             <path id="stat-ring-arc" class="text-emerald-500 transition-all duration-700"
@@ -780,70 +795,67 @@
                         </svg>
                         <div class="absolute inset-0 flex items-center justify-center">
                             <span id="stat-percent"
-                                class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white tabular-nums">0%</span>
+                                class="text-xs sm:text-sm font-black text-slate-900 dark:text-white tabular-nums">0%</span>
                         </div>
                     </div>
                     <div class="min-w-0 flex-1">
                         <span
-                            class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall
+                            class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Overall
                             Progress</span>
-                        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2">
+                        <div class="w-full h-2 rounded-full bg-slate-200/70 dark:bg-white/10 overflow-hidden mt-2">
                             <div id="stat-progress-bar"
-                                class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full transition-all duration-500"
+                                class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 rounded-full transition-all duration-500"
                                 style="width: 0%"></div>
                         </div>
                         <p id="stat-phase"
-                            class="mt-2 text-[11px] font-semibold text-amber-700 dark:text-amber-400 truncate">Phase 1:
+                            class="mt-2 text-[11px] font-bold text-amber-700 dark:text-amber-300 truncate">Phase 1:
                             Foundation</p>
                     </div>
                 </div>
 
-                <!-- Workouts Done -->
-                <div class="surface-card rounded-2xl border p-4 sm:p-5 flex flex-col justify-between h-full">
+                <div class="surface-card rounded-3xl border p-4 sm:p-5 flex flex-col justify-between h-full">
                     <div class="flex items-center justify-between">
                         <span
-                            class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Workouts</span>
+                            class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Workouts</span>
                         <span
-                            class="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold">3x/wk</span>
+                            class="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 font-bold">3x/wk</span>
                     </div>
                     <div class="mt-2 flex items-baseline gap-1">
                         <span id="stat-workouts"
-                            class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</span>
+                            class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tabular-nums">0</span>
                         <span id="stat-workouts-total" class="text-xs font-semibold text-slate-400">/ 148</span>
                     </div>
                     <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Mon • Wed • Fri (2 Race
                         Wks)</span>
                 </div>
 
-                <!-- Logged KM -->
-                <div class="surface-card rounded-2xl border p-4 sm:p-5 flex flex-col justify-between h-full">
+                <div class="surface-card rounded-3xl border p-4 sm:p-5 flex flex-col justify-between h-full">
                     <div class="flex items-center justify-between">
                         <span
-                            class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Logged
+                            class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Logged
                             KM</span>
                         <span
-                            class="text-xs px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-semibold">Auto</span>
+                            class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">Auto</span>
                     </div>
                     <div class="mt-2 flex items-baseline gap-1">
                         <span id="stat-km"
-                            class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">0.0</span>
+                            class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tabular-nums">0.0</span>
                         <span id="stat-km-total" class="text-xs font-semibold text-slate-400">/ 0 KM</span>
                     </div>
                     <span
-                        class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-1 khmer-text">រក្សាទុកស្វ័យប្រវត្តិ</span>
+                        class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1 khmer-text">រក្សាទុកស្វ័យប្រវត្តិ</span>
                 </div>
 
-                <!-- Consistency Streak -->
                 <div
-                    class="surface-card col-span-2 lg:col-span-1 rounded-2xl border p-4 sm:p-5 flex flex-col justify-between h-full">
+                    class="surface-card col-span-2 lg:col-span-1 rounded-3xl border p-4 sm:p-5 flex flex-col justify-between h-full">
                     <div class="flex items-center justify-between">
                         <span
-                            class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Consistency</span>
+                            class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Consistency</span>
                         <span class="text-base">🔥</span>
                     </div>
                     <div class="mt-2 flex items-baseline gap-1.5">
                         <span id="stat-streak"
-                            class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0</span>
+                            class="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 tabular-nums">0</span>
                         <span class="text-xs font-semibold text-slate-400">weeks active</span>
                     </div>
                     <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 khmer-text"
@@ -852,14 +864,14 @@
             </div>
         </section>
 
-        <!-- 3. RUNNING PACE GUIDE (BALANCED 2x3 GRID ON DESKTOP) -->
-        <section id="pace-guide" class="space-y-4 sm:space-y-5 scroll-mt-20">
+        <!-- 3. RUNNING PACE GUIDE -->
+        <section id="pace-guide" class="space-y-5 scroll-mt-20">
             <div class="flex items-end justify-between gap-3">
                 <div>
                     <span
-                        class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Section
+                        class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">Section
                         01</span>
-                    <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight mt-0.5">Running Pace Guide</h2>
+                    <h2 class="text-xl sm:text-3xl font-black tracking-tight mt-0.5">Running Pace Guide</h2>
                     <p class="khmer-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Pace
                         តាមតំបន់ហ្វឹកហាត់ដែលបានកំណត់ថ្មី • រត់ Easy ជាចម្បង និងបង្កើនបន្ទុកបន្តិចម្ដងៗ</p>
                 </div>
@@ -871,12 +883,12 @@
             </div>
         </section>
 
-        <!-- 4. WEEKLY SCHEDULE (7-DAY STRIP ON DESKTOP) -->
-        <section id="weekly-schedule" class="space-y-4 sm:space-y-5 scroll-mt-20">
+        <!-- 4. WEEKLY SCHEDULE -->
+        <section id="weekly-schedule" class="space-y-5 scroll-mt-20">
             <div class="flex items-end justify-between gap-3">
                 <div>
                     <span
-                        class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Section
+                        class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">Section
                         02</span>
                     <h2 class="khmer-text text-xl sm:text-3xl font-bold tracking-tight mt-0.5">
                         របៀបហ្វឹកហាត់ប្រចាំសប្ដាហ៍</h2>
@@ -891,23 +903,21 @@
         </section>
 
         <!-- 5. 50-WEEK TRAINING PLAN -->
-        <section id="training-plan" class="space-y-4 sm:space-y-6 scroll-mt-20">
-            <!-- Header & Unified Toolbar Pill Bar -->
+        <section id="training-plan" class="space-y-5 sm:space-y-6 scroll-mt-20">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 <div>
                     <span
-                        class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Section
+                        class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">Section
                         03</span>
-                    <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight mt-0.5">50-Week Dual-Race Plan</h2>
-                    <p class="khmer-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                        ចន្ទ • ពុធ • សុក្រ | W33: Angkor Empire 21.1K (8 Aug) • W50: Angkor Wat 21.1K (5 Dec)។</p>
+                    <h2 class="text-xl sm:text-3xl font-black tracking-tight mt-0.5">50-Week Dual-Race Plan</h2>
+                    <p class="khmer-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">ចន្ទ • ពុធ • សុក្រ
+                        | W33: Angkor Empire 21.1K (8 Aug) • W50: Angkor Wat 21.1K (5 Dec)។</p>
                 </div>
 
-                <!-- Unified Toolbar Pill Bar -->
                 <div
                     class="surface-card inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl border self-start lg:self-auto">
                     <div
-                        class="flex items-center bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-xl overflow-hidden">
+                        class="flex items-center bg-slate-100/80 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 rounded-xl overflow-hidden">
                         <span class="pl-2.5 text-[11px] font-bold text-slate-400">W</span>
                         <input id="jump-week-input" type="number" min="1" max="50" placeholder="1-50"
                             class="w-12 px-1.5 py-1.5 text-xs font-bold bg-transparent text-slate-800 dark:text-white focus:outline-none tabular-nums">
@@ -915,26 +925,24 @@
                             class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-[11px] font-bold text-white transition">Go</button>
                     </div>
                     <button type="button" onclick="exportProgress()"
-                        class="text-[11px] font-semibold text-slate-700 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 rounded-xl active:scale-95 transition">Export</button>
+                        class="text-[11px] font-semibold text-slate-700 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-amber-300 hover:bg-slate-100 dark:hover:bg-white/10 px-3 py-1.5 rounded-xl active:scale-95 transition">Export</button>
                     <label
-                        class="cursor-pointer text-[11px] font-semibold text-slate-700 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 rounded-xl active:scale-95 transition">
+                        class="cursor-pointer text-[11px] font-semibold text-slate-700 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-amber-300 hover:bg-slate-100 dark:hover:bg-white/10 px-3 py-1.5 rounded-xl active:scale-95 transition">
                         Import
                         <input type="file" accept=".json,application/json" class="hidden"
                             onchange="importProgress(event)">
                     </label>
-                    <div class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-0.5 hidden sm:block"></div>
+                    <div class="h-4 w-px bg-slate-200 dark:bg-white/10 mx-0.5 hidden sm:block"></div>
                     <button id="reset-progress-btn" type="button"
                         class="text-[11px] font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 px-3 py-1.5 rounded-xl active:scale-95 transition shrink-0">Reset</button>
                 </div>
             </div>
 
-            <!-- Spacious Volume Chart Card -->
-            <div class="surface-card rounded-3xl border p-4 sm:p-6">
+            <div class="surface-card rounded-[28px] border p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
                     <div>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Weekly Volume —
-                            Two-Peak Wave (KM)
-                        </h3>
+                            Two-Peak Wave (KM)</h3>
                         <p class="text-[11px] text-slate-500 dark:text-slate-400">Peak 1 → W33 Angkor Empire (8 Aug) •
                             Rebuild → Peak 2 → W50 Angkor Wat (5 Dec)</p>
                     </div>
@@ -950,96 +958,89 @@
                                 class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>P4</span>
                         <span class="flex items-center gap-1.5"><span
                                 class="w-2.5 h-2.5 rounded-sm bg-slate-500"></span>P5</span>
-                        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                        <span class="hidden sm:inline text-slate-300 dark:text-white/20">|</span>
                         <span class="flex items-center gap-1.5 text-amber-600 dark:text-amber-400"><span
                                 class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Race Wk (W33/W50)</span>
                         <span class="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400"><span
                                 class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Done</span>
                     </div>
                 </div>
-                <div class="relative w-full h-52 sm:h-64">
+                <div class="relative w-full h-56 sm:h-64">
                     <canvas id="kmChart"></canvas>
                 </div>
             </div>
 
-            <!-- Sticky Phase Tabs Bar -->
             <div id="phase-tabs" class="flex overflow-x-auto gap-2 pb-1 px-4 sm:px-0 sm:flex-wrap no-scrollbar"></div>
 
-            <!-- Upgraded Phase Banner -->
-            <div id="phase-banner" class="surface-card rounded-2xl border p-4 sm:p-6"></div>
+            <div id="phase-banner" class="surface-card rounded-3xl border p-5 sm:p-6"></div>
 
-            <!-- Mobile Week Cards -->
             <div id="plan-cards-mobile" class="md:hidden space-y-3"></div>
 
-            <!-- Desktop Training Table -->
-            <div class="hidden md:block surface-card rounded-3xl border overflow-hidden">
+            <div class="hidden md:block surface-card rounded-[28px] border overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr
-                                class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-800/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                <th class="py-3.5 px-5 w-24">Week</th>
-                                <th class="py-3.5 px-4">Monday</th>
-                                <th class="py-3.5 px-4">Wednesday</th>
-                                <th class="py-3.5 px-4">Friday (Long)</th>
-                                <th class="py-3.5 px-4 text-right w-28">Total KM</th>
-                                <th class="py-3.5 px-4 text-center w-16">Note</th>
+                                class="border-b border-slate-200/80 dark:border-white/10 bg-slate-100/70 dark:bg-white/5 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                                <th class="py-4 px-5 w-24">Week</th>
+                                <th class="py-4 px-4">Monday</th>
+                                <th class="py-4 px-4">Wednesday</th>
+                                <th class="py-4 px-4">Friday (Long)</th>
+                                <th class="py-4 px-4 text-right w-28">Total KM</th>
+                                <th class="py-4 px-4 text-center w-16">Note</th>
                             </tr>
                         </thead>
-                        <tbody id="plan-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm">
+                        <tbody id="plan-table-body" class="divide-y divide-slate-200/50 dark:divide-white/5 text-sm">
                         </tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- 6. RACE WEEKS (DUAL RACE SEGMENTED SWITCHER) -->
-        <section id="race-week" class="space-y-4 sm:space-y-6 scroll-mt-20">
+        <!-- 6. RACE WEEKS -->
+        <section id="race-week" class="space-y-5 scroll-mt-20">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                     <span
-                        class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Section
+                        class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">Section
                         04</span>
-                    <h2 id="race-section-heading" class="text-xl sm:text-3xl font-extrabold tracking-tight mt-0.5">
+                    <h2 id="race-section-heading" class="text-xl sm:text-3xl font-black tracking-tight mt-0.5">
                         Race Week 1 — 2 Aug to 8 Aug 2027
                     </h2>
                 </div>
 
-                <!-- Segmented Race Switcher -->
                 <div class="surface-card inline-flex p-1 rounded-2xl border self-start sm:self-auto gap-1">
                     <button type="button" id="rw-tab-1" onclick="selectRaceWeekTab(1)"
                         class="px-3.5 py-2 rounded-xl text-xs font-bold transition bg-emerald-700 text-white shadow-sm dark:bg-emerald-600">
                         🏁 Race 1: Empire (8 Aug)
                     </button>
                     <button type="button" id="rw-tab-2" onclick="selectRaceWeekTab(2)"
-                        class="px-3.5 py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10">
                         🏁 Race 2: Angkor Wat (5 Dec)
                     </button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-                <!-- Col 1: Final 7 Days (5 cols) -->
-                <div class="surface-card lg:col-span-5 rounded-3xl border overflow-hidden flex flex-col h-full">
+                <div class="surface-card lg:col-span-5 rounded-[28px] border overflow-hidden flex flex-col h-full">
                     <div
-                        class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        class="px-5 py-4 border-b border-slate-200/60 dark:border-white/10 flex items-center justify-between">
                         <h3 id="rw-schedule-title"
                             class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Final 7 Days</h3>
                         <span id="rw-week-badge"
-                            class="text-[11px] font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/60 dark:border-amber-800/50 px-2.5 py-0.5 rounded-full">Week
+                            class="text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full">Week
                             33</span>
                     </div>
                     <div class="flex-1 overflow-x-auto">
                         <table class="w-full text-left text-xs sm:text-sm h-full">
-                            <tbody id="rw-schedule-body" class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                            <tbody id="rw-schedule-body" class="divide-y divide-slate-200/50 dark:divide-white/5">
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Col 2: Race Day Strategy (4 cols) -->
                 <div
-                    class="surface-card lg:col-span-4 rounded-3xl border p-5 flex flex-col justify-between gap-4 h-full">
+                    class="surface-card lg:col-span-4 rounded-[28px] border p-5 flex flex-col justify-between gap-4 h-full">
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
                             <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Race Day Strategy
@@ -1054,10 +1055,9 @@
                         </p>
                     </div>
 
-                    <!-- Visual 0-21.1KM Effort Bar -->
                     <div class="space-y-1.5">
                         <div
-                            class="flex h-3 w-full rounded-full overflow-hidden gap-0.5 shadow-inner bg-slate-100 dark:bg-slate-800">
+                            class="flex h-3 w-full rounded-full overflow-hidden gap-0.5 shadow-inner bg-slate-200/70 dark:bg-white/10">
                             <div class="w-[23.7%] bg-emerald-400" title="0-5 KM"></div>
                             <div class="w-[23.7%] bg-emerald-500" title="5-10 KM"></div>
                             <div class="w-[23.7%] bg-emerald-600" title="10-15 KM"></div>
@@ -1072,9 +1072,8 @@
                     <div id="rw-strategy-splits" class="space-y-2"></div>
                 </div>
 
-                <!-- Col 3: Pre-Race Checklist (3 cols) -->
-                <div class="surface-card lg:col-span-3 rounded-3xl border p-5 flex flex-col gap-3.5 h-full">
-                    <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div class="surface-card lg:col-span-3 rounded-[28px] border p-5 flex flex-col gap-3.5 h-full">
+                    <div class="border-b border-slate-200/60 dark:border-white/10 pb-3">
                         <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Pre-Race Checklist
                         </h3>
                         <p id="rw-checklist-sub" class="khmer-text text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1086,19 +1085,19 @@
         </section>
 
         <footer
-            class="hidden md:block pt-8 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+            class="hidden md:block pt-8 border-t border-slate-200/70 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400">
             <div class="flex items-center justify-between">
                 <div class="khmer-text">ផែនការហ្វឹកហាត់ <span
-                        class="font-semibold text-slate-700 dark:text-slate-200 font-sans">Angkor Empire (8 Aug) &amp;
+                        class="font-semibold text-slate-800 dark:text-slate-200 font-sans">Angkor Empire (8 Aug) &amp;
                         Angkor Wat Half Marathon (5 Dec) 2027</span> — យីម ឃ្លោក</div>
                 <div>21 Dec 2026 – 5 Dec 2027 • Train smart, stay consistent.</div>
             </div>
         </footer>
     </main>
 
-    <!-- DYNAMIC ACTIVE FLOATING DOCK NAV BAR (iPhone 15 Pro Optimized) -->
+    <!-- DYNAMIC ACTIVE FLOATING DOCK NAV BAR -->
     <nav aria-label="Mobile Navigation"
-        class="md:hidden fixed inset-x-4 z-40 mobile-dock glass-dock rounded-[26px] border border-white/60 dark:border-slate-700/70 p-1.5"
+        class="md:hidden fixed inset-x-4 z-40 mobile-dock glass-dock rounded-[26px] border border-white/60 dark:border-white/10 p-1.5"
         data-mobile-dock>
         <div class="relative grid grid-cols-4 h-[56px] items-center">
             <div id="nav-active-pill"
@@ -1145,15 +1144,15 @@
 
     <!-- MOBILE BOTTOM SHEET -->
     <div id="info-sheet" class="fixed inset-0 z-50 hidden" aria-hidden="true">
-        <div id="info-sheet-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
-            onclick="closeInfoSheet()"></div>
+        <div id="info-sheet-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-sm" onclick="closeInfoSheet()">
+        </div>
         <div id="info-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="info-sheet-title" tabindex="-1"
-            class="absolute bottom-0 inset-x-0 pb-safe bg-white dark:bg-slate-900 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 shadow-2xl p-5 max-w-lg mx-auto">
-            <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-4"></div>
+            class="absolute bottom-0 inset-x-0 pb-safe bg-white dark:bg-obsidian-900 rounded-t-3xl border-t border-slate-200 dark:border-white/10 shadow-2xl p-5 max-w-lg mx-auto">
+            <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-white/20 mx-auto mb-4"></div>
             <div class="flex items-start justify-between gap-3 mb-2">
                 <h4 id="info-sheet-title" class="font-bold text-base text-slate-900 dark:text-white"></h4>
                 <button onclick="closeInfoSheet()"
-                    class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center text-sm font-bold">✕</button>
+                    class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 flex items-center justify-center text-sm font-bold">✕</button>
             </div>
             <p id="info-sheet-body" class="khmer-text text-sm leading-relaxed text-slate-600 dark:text-slate-300 pb-4">
             </p>
@@ -1162,13 +1161,13 @@
 
     <!-- CUSTOM MODAL -->
     <div id="custom-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-hidden="true">
-        <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
         <div id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"
-            class="relative w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
+            class="relative w-full max-w-sm rounded-3xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 shadow-2xl p-5 sm:p-6 space-y-4">
             <div class="flex items-start justify-between gap-3">
                 <h4 id="modal-title" class="font-bold text-base text-slate-900 dark:text-white"></h4>
                 <button onclick="closeModal()"
-                    class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center text-xs font-bold">✕</button>
+                    class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 flex items-center justify-center text-xs font-bold">✕</button>
             </div>
             <div id="modal-body" class="text-sm text-slate-600 dark:text-slate-300"></div>
             <div id="modal-actions" class="flex items-center justify-end gap-2 pt-1"></div>
@@ -1179,7 +1178,7 @@
     <div id="toast" role="status" aria-live="polite" aria-atomic="true"
         class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
         <div id="toast-inner"
-            class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl flex items-center gap-2 khmer-text">
+            class="px-4 py-2 rounded-full bg-obsidian-950 dark:bg-amber-400 text-white dark:text-obsidian-950 text-xs font-bold shadow-xl flex items-center gap-2 khmer-text">
         </div>
     </div>
 
@@ -1187,12 +1186,8 @@
         const RACE_WEEKS = [33, 50];
         const RACES = {
             1: {
-                id: 1,
-                short: "Empire 21.1K",
-                name: "Angkor Empire Marathon — 21.1KM",
-                dateLabel: "8 Aug 2027",
-                dateIso: "2027-08-08T05:30:00+07:00",
-                week: 33,
+                id: 1, short: "Empire 21.1K", name: "Angkor Empire Marathon — 21.1KM",
+                dateLabel: "8 Aug 2027", dateIso: "2027-08-08T05:30:00+07:00", week: 33,
                 heading: "Race Week 1 — 2 Aug to 8 Aug 2027",
                 checklistSub: "ត្រៀមខ្លួនមុនថ្ងៃប្រកួត (Angkor Empire)",
                 strategyDesc: "ប្រកួតទី 1 (21.1KM) ក្នុងខែសីហា។ អាកាសធាតុអាចក្តៅ និងសើមជាងខែធ្នូ ដូច្នេះសូមចាប់ផ្ដើមស្រាល និងផឹកទឹក/អេឡិចត្រូលីតឲ្យទៀងទាត់។",
@@ -1214,12 +1209,8 @@
                 ]
             },
             2: {
-                id: 2,
-                short: "Angkor Wat 21.1K",
-                name: "Angkor Wat International Half Marathon — 21.1KM",
-                dateLabel: "5 Dec 2027",
-                dateIso: "2027-12-05T05:30:00+07:00",
-                week: 50,
+                id: 2, short: "Angkor Wat 21.1K", name: "Angkor Wat International Half Marathon — 21.1KM",
+                dateLabel: "5 Dec 2027", dateIso: "2027-12-05T05:30:00+07:00", week: 50,
                 heading: "Race Week 2 — 29 Nov to 5 Dec 2027",
                 checklistSub: "ត្រៀមខ្លួនមុនថ្ងៃប្រកួត (Angkor Wat)",
                 strategyDesc: "ប្រកួតទី 2 (21.1KM) ក្នុងខែធ្នូ។ អាកាសធាតុត្រជាក់ស្រួល និងអ្នកមានបទពិសោធន៍ពី Race 1 រួចហើយ អាចរក្សា Pace ស្ថិរភាព ឬកែលម្អពេលវេលាបន្តិចបន្តួច។",
@@ -1254,14 +1245,10 @@
             { id: "r1", date: "2026-12-06", label: "06 Dec 2026", distKm: 5.01, paceSec: 434, note: "First Run (រត់លាយដើរ)", badge: "Start" }
         ];
 
-        const DEFAULT_PROFILE = {
-            birthDate: "2002-07-30",
-            heightM: 1.75,
-            weightKg: 60
-        };
+        const DEFAULT_PROFILE = { birthDate: "2002-07-30", heightM: 1.75, weightKg: 60 };
 
         const paceGuide = [
-            { name: "Recovery Run", pace: "7:45–8:45", purpose: "ស្តាររាងកាយ និងរត់ស្រាលនៅថ្ងៃសម្រាលបន្ទុក", feel: "ស្រាលណាស់ អាចនិយាយបានស្រួល", color: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300", bar: "bg-slate-400" },
+            { name: "Recovery Run", pace: "7:45–8:45", purpose: "ស្តាររាងកាយ និងរត់ស្រាលនៅថ្ងៃសម្រាលបន្ទុក", feel: "ស្រាលណាស់ អាចនិយាយបានស្រួល", color: "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-300", bar: "bg-slate-400" },
             { name: "Easy Run", pace: "7:15–8:15", purpose: "បង្កើត Aerobic Base និងភាពស៊ាំក្នុងការរត់", feel: "អាចនិយាយជាប្រយោគបាន", color: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300", bar: "bg-emerald-400" },
             { name: "Long Run", pace: "7:30–8:30", purpose: "បង្កើន Endurance សម្រាប់ 21.1KM", feel: "ស្រួល និងរក្សាល្បឿនស្ថិរភាព", color: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200", bar: "bg-emerald-600" },
             { name: "Steady Run", pace: "6:45–7:15", purpose: "ហ្វឹកហាត់ការរក្សាល្បឿនមធ្យមដោយគ្រប់គ្រងបាន", feel: "ហត់មធ្យម តែនៅអាចគ្រប់គ្រងដង្ហើម", color: "bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300", bar: "bg-teal-500" },
@@ -1297,7 +1284,6 @@
         ];
 
         const weeksData = [
-            // Phase 1: Foundation (W1–W8)
             { w: 1, p: 1, mon: "3.22KM Easy (Done 21 Dec)", monKm: 3.22, wed: "5.03KM Easy (Done 23 Dec)", wedKm: 5.03, fri: "5.5KM Long • 7:30–8:30/km", friKm: 5.5, note: "Mon 21 Dec: 3.22KM និង Wed 23 Dec: 5.03KM បានកត់ត្រារួច។ Fri រត់ 5.5KM ស្រាលៗប៉ុណ្ណោះ; បើជើងនៅហត់ អាចបន្ថយមក 5KM។" },
             { w: 2, p: 1, mon: "4KM Easy • 7:15–8:15/km", monKm: 4, wed: "4KM Easy • 7:15–8:15/km", wedKm: 4, fri: "6KM Long • 7:30–8:30/km", friKm: 6, note: "រក្សាការរត់ស្រួល និងអាចនិយាយបាន។ មិនចាំបាច់បន្ថែមល្បឿន។" },
             { w: 3, p: 1, mon: "4KM Easy • 7:15–8:15/km", monKm: 4, wed: "4.5KM Easy • 7:15–8:15/km", wedKm: 4.5, fri: "6.5KM Long • 7:30–8:30/km", friKm: 6.5, note: "បង្កើន Long Run ត្រឹម 0.5KM ប៉ុណ្ណោះ។" },
@@ -1306,8 +1292,6 @@
             { w: 6, p: 1, mon: "4.5KM Easy • 7:15–8:15/km", monKm: 4.5, wed: "5KM Easy • 7:15–8:15/km", wedKm: 5, fri: "7.5KM Long • 7:30–8:30/km", friKm: 7.5, note: "កុំឲ្យ Pace លឿនជាង Easy Zone។" },
             { w: 7, p: 1, mon: "5KM Easy • 7:15–8:15/km", monKm: 5, wed: "5KM Easy + Strides • 7:15–8:15/km", wedKm: 5, fri: "8KM Long • 7:30–8:30/km", friKm: 8, note: "Long Run ស្រួលៗ; ផឹកទឹកតាមអាកាសធាតុ និងការស្រេក។" },
             { w: 8, p: 1, mon: "4KM Recovery • 7:45–8:45/km", monKm: 4, wed: "4.5KM Easy • 7:15–8:15/km", wedKm: 4.5, fri: "6.5KM Long • 7:30–8:30/km", friKm: 6.5, note: "Recovery Week៖ ទុកឲ្យរាងកាយសម្របខ្លួន មុនចាប់ផ្ដើមបង្កើនចម្ងាយ។" },
-
-            // Phase 2: Aerobic Endurance (W9–W20)
             { w: 9, p: 2, mon: "5KM Easy • 7:15–8:15/km", monKm: 5, wed: "5KM Easy + Strides • 7:15–8:15/km", wedKm: 5, fri: "8.5KM Long • 7:30–8:30/km", friKm: 8.5, note: "ចាប់ផ្ដើម Phase 2។ Strides 4 × 15–20 វិនាទី ដោយសម្រាកឲ្យគ្រប់។" },
             { w: 10, p: 2, mon: "5KM Easy • 7:15–8:15/km", monKm: 5, wed: "5.5KM Steady Session • 6:45–7:15/km", wedKm: 5.5, fri: "9.5KM Long • 7:30–8:30/km", friKm: 9.5, note: "ថ្ងៃពុធ៖ Steady ប្រហែល 2KM នៅក្នុងចម្ងាយសរុប; ផ្នែកផ្សេងរត់ Easy។" },
             { w: 11, p: 2, mon: "5KM Easy • 7:15–8:15/km", monKm: 5, wed: "6KM Steady Session • 6:45–7:15/km", wedKm: 6, fri: "10.5KM Long • 7:30–8:30/km", friKm: 10.5, note: "ថ្ងៃពុធ៖ Steady 2–2.5KM; បើដង្ហើមមិនទាន់ស្រួល សូមប្ដូរទៅ Easy។" },
@@ -1320,8 +1304,6 @@
             { w: 18, p: 2, mon: "6KM Easy • 7:15–8:15/km", monKm: 6, wed: "6.5KM Tempo Session • 6:30–6:50/km", wedKm: 6.5, fri: "14KM Long • 7:30–8:30/km", friKm: 14, note: "Tempo 2 × 8 នាទី; កុំធ្វើ Tempo ជាប់គ្នាពេញចម្ងាយ។" },
             { w: 19, p: 2, mon: "6.5KM Easy • 7:15–8:15/km", monKm: 6.5, wed: "7KM Steady Session • 6:45–7:15/km", wedKm: 7, fri: "15KM Long • 7:30–8:30/km", friKm: 15, note: "Steady 3–4KM; រក្សា Long Run ឲ្យស្រួល។" },
             { w: 20, p: 2, mon: "5KM Recovery • 7:45–8:45/km", monKm: 5, wed: "5.5KM Easy • 7:15–8:15/km", wedKm: 5.5, fri: "11KM Long • 7:30–8:30/km", friKm: 11, note: "Recovery Week៖ បន្ថយចម្ងាយប្រហែលមួយភាគបួន មុនចូល Phase 3។" },
-
-            // Phase 3: Angkor Empire Peak & Taper (W21–W33)
             { w: 21, p: 3, mon: "6KM Easy • 7:15–8:15/km", monKm: 6, wed: "6.5KM Easy + Strides • 7:15–8:15/km", wedKm: 6.5, fri: "14KM Long • 7:30–8:30/km", friKm: 14, note: "ចាប់ផ្ដើម Phase 3 (ត្រៀម Angkor Empire)។ រក្សា Strides ខ្លីៗ និងមិន sprint។" },
             { w: 22, p: 3, mon: "6KM Easy • 7:15–8:15/km", monKm: 6, wed: "7KM Steady Session • 6:45–7:15/km", wedKm: 7, fri: "15KM Long • 7:30–8:30/km", friKm: 15, note: "ថ្ងៃពុធ៖ Steady 3KM ក្នុងចម្ងាយសរុប។" },
             { w: 23, p: 3, mon: "6.5KM Easy • 7:15–8:15/km", monKm: 6.5, wed: "7KM Tempo Session • 6:30–6:50/km", wedKm: 7, fri: "16KM Long • 7:30–8:30/km", friKm: 16, note: "Tempo 3 × 6 នាទី; ផ្នែកផ្សេងរត់ Easy។" },
@@ -1335,8 +1317,6 @@
             { w: 31, p: 3, mon: "5.5KM Easy • 7:15–8:15/km", monKm: 5.5, wed: "6KM Steady Session • 6:45–7:15/km", wedKm: 6, fri: "13KM Long • 7:30–8:30/km", friKm: 13, note: "Mini-Taper 1៖ ចាប់ផ្ដើមកាត់បន្ថយចម្ងាយដើម្បីឲ្យជើងស្រស់។" },
             { w: 32, p: 3, mon: "4.5KM Easy • 7:15–8:15/km", monKm: 4.5, wed: "4.5KM Easy + Strides • 7:15–8:15/km", wedKm: 4.5, fri: "8KM Long • 7:30–8:30/km", friKm: 8, note: "Mini-Taper 2៖ សប្ដាហ៍មុន Race 1; គ្មាន Tempo ឬ Threshold។" },
             { w: 33, p: 3, mon: "3KM Easy • 7:15–8:15/km", monKm: 3, wed: "2.5KM Easy • 7:15–8:15/km", wedKm: 2.5, fri: "Rest • Race Sunday", friKm: 0, isRaceWeek: true, raceLabel: "Sun 8 Aug: 21.1KM Angkor Empire!", note: "Race Week 1 (2–8 Aug): Mon 3KM Easy, Wed 2.5KM Easy, Thu–Sat សម្រាក និង Sun 8 Aug ប្រកួត 21.1KM Angkor Empire Marathon!" },
-
-            // Phase 4: Post-Race Recovery & Rebuild (W34–W41)
             { w: 34, p: 4, mon: "Rest / 3KM Walk-Jog", monKm: 3, wed: "3.5KM Recovery • 7:45–8:45/km", wedKm: 3.5, fri: "5KM Easy • 7:30–8:30/km", friKm: 5, note: "សប្ដាហ៍ស្តាររាងកាយក្រោយ Race 1៖ រត់ស្រាលណាស់ បើជើងនៅឈឺសូមសម្រាក។" },
             { w: 35, p: 4, mon: "4KM Recovery • 7:45–8:45/km", monKm: 4, wed: "4.5KM Easy • 7:15–8:15/km", wedKm: 4.5, fri: "8KM Easy Long • 7:30–8:30/km", friKm: 8, note: "Recovery Week 2៖ គ្មាន Tempo ផ្តោតលើការគេង និងស្តារសាច់ដុំ។" },
             { w: 36, p: 4, mon: "5KM Easy • 7:15–8:15/km", monKm: 5, wed: "5.5KM Easy + Strides • 7:15–8:15/km", wedKm: 5.5, fri: "10KM Long • 7:30–8:30/km", friKm: 10, note: "ចាប់ផ្ដើម Rebuild៖ Long Run ឡើងមក 10KM ដោយស្រួល។" },
@@ -1345,8 +1325,6 @@
             { w: 39, p: 4, mon: "5KM Recovery • 7:45–8:45/km", monKm: 5, wed: "5.5KM Easy • 7:15–8:15/km", wedKm: 5.5, fri: "11KM Long • 7:30–8:30/km", friKm: 11, note: "Recovery Week៖ រត់ Easy ទាំងអស់។" },
             { w: 40, p: 4, mon: "6KM Easy • 7:15–8:15/km", monKm: 6, wed: "7KM Steady Session • 6:45–7:15/km", wedKm: 7, fri: "15KM Long • 7:30–8:30/km", friKm: 15, note: "Steady 4KM; Long Run ឡើងដល់ 15KM វិញ។" },
             { w: 41, p: 4, mon: "6.5KM Easy • 7:15–8:15/km", monKm: 6.5, wed: "7KM Tempo Session • 6:30–6:50/km", wedKm: 7, fri: "16KM Long • 7:30–8:30/km", friKm: 16, note: "បញ្ចប់ Phase 4 ដោយ Long Run 16KM ស្រួលៗ។" },
-
-            // Phase 5: Angkor Wat Peak & Taper (W42–W50)
             { w: 42, p: 5, mon: "6KM Easy • 7:15–8:15/km", monKm: 6, wed: "7KM Tempo Session • 6:30–6:50/km", wedKm: 7, fri: "15KM Long • 7:30–8:30/km", friKm: 15, note: "ចាប់ផ្ដើម Phase 5 (ត្រៀម Angkor Wat)៖ Tempo 2 × 10 នាទី។" },
             { w: 43, p: 5, mon: "6.5KM Easy • 7:15–8:15/km", monKm: 6.5, wed: "7.5KM Steady Session • 6:45–7:15/km", wedKm: 7.5, fri: "17KM Long • 7:30–8:30/km", friKm: 17, note: "Peak 2៖ Long Run 17KM; កត់ត្រាអាហារ និងទឹកសម្រាប់ថ្ងៃប្រកួត។" },
             { w: 44, p: 5, mon: "6.5KM Easy • 7:15–8:15/km", monKm: 6.5, wed: "7.5KM Steady Session • 6:45–7:15/km", wedKm: 7.5, fri: "18KM Long • 7:30–8:30/km", friKm: 18, note: "Peak Long Run វែងបំផុត 18KM សម្រាប់ Angkor Wat! បន្ទាប់ពីនេះចាប់ផ្ដើម Taper។" },
@@ -1390,33 +1368,24 @@
             if (savedProfile) athleteProfile = { ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) };
         } catch (e) { }
 
-        function isRaceWeekNum(w) {
-            return RACE_WEEKS.includes(w);
-        }
-
+        function isRaceWeekNum(w) { return RACE_WEEKS.includes(w); }
         function formatPace(sec) {
             const s = Math.max(1, Math.round(Number(sec) || 0));
-            const m = Math.floor(s / 60);
-            const rem = s % 60;
-            return `${m}:${String(rem).padStart(2, "0")}`;
+            return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
         }
-
         function parsePaceToSec(paceStr) {
             const parts = String(paceStr || "").trim().split(":");
             if (parts.length !== 2) return NaN;
-            const m = Number(parts[0]);
-            const s = Number(parts[1]);
+            const m = Number(parts[0]), s = Number(parts[1]);
             if (!Number.isFinite(m) || !Number.isFinite(s) || m < 0 || s < 0 || s >= 60) return NaN;
             return m * 60 + s;
         }
-
         function formatDateLabel(isoDate) {
             const d = new Date(`${isoDate}T00:00:00`);
             if (Number.isNaN(d.getTime())) return isoDate;
             const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
             return `${String(d.getDate()).padStart(2, "0")} ${months[d.getMonth()]} ${d.getFullYear()}`;
         }
-
         function computeAge(birthDateStr) {
             const b = new Date(`${birthDateStr}T00:00:00`);
             if (Number.isNaN(b.getTime())) return 24;
@@ -1426,45 +1395,31 @@
             if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
             return Math.max(0, age);
         }
-
         function parseDistanceKm(label) {
             const match = String(label || "").match(/([\d.]+)\s*km/i);
             return match ? Number(match[1]) : 0;
         }
-
         function getPlanWorkoutMeta(key) {
             const match = /^w(\d+)_(mon|wed|fri)$/.exec(key);
             if (!match) return null;
-            const w = Number(match[1]);
-            const day = match[2];
+            const w = Number(match[1]), day = match[2];
             const row = weeksData.find(item => item.w === w);
             if (!row) return null;
-
             if (day === "mon") return { w, day, text: row.mon, km: row.monKm };
             if (day === "wed") return { w, day, text: row.wed, km: row.wedKm };
             if (day === "fri" && !isRaceWeekNum(w)) return { w, day, text: row.fri, km: row.friKm };
             return null;
         }
-
         function syncPlanRunToHistory(key, checked) {
             const meta = getPlanWorkoutMeta(key);
-            if (!meta) return;
-            if (meta.w === 1 && (meta.day === "mon" || meta.day === "wed")) return;
-
+            if (!meta || (meta.w === 1 && (meta.day === "mon" || meta.day === "wed"))) return;
             if (checked) {
-                const exists = runHistory.some(r => r.sourceKey === key);
-                if (!exists) {
+                if (!runHistory.some(r => r.sourceKey === key)) {
                     const today = new Date().toISOString().slice(0, 10);
-                    const km = meta.km || parseDistanceKm(meta.text);
                     runHistory.unshift({
-                        id: `plan_${key}`,
-                        sourceKey: key,
-                        date: today,
-                        label: formatDateLabel(today),
-                        distKm: +Number(km).toFixed(2),
-                        paceSec: 420,
-                        badge: `W${meta.w}`,
-                        note: `${meta.day.toUpperCase()} • ${meta.text}`
+                        id: `plan_${key}`, sourceKey: key, date: today, label: formatDateLabel(today),
+                        distKm: +Number(meta.km || parseDistanceKm(meta.text)).toFixed(2),
+                        paceSec: 420, badge: `W${meta.w}`, note: `${meta.day.toUpperCase()} • ${meta.text}`
                     });
                 }
             } else {
@@ -1472,17 +1427,8 @@
             }
             saveRuns();
         }
-
-        function saveRuns() {
-            try { localStorage.setItem(RUNS_KEY, JSON.stringify(runHistory)); } catch (e) { }
-            renderAthleteCard();
-        }
-
-        function saveProfile() {
-            try { localStorage.setItem(PROFILE_KEY, JSON.stringify(athleteProfile)); } catch (e) { }
-            renderAthleteCard();
-        }
-
+        function saveRuns() { try { localStorage.setItem(RUNS_KEY, JSON.stringify(runHistory)); } catch (e) { } renderAthleteCard(); }
+        function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(athleteProfile)); } catch (e) { } renderAthleteCard(); }
         function getCombinedTotals() {
             const totalCombinedKm = runHistory.reduce((sum, r) => sum + (Number(r.distKm) || 0), 0);
             return { runCount: runHistory.length, baseRunsKm: totalCombinedKm, totalCombinedKm };
@@ -1493,65 +1439,32 @@
             const h = Number(athleteProfile.heightM) || 1.75;
             const w = Number(athleteProfile.weightKg) || 60;
             const bmi = (w / (h * h)).toFixed(1);
-            document.getElementById("athlete-meta-line").textContent =
-                `អាយុ ${age} ឆ្នាំ (30 កក្កដា 2002) • ${h.toFixed(2)}m • ${w}kg • BMI ${bmi}`;
-
+            document.getElementById("athlete-meta-line").textContent = `អាយុ ${age} ឆ្នាំ • ${h.toFixed(2)}m • ${w}kg • BMI ${bmi}`;
             const totals = getCombinedTotals();
-            document.getElementById("athlete-summary-badge").textContent =
-                `${totals.runCount} Runs • ${totals.totalCombinedKm.toFixed(2)} KM`;
-
-            const panel = document.getElementById("run-log-panel");
-            const isHidden = panel.classList.contains("hidden");
-            document.getElementById("run-log-toggle-text").textContent =
-                isHidden ? `មើលកំណត់ត្រារត់ ${totals.runCount} លើក ▾` : `លាក់កំណត់ត្រារត់ ${totals.runCount} លើក ▴`;
+            document.getElementById("athlete-summary-badge").textContent = `${totals.runCount} Runs • ${totals.totalCombinedKm.toFixed(2)} KM`;
+            const isHidden = document.getElementById("run-log-panel").classList.contains("hidden");
+            document.getElementById("run-log-toggle-text").textContent = isHidden ? `មើលកំណត់ត្រារត់ ${totals.runCount} លើក ▾` : `លាក់កំណត់ត្រារត់ ${totals.runCount} លើក ▴`;
 
             const runs5k = runHistory.filter(r => r.distKm >= 4.8).sort((a, b) => a.paceSec - b.paceSec);
             const runs3k = runHistory.filter(r => r.distKm >= 2.8 && r.distKm < 4.8).sort((a, b) => a.paceSec - b.paceSec);
             const fastestOverall = [...runHistory].sort((a, b) => a.paceSec - b.paceSec)[0];
             const longestRun = [...runHistory].sort((a, b) => b.distKm - a.distKm)[0];
 
-            const best5 = runs5k[0];
-            const best3 = runs3k[0];
-
             const cards = [
-                {
-                    label: "Best 5 KM",
-                    icon: "🏅",
-                    value: best5 ? formatPace(best5.paceSec) : "—",
-                    sub: best5 ? `/km (${best5.distKm.toFixed(2)}k)` : "No 5k yet",
-                    accent: "text-emerald-600 dark:text-emerald-400"
-                },
-                {
-                    label: "Best 3 KM",
-                    icon: "⚡",
-                    value: best3 ? formatPace(best3.paceSec) : "—",
-                    sub: best3 ? `/km (${best3.distKm.toFixed(2)}k)` : "No 3k yet",
-                    accent: "text-teal-600 dark:text-teal-400"
-                },
-                {
-                    label: "Longest Run",
-                    icon: "🛣️",
-                    value: longestRun ? `${longestRun.distKm.toFixed(2)}k` : "—",
-                    sub: longestRun ? `@ ${formatPace(longestRun.paceSec)}/km` : "—",
-                    accent: "text-amber-600 dark:text-amber-400"
-                },
-                {
-                    label: "Fastest Pace",
-                    icon: "🚀",
-                    value: fastestOverall ? formatPace(fastestOverall.paceSec) : "—",
-                    sub: fastestOverall ? `${fastestOverall.distKm.toFixed(2)}k (${fastestOverall.label || formatDateLabel(fastestOverall.date)})` : "—",
-                    accent: "text-slate-500 dark:text-slate-400"
-                }
+                { label: "Best 5 KM", icon: "🏅", value: runs5k[0] ? formatPace(runs5k[0].paceSec) : "—", sub: runs5k[0] ? `/km (${runs5k[0].distKm.toFixed(2)}k)` : "No 5k yet", accent: "text-emerald-600 dark:text-emerald-400" },
+                { label: "Best 3 KM", icon: "⚡", value: runs3k[0] ? formatPace(runs3k[0].paceSec) : "—", sub: runs3k[0] ? `/km (${runs3k[0].distKm.toFixed(2)}k)` : "No 3k yet", accent: "text-teal-600 dark:text-teal-400" },
+                { label: "Longest Run", icon: "🛣️", value: longestRun ? `${longestRun.distKm.toFixed(2)}k` : "—", sub: longestRun ? `@ ${formatPace(longestRun.paceSec)}/km` : "—", accent: "text-amber-600 dark:text-amber-400" },
+                { label: "Fastest Pace", icon: "🚀", value: fastestOverall ? formatPace(fastestOverall.paceSec) : "—", sub: fastestOverall ? `${fastestOverall.distKm.toFixed(2)}k (${fastestOverall.label || formatDateLabel(fastestOverall.date)})` : "—", accent: "text-slate-500 dark:text-slate-400" }
             ];
 
             document.getElementById("best-records-grid").innerHTML = cards.map(c => `
                 <div class="modern-tile p-4 rounded-2xl flex flex-col justify-between gap-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${c.label}</span>
-                        <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 shadow-sm flex items-center justify-center text-sm leading-none">${c.icon}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">${c.label}</span>
+                        <span class="w-8 h-8 rounded-xl bg-white dark:bg-white/10 border border-slate-200/70 dark:border-white/10 shadow-sm flex items-center justify-center text-sm leading-none">${c.icon}</span>
                     </div>
                     <div class="flex flex-wrap items-baseline gap-x-1.5">
-                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">${c.value}</span>
+                        <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white tabular-nums">${c.value}</span>
                         <span class="text-[11px] font-semibold ${c.accent}">${c.sub}</span>
                     </div>
                 </div>
@@ -1559,58 +1472,38 @@
 
             const sortedRuns = [...runHistory].sort((a, b) => String(b.date).localeCompare(String(a.date)));
             document.getElementById("run-history-body").innerHTML = sortedRuns.map(r => `
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                <tr class="hover:bg-slate-100/70 dark:hover:bg-white/5 transition">
                     <td class="py-2.5 px-3.5 font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">${r.label || formatDateLabel(r.date)}</td>
                     <td class="py-2.5 px-3 font-bold text-slate-900 dark:text-white tabular-nums whitespace-nowrap">${Number(r.distKm).toFixed(2)} km</td>
                     <td class="py-2.5 px-3 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">${formatPace(r.paceSec)}/km</td>
                     <td class="py-2.5 px-3 khmer-text text-slate-600 dark:text-slate-300">
-                        ${r.badge ? `<span class="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-[9px] font-bold font-sans">${r.badge}</span>` : ''}
+                        ${r.badge ? `<span class="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[9px] font-bold font-sans">${r.badge}</span>` : ''}
                         <span>${r.note || ""}</span>
                     </td>
                     <td class="py-2.5 px-3.5 text-right">
-                        <button type="button" onclick="deleteRun('${escapeAttr(r.id)}')" title="លុប"
-                            class="text-[11px] font-bold text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">✕</button>
+                        <button type="button" onclick="deleteRun('${escapeAttr(r.id)}')" title="លុប" class="text-[11px] font-bold text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">✕</button>
                     </td>
                 </tr>
             `).join("");
         }
 
-        function toggleRunLog() {
-            document.getElementById("run-log-panel").classList.toggle("hidden");
-            renderAthleteCard();
-        }
+        function toggleRunLog() { document.getElementById("run-log-panel").classList.toggle("hidden"); renderAthleteCard(); }
 
         function openAddRunModal() {
             const today = new Date().toISOString().slice(0, 10);
-            openModal(
-                "កត់ត្រាការរត់ថ្មី (+ Add Run)",
+            openModal("កត់ត្រាការរត់ថ្មី (+ Add Run)",
                 `<div class="space-y-3 khmer-text text-xs">
-                    <div>
-                        <label class="block font-bold mb-1">កាលបរិច្ឆេទ (Date)</label>
-                        <input id="run-date-input" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-sans">
+                    <div><label class="block font-bold mb-1">កាលបរិច្ឆេទ (Date)</label><input id="run-date-input" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white font-sans"></div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div><label class="block font-bold mb-1">ចម្ងាយ (KM)</label><input id="run-dist-input" type="number" step="0.01" min="0.1" placeholder="5.00" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white font-sans tabular-nums"></div>
+                        <div><label class="block font-bold mb-1">Pace (mm:ss)</label><input id="run-pace-input" type="text" placeholder="6:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white font-mono"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block font-bold mb-1">ចម្ងាយ (KM)</label>
-                            <input id="run-dist-input" type="number" step="0.01" min="0.1" placeholder="5.00" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-sans tabular-nums">
-                        </div>
-                        <div>
-                            <label class="block font-bold mb-1">Pace (mm:ss)</label>
-                            <input id="run-pace-input" type="text" placeholder="6:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block font-bold mb-1">Badge (ស្រេចចិត្ត)</label>
-                            <input id="run-badge-input" type="text" placeholder="PR 5K" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-sans">
-                        </div>
-                        <div>
-                            <label class="block font-bold mb-1">ចំណាំ (Note)</label>
-                            <input id="run-note-input" type="text" placeholder="រត់ដោយមិនដើរសោះ" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white">
-                        </div>
+                        <div><label class="block font-bold mb-1">Badge (ស្រេចចិត្ត)</label><input id="run-badge-input" type="text" placeholder="PR 5K" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white font-sans"></div>
+                        <div><label class="block font-bold mb-1">ចំណាំ (Note)</label><input id="run-note-input" type="text" placeholder="រត់ដោយមិនដើរសោះ" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white"></div>
                     </div>
                 </div>`,
-                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800">Cancel</button>
+                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/10">Cancel</button>
                  <button type="button" onclick="submitNewRun()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 khmer-text">រក្សាទុក</button>`
             );
         }
@@ -1621,27 +1514,11 @@
             const paceSec = parsePaceToSec(document.getElementById("run-pace-input").value);
             const badge = document.getElementById("run-badge-input").value.trim();
             const note = document.getElementById("run-note-input").value.trim() || "រត់កត់ត្រាថ្មី";
-
-            if (!date || !Number.isFinite(distKm) || distKm <= 0 || !Number.isFinite(paceSec)) {
-                showToast("សូមបញ្ចូល Date, Distance និង Pace (mm:ss) ឱ្យត្រឹមត្រូវ");
-                return;
-            }
-
-            runHistory.unshift({
-                id: `r_${Date.now()}`,
-                date,
-                label: formatDateLabel(date),
-                distKm: +distKm.toFixed(2),
-                paceSec,
-                badge,
-                note
-            });
-
+            if (!date || !Number.isFinite(distKm) || distKm <= 0 || !Number.isFinite(paceSec)) { showToast("សូមបញ្ចូល Date, Distance និង Pace (mm:ss) ឱ្យត្រឹមត្រូវ"); return; }
+            runHistory.unshift({ id: `r_${Date.now()}`, date, label: formatDateLabel(date), distKm: +distKm.toFixed(2), paceSec, badge, note });
             saveRuns();
             document.getElementById("run-log-panel").classList.remove("hidden");
-            renderAthleteCard();
-            closeModal();
-            showToast(`✓ បានបន្ថែម ${distKm.toFixed(2)} km`);
+            renderAthleteCard(); closeModal(); showToast(`✓ បានបន្ថែម ${distKm.toFixed(2)} km`);
         }
 
         function deleteRun(id) {
@@ -1650,28 +1527,18 @@
             if (target?.sourceKey) {
                 delete completedMap[target.sourceKey];
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap)); } catch (e) { }
-                updateStats();
-                renderPlanTable();
-                renderChart();
+                updateStats(); renderPlanTable(); renderChart();
             }
-            saveRuns();
-            showToast("បានលុបកំណត់ត្រារត់");
+            saveRuns(); showToast("បានលុបកំណត់ត្រារត់");
         }
 
         function openBodyModal() {
-            openModal(
-                "កែកម្ពស់ និងទម្ងន់",
+            openModal("កែកម្ពស់ និងទម្ងន់",
                 `<div class="space-y-3 khmer-text text-xs">
-                    <div>
-                        <label class="block font-bold mb-1">កម្ពស់ (m)</label>
-                        <input id="body-height-input" type="number" step="0.01" min="1.2" max="2.3" value="${athleteProfile.heightM}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-sans tabular-nums">
-                    </div>
-                    <div>
-                        <label class="block font-bold mb-1">ទម្ងន់ (kg)</label>
-                        <input id="body-weight-input" type="number" step="0.1" min="30" max="160" value="${athleteProfile.weightKg}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-sans tabular-nums">
-                    </div>
+                    <div><label class="block font-bold mb-1">កម្ពស់ (m)</label><input id="body-height-input" type="number" step="0.01" min="1.2" max="2.3" value="${athleteProfile.heightM}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white font-sans tabular-nums"></div>
+                    <div><label class="block font-bold mb-1">ទម្ងន់ (kg)</label><input id="body-weight-input" type="number" step="0.1" min="30" max="160" value="${athleteProfile.weightKg}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white font-sans tabular-nums"></div>
                 </div>`,
-                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800">Cancel</button>
+                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/10">Cancel</button>
                  <button type="button" onclick="submitBodyProfile()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 khmer-text">រក្សាទុក</button>`
             );
         }
@@ -1679,51 +1546,26 @@
         function submitBodyProfile() {
             const h = Number(document.getElementById("body-height-input").value);
             const w = Number(document.getElementById("body-weight-input").value);
-            if (!Number.isFinite(h) || h < 1.2 || !Number.isFinite(w) || w < 30) {
-                showToast("សូមបញ្ចូលកម្ពស់ និងទម្ងន់ឱ្យត្រឹមត្រូវ");
-                return;
-            }
+            if (!Number.isFinite(h) || h < 1.2 || !Number.isFinite(w) || w < 30) { showToast("សូមបញ្ចូលកម្ពស់ និងទម្ងន់ឱ្យត្រឹមត្រូវ"); return; }
             athleteProfile = { ...athleteProfile, heightM: h, weightKg: w };
-            saveProfile();
-            closeModal();
-            showToast("✓ បាន Update BMI ស្វ័យប្រវត្តិ");
+            saveProfile(); closeModal(); showToast("✓ បាន Update BMI ស្វ័យប្រវត្តិ");
         }
 
-        /* Active Navigation (Desktop + Mobile Floating Dock) */
         function setActiveNavItem(sectionId) {
-            const mobileMap = {
-                'overview': 'overview',
-                'pace-guide': 'pace-guide',
-                'weekly-schedule': 'pace-guide',
-                'training-plan': 'training-plan',
-                'race-week': 'race-week'
-            };
+            const mobileMap = { 'overview': 'overview', 'pace-guide': 'pace-guide', 'weekly-schedule': 'pace-guide', 'training-plan': 'training-plan', 'race-week': 'race-week' };
             const mobileTarget = mobileMap[sectionId] || 'overview';
-
-            const items = document.querySelectorAll('.mobile-nav-item');
             const pill = document.getElementById('nav-active-pill');
-            items.forEach(item => {
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
                 const isActive = item.getAttribute('data-nav') === mobileTarget;
                 item.classList.toggle('active', isActive);
-                if (isActive) item.setAttribute('aria-current', 'page');
-                else item.removeAttribute('aria-current');
-                if (isActive && pill) {
-                    const idx = Number(item.getAttribute('data-index') || 0);
-                    pill.style.transform = `translateX(${idx * 100}%)`;
-                }
+                if (isActive && pill) pill.style.transform = `translateX(${Number(item.getAttribute('data-index') || 0) * 100}%)`;
             });
-
-            document.querySelectorAll('.desktop-nav-link').forEach(link => {
-                const isActive = link.getAttribute('data-desktop-nav') === sectionId;
-                link.classList.toggle('active', isActive);
-            });
+            document.querySelectorAll('.desktop-nav-link').forEach(link => link.classList.toggle('active', link.getAttribute('data-desktop-nav') === sectionId));
         }
 
         function initDynamicNav() {
             const allIds = ['overview', 'pace-guide', 'weekly-schedule', 'training-plan', 'race-week'];
-            document.querySelectorAll('.mobile-nav-item').forEach(item => {
-                item.addEventListener('click', () => setActiveNavItem(item.getAttribute('data-nav')));
-            });
+            document.querySelectorAll('.mobile-nav-item').forEach(item => item.addEventListener('click', () => setActiveNavItem(item.getAttribute('data-nav'))));
             let ticking = false;
             const updateActive = () => {
                 const scrollPos = window.scrollY + window.innerHeight * 0.32;
@@ -1732,88 +1574,50 @@
                     const el = document.getElementById(id);
                     if (el && el.getBoundingClientRect().top + window.scrollY <= scrollPos) current = id;
                 }
-                setActiveNavItem(current);
-                ticking = false;
+                setActiveNavItem(current); ticking = false;
             };
-            window.addEventListener('scroll', () => {
-                if (!ticking) { ticking = true; requestAnimationFrame(updateActive); }
-            }, { passive: true });
+            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateActive); } }, { passive: true });
             updateActive();
         }
 
         function showToast(msg) {
             const toast = document.getElementById("toast");
             document.getElementById("toast-inner").textContent = msg;
-            toast.classList.remove("opacity-0", "-translate-y-2");
-            toast.classList.add("opacity-100", "translate-y-0");
+            toast.classList.remove("opacity-0", "-translate-y-2"); toast.classList.add("opacity-100", "translate-y-0");
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove("opacity-100", "translate-y-0");
-                toast.classList.add("opacity-0", "-translate-y-2");
-            }, 2200);
+            toastTimer = setTimeout(() => { toast.classList.remove("opacity-100", "translate-y-0"); toast.classList.add("opacity-0", "-translate-y-2"); }, 2200);
         }
 
-        function saveProgress() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap)); } catch (e) { }
-            updateStats();
-            renderAthleteCard();
-            renderChart();
-        }
-
-        function savePreRace() {
-            try { localStorage.setItem(PRERACE_KEY, JSON.stringify(preRaceMap)); } catch (e) { }
-        }
+        function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap)); } catch (e) { } updateStats(); renderAthleteCard(); renderChart(); }
+        function savePreRace() { try { localStorage.setItem(PRERACE_KEY, JSON.stringify(preRaceMap)); } catch (e) { } }
 
         function openInfoSheet(title, body) {
             const sheet = document.getElementById("info-sheet");
             document.getElementById("info-sheet-title").textContent = title;
             document.getElementById("info-sheet-body").textContent = body;
-            document.body.classList.add("overlay-open");
-            sheet.classList.remove("hidden");
-            requestAnimationFrame(() => {
-                sheet.classList.add("open");
-                document.getElementById("info-sheet-panel").focus({ preventScroll: true });
-            });
+            document.body.classList.add("overlay-open"); sheet.classList.remove("hidden");
+            requestAnimationFrame(() => { sheet.classList.add("open"); document.getElementById("info-sheet-panel").focus({ preventScroll: true }); });
         }
-
         function closeInfoSheet() {
             const sheet = document.getElementById("info-sheet");
-            sheet.classList.remove("open");
-            document.body.classList.remove("overlay-open");
+            sheet.classList.remove("open"); document.body.classList.remove("overlay-open");
             setTimeout(() => sheet.classList.add("hidden"), 280);
         }
-
         function openModal(title, bodyHtml, actionsHtml) {
             const modal = document.getElementById("custom-modal");
             modalReturnFocus = document.activeElement;
             document.getElementById("modal-title").textContent = title;
             document.getElementById("modal-body").innerHTML = bodyHtml;
             document.getElementById("modal-actions").innerHTML = actionsHtml;
-            document.body.classList.add("overlay-open");
-            modal.classList.remove("hidden");
-            requestAnimationFrame(() => {
-                modal.classList.add("open");
-                const firstControl = modal.querySelector('input, select, textarea, button');
-                (firstControl || document.getElementById("modal-card")).focus({ preventScroll: true });
-            });
+            document.body.classList.add("overlay-open"); modal.classList.remove("hidden");
+            requestAnimationFrame(() => { modal.classList.add("open"); (modal.querySelector('input, button') || modal).focus({ preventScroll: true }); });
         }
-
         function closeModal() {
             const modal = document.getElementById("custom-modal");
-            modal.classList.remove("open");
-            document.body.classList.remove("overlay-open");
-            setTimeout(() => {
-                modal.classList.add("hidden");
-                if (modalReturnFocus && typeof modalReturnFocus.focus === "function") {
-                    modalReturnFocus.focus({ preventScroll: true });
-                }
-                modalReturnFocus = null;
-            }, 240);
+            modal.classList.remove("open"); document.body.classList.remove("overlay-open");
+            setTimeout(() => { modal.classList.add("hidden"); modalReturnFocus?.focus?.({ preventScroll: true }); modalReturnFocus = null; }, 240);
         }
-
-        function escapeAttr(str) {
-            return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
-        }
+        function escapeAttr(str) { return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
 
         function getNextIncompleteWorkout() {
             for (const row of weeksData) {
@@ -1823,42 +1627,24 @@
             }
             return null;
         }
-
         function completeNextWorkout() {
             const next = getNextIncompleteWorkout();
             if (!next) { showToast("🎉 អបអរសាទរ! អ្នកបានបញ្ចប់ផែនការ 50 សប្ដាហ៍ទាំង 2 ប្រកួតហើយ!"); return; }
-            completedMap[next.key] = true;
-            syncPlanRunToHistory(next.key, true);
-            saveProgress();
-            renderPlanTable();
-            showToast(`✓ បានកត់ត្រា ${next.label}`);
+            completedMap[next.key] = true; syncPlanRunToHistory(next.key, true);
+            saveProgress(); renderPlanTable(); showToast(`✓ បានកត់ត្រា ${next.label}`);
         }
-
-        function jumpToCurrentWeek() {
-            const next = getNextIncompleteWorkout();
-            jumpToWeek(next ? next.week : 50);
-        }
-
+        function jumpToCurrentWeek() { const next = getNextIncompleteWorkout(); jumpToWeek(next ? next.week : 50); }
         function jumpToWeekFromInput() {
             const val = Number(document.getElementById("jump-week-input").value);
             if (!val || val < 1 || val > 50) { showToast("សូមបញ្ចូលលេខសប្ដាហ៍ 1 ដល់ 50"); return; }
             jumpToWeek(val);
         }
-
         function jumpToWeek(weekNum) {
             const row = weeksData.find(w => w.w === weekNum);
             if (!row) return;
-            activeTab = row.p;
-            renderPhaseTabs();
-            renderPlanTable();
-            const target = (window.innerWidth < 768 ? document.getElementById(`week-card-${weekNum}`) : document.getElementById(`week-row-${weekNum}`))
-                || document.getElementById(`week-card-${weekNum}`) || document.getElementById(`week-row-${weekNum}`);
-            if (target) {
-                target.scrollIntoView({ behavior: "smooth", block: "center" });
-                target.classList.remove("week-highlight");
-                void target.offsetWidth;
-                target.classList.add("week-highlight");
-            }
+            activeTab = row.p; renderPhaseTabs(); renderPlanTable();
+            const target = (window.innerWidth < 768 ? document.getElementById(`week-card-${weekNum}`) : document.getElementById(`week-row-${weekNum}`)) || document.getElementById(`week-card-${weekNum}`);
+            if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.remove("week-highlight"); void target.offsetWidth; target.classList.add("week-highlight"); }
         }
 
         function renderPaceGuide() {
@@ -1867,19 +1653,17 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3.5">
                             <div class="h-1.5 w-10 rounded-full ${item.bar}"></div>
-                            <button type="button" onclick="openInfoSheet('${escapeAttr(item.name)}', '${escapeAttr(item.purpose)}')"
-                                class="tooltip-trigger w-7 h-7 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition shadow-sm">
+                            <button type="button" onclick="openInfoSheet('${escapeAttr(item.name)}', '${escapeAttr(item.purpose)}')" class="tooltip-trigger w-7 h-7 rounded-full bg-white dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition shadow-sm">
                                 <span class="text-xs font-bold leading-none">ⓘ</span>
-                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${item.purpose}</span>
+                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-obsidian-950 text-white px-3 py-2 rounded-xl shadow-xl border border-white/15">${item.purpose}</span>
                             </button>
                         </div>
                         <h3 class="font-bold text-[15px] tracking-tight text-slate-900 dark:text-white">${item.name}</h3>
-                        <div class="mt-2.5 inline-flex items-baseline gap-1 px-3 py-1.5 rounded-xl text-sm font-extrabold tabular-nums border border-current/10 ${item.color}">
-                            <span>${item.pace}</span>
-                            <span class="text-[11px] font-semibold opacity-75">/km</span>
+                        <div class="mt-2.5 inline-flex items-baseline gap-1 px-3 py-1.5 rounded-xl text-sm font-black tabular-nums border border-current/10 ${item.color}">
+                            <span>${item.pace}</span><span class="text-[11px] font-semibold opacity-75">/km</span>
                         </div>
                     </div>
-                    <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800/80 flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400 khmer-text leading-relaxed">
+                    <div class="pt-3 border-t border-slate-200/60 dark:border-white/10 flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400 khmer-text leading-relaxed">
                         <span class="mt-1.5 w-1.5 h-1.5 rounded-full ${item.bar} shrink-0"></span>
                         <span>អារម្មណ៍៖ <span class="font-medium text-slate-700 dark:text-slate-200">${item.feel}</span></span>
                     </div>
@@ -1893,15 +1677,9 @@
                 quality: "bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300",
                 long: "bg-emerald-700 text-white dark:bg-emerald-600",
                 strength: "bg-teal-100 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300",
-                rest: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                rest: "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-400"
             };
-            const topBars = {
-                run: "bg-emerald-400",
-                quality: "bg-amber-400",
-                long: "bg-emerald-600",
-                strength: "bg-teal-500",
-                rest: "bg-slate-300 dark:bg-slate-700"
-            };
+            const topBars = { run: "bg-emerald-400", quality: "bg-amber-400", long: "bg-emerald-600", strength: "bg-teal-500", rest: "bg-slate-300 dark:bg-white/15" };
             document.getElementById("weekly-grid").innerHTML = weeklyStructure.map(d => `
                 <div class="ios-swipe-card modern-tile shrink-0 w-[52vw] max-w-[200px] sm:max-w-none sm:w-44 lg:w-auto rounded-[22px] flex flex-col">
                     <div class="h-1 w-full ${topBars[d.type]} opacity-90"></div>
@@ -1909,10 +1687,9 @@
                         <div>
                             <div class="flex items-center justify-between mb-2.5">
                                 <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">${d.short}</span>
-                                <button type="button" onclick="openInfoSheet('${escapeAttr(d.day + ' — ' + d.title)}', '${escapeAttr(d.tip)}')"
-                                    class="tooltip-trigger w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition shadow-sm">
+                                <button type="button" onclick="openInfoSheet('${escapeAttr(d.day + ' — ' + d.title)}', '${escapeAttr(d.tip)}')" class="tooltip-trigger w-6 h-6 rounded-full bg-white dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-slate-500 hover:text-emerald-600 flex items-center justify-center shrink-0 transition shadow-sm">
                                     <span class="text-[11px] font-bold">ⓘ</span>
-                                    <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${d.tip}</span>
+                                    <span class="tooltip-content khmer-text text-xs leading-relaxed bg-obsidian-950 text-white px-3 py-2 rounded-xl shadow-xl border border-white/15">${d.tip}</span>
                                 </button>
                             </div>
                             <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm ${badgeStyles[d.type]}">${d.title}</span>
@@ -1925,14 +1702,10 @@
 
         function selectRaceWeekTab(raceId) {
             activeRaceWeekTab = raceId;
-            const tab1 = document.getElementById("rw-tab-1");
-            const tab2 = document.getElementById("rw-tab-2");
             const activeCls = "bg-emerald-700 text-white shadow-sm dark:bg-emerald-600";
-            const inactiveCls = "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
-
-            tab1.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${raceId === 1 ? activeCls : inactiveCls}`;
-            tab2.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${raceId === 2 ? activeCls : inactiveCls}`;
-
+            const inactiveCls = "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10";
+            document.getElementById("rw-tab-1").className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${raceId === 1 ? activeCls : inactiveCls}`;
+            document.getElementById("rw-tab-2").className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${raceId === 2 ? activeCls : inactiveCls}`;
             renderRaceWeekSection();
         }
 
@@ -1942,36 +1715,29 @@
             document.getElementById("rw-week-badge").textContent = `Week ${race.week}`;
             document.getElementById("rw-strategy-desc").textContent = race.strategyDesc;
             document.getElementById("rw-checklist-sub").textContent = race.checklistSub;
-
             document.getElementById("rw-schedule-body").innerHTML = race.schedule.map(row => `
-                <tr class="${row.highlight ? 'bg-amber-50/90 dark:bg-amber-950/35 font-bold' : ''}">
+                <tr class="${row.highlight ? 'bg-amber-500/10 dark:bg-amber-400/10 font-bold' : ''}">
                     <td class="${row.highlight ? 'py-3.5 px-5 text-amber-900 dark:text-amber-300' : 'py-3 px-5 font-medium text-slate-700 dark:text-slate-300'} whitespace-nowrap">${row.day}</td>
                     <td class="${row.highlight ? 'py-3.5 px-3 text-emerald-800 dark:text-emerald-300' : (row.pace === '—' ? 'py-3 px-3 text-slate-400' : 'py-3 px-3 font-semibold text-emerald-700 dark:text-emerald-400')}">${row.workout}</td>
                     <td class="${row.highlight ? 'py-3.5 px-5 text-right font-mono text-xs text-amber-800 dark:text-amber-300' : 'py-3 px-5 text-right font-mono text-xs text-slate-500'} whitespace-nowrap">${row.pace}</td>
                 </tr>
             `).join("");
-
             document.getElementById("rw-strategy-splits").innerHTML = race.splits.map(s => `
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl ${s.highlight ? 'bg-rose-50 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40' : 'bg-slate-50 dark:bg-slate-800/50'}">
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl ${s.highlight ? 'bg-rose-500/10 border border-rose-500/20' : 'bg-slate-100/70 dark:bg-white/5'}">
                     <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold tabular-nums shrink-0 ${s.badge}">${s.range}</span>
                     <span class="khmer-text text-xs ${s.highlight ? 'font-semibold text-rose-800 dark:text-rose-200' : 'font-medium text-slate-700 dark:text-slate-200'} text-right">${s.text}</span>
                 </div>
             `).join("");
-
             renderPreRaceChecklist();
         }
 
         function renderPreRaceChecklist() {
             const prefix = `r${activeRaceWeekTab}_`;
             document.getElementById("prerace-checklist").innerHTML = preRaceItems.map(item => {
-                const key = prefix + item.id;
-                const checked = !!preRaceMap[key];
+                const key = prefix + item.id, checked = !!preRaceMap[key];
                 return `
-                <label class="flex items-center gap-3 p-3 rounded-2xl border transition-all duration-200 cursor-pointer ${checked
-                        ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-300/70 dark:border-emerald-700/50 shadow-sm'
-                        : 'bg-slate-50/90 dark:bg-slate-800/45 border-slate-200/60 dark:border-slate-700/50 hover:border-emerald-300 dark:hover:border-emerald-700/60 hover:-translate-y-0.5'}">
-                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0"
-                        ${checked ? 'checked' : ''} onchange="togglePreRace('${key}', this.checked)">
+                <label class="flex items-center gap-3 p-3 rounded-2xl border transition-all duration-200 cursor-pointer ${checked ? 'bg-emerald-500/10 border-emerald-500/35 shadow-sm' : 'bg-slate-100/60 dark:bg-white/5 border-slate-200/70 dark:border-white/10 hover:border-amber-400/50 hover:-translate-y-0.5'}">
+                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0" ${checked ? 'checked' : ''} onchange="togglePreRace('${key}', this.checked)">
                     <div class="min-w-0 leading-tight">
                         <span class="block text-xs font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${item.label}</span>
                         <span class="block khmer-text text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${item.kh}</span>
@@ -1980,20 +1746,13 @@
             }).join("");
         }
 
-        function togglePreRace(id, checked) {
-            if (checked) preRaceMap[id] = true; else delete preRaceMap[id];
-            savePreRace();
-            renderPreRaceChecklist();
-        }
+        function togglePreRace(id, checked) { if (checked) preRaceMap[id] = true; else delete preRaceMap[id]; savePreRace(); renderPreRaceChecklist(); }
 
         function renderPhaseTabs() {
             const tabs = [...phases.map(p => ({ id: p.id, label: `${p.name} (${p.range.replace('Week ', 'W')})` })), { id: "all", label: "All 50 Weeks" }];
             document.getElementById("phase-tabs").innerHTML = tabs.map(t => {
                 const isActive = activeTab === t.id;
-                return `<button onclick="selectTab(${typeof t.id === 'string' ? `'${t.id}'` : t.id})"
-                    class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition border active:scale-95 ${isActive
-                        ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm dark:bg-emerald-600 dark:border-emerald-600'
-                        : 'bg-white text-slate-600 border-slate-200/80 hover:border-emerald-300 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800'}">${t.label}</button>`;
+                return `<button onclick="selectTab(${typeof t.id === 'string' ? `'${t.id}'` : t.id})" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition border active:scale-95 ${isActive ? 'bg-emerald-700 text-white border-emerald-700 shadow-md dark:bg-emerald-600 dark:border-emerald-600' : 'bg-white text-slate-600 border-slate-200/80 hover:border-amber-400/60 dark:bg-white/5 dark:text-slate-300 dark:border-white/10'}">${t.label}</button>`;
             }).join("");
         }
 
@@ -2006,131 +1765,73 @@
             const filtered = activeTab === "all" ? weeksData : weeksData.filter(w => w.p === activeTab);
 
             if (activeTab === "all") {
-                banner.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><h3 class="font-bold text-base text-slate-900 dark:text-white">All 50 Weeks — Two-Race Overview</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">21 Dec 2026 – 5 Dec 2027 • Race 1: Angkor Empire (W33) • Race 2: Angkor Wat (W50)</p></div><span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 w-fit">2 × 21.1 KM</span></div>`;
+                banner.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><h3 class="font-bold text-base text-slate-900 dark:text-white">All 50 Weeks — Two-Race Overview</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">21 Dec 2026 – 5 Dec 2027 • Race 1: Angkor Empire (W33) • Race 2: Angkor Wat (W50)</p></div><span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 w-fit">2 × 21.1 KM</span></div>`;
             } else {
                 const p = phases.find(x => x.id === activeTab);
                 banner.innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
                         <div class="lg:col-span-8 space-y-1.5">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">${p.range}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">${p.range}</span>
                                 <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${p.dates}</span>
                             </div>
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${p.name}: ${p.title}</h3>
                             <p class="khmer-text text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">គោលដៅ៖ ${p.goal}</p>
                         </div>
                         <div class="lg:col-span-4 flex flex-wrap gap-2 lg:justify-end">
-                            ${p.paces.map(pc => `<span class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200">${pc}</span>`).join("")}
+                            ${p.paces.map(pc => `<span class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[11px] font-semibold text-slate-700 dark:text-slate-200">${pc}</span>`).join("")}
                         </div>
                     </div>`;
             }
 
             mobileCards.innerHTML = filtered.map(row => {
-                const sum = row.monKm + row.wedKm + row.friKm;
-                const totalKm = sum.toFixed(sum % 1 ? 1 : 0);
+                const sum = row.monKm + row.wedKm + row.friKm, totalKm = sum.toFixed(sum % 1 ? 1 : 0);
                 const kMon = `w${row.w}_mon`, kWed = `w${row.w}_wed`, kFri = `w${row.w}_fri`;
-                const isRaceWeek = isRaceWeekNum(row.w);
-                const totalCount = isRaceWeek ? 2 : 3;
+                const isRaceWeek = isRaceWeekNum(row.w), totalCount = isRaceWeek ? 2 : 3;
                 const doneCount = (completedMap[kMon] ? 1 : 0) + (completedMap[kWed] ? 1 : 0) + (!isRaceWeek && completedMap[kFri] ? 1 : 0);
-                const isAllDone = doneCount === totalCount;
-                const weekPct = Math.round((doneCount / totalCount) * 100);
-
+                const isAllDone = doneCount === totalCount, weekPct = Math.round((doneCount / totalCount) * 100);
                 return `
-                    <div id="week-card-${row.w}" class="surface-card rounded-2xl border ${isAllDone ? 'border-emerald-400/80 dark:border-emerald-700/80' : (isRaceWeek ? 'border-amber-400/80 dark:border-amber-600/80' : '')} p-4 transition">
+                    <div id="week-card-${row.w}" class="surface-card rounded-2xl border ${isAllDone ? 'border-emerald-400/80 dark:border-emerald-600/80' : (isRaceWeek ? 'border-amber-400/80 dark:border-amber-500/80' : '')} p-4 transition">
                         <div class="flex items-center justify-between mb-2.5">
                             <div class="flex items-center gap-2.5">
-                                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold tabular-nums shadow-sm ${isRaceWeek ? 'bg-amber-400 text-slate-950' : (isAllDone ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100')}">W${row.w}</span>
+                                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold tabular-nums shadow-sm ${isRaceWeek ? 'bg-amber-400 text-slate-950' : (isAllDone ? 'bg-emerald-600 text-white' : 'bg-obsidian-950 text-white dark:bg-white/15')}">W${row.w}</span>
                                 <div>
                                     <span class="block text-xs font-bold text-slate-800 dark:text-slate-100 tabular-nums">~${totalKm} km ${isRaceWeek ? '• Race Wk' : ''}</span>
                                     <span class="block text-[10px] font-semibold text-slate-400 tabular-nums">${doneCount}/${totalCount} completed</span>
                                 </div>
                             </div>
-                            <button type="button" onclick="openInfoSheet('Week ${row.w} Note', '${escapeAttr(row.note)}')"
-                                class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-500 flex items-center justify-center active:scale-90 transition"><span class="text-xs font-bold">ⓘ</span></button>
+                            <button type="button" onclick="openInfoSheet('Week ${row.w} Note', '${escapeAttr(row.note)}')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-slate-500 flex items-center justify-center active:scale-90 transition"><span class="text-xs font-bold">ⓘ</span></button>
                         </div>
-                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3">
-                            <div class="h-full rounded-full transition-all duration-300 ${isAllDone ? 'bg-emerald-500' : 'bg-emerald-400/80'}" style="width: ${weekPct}%"></div>
-                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-200/60 dark:bg-white/10 overflow-hidden mb-3"><div class="h-full rounded-full transition-all duration-300 ${isAllDone ? 'bg-emerald-500' : 'bg-emerald-400/80'}" style="width: ${weekPct}%"></div></div>
                         <div class="space-y-2">
-                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kMon] ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : 'bg-slate-50 dark:bg-slate-800/40'} cursor-pointer">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0" ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)">
-                                    <span class="text-xs font-semibold ${completedMap[kMon] ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'} truncate">${row.mon}</span>
-                                </div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Mon</span>
-                            </label>
-                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kWed] ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : 'bg-slate-50 dark:bg-slate-800/40'} cursor-pointer">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0" ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)">
-                                    <span class="text-xs font-semibold ${completedMap[kWed] ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'} truncate">${row.wed}</span>
-                                </div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0">Wed</span>
-                            </label>
-                            ${isRaceWeek ? `<div class="flex items-center justify-between p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50"><span class="text-xs font-bold text-amber-800 dark:text-amber-300">🏁 ${row.raceLabel}</span><span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Race</span></div>` : `
-                                <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kFri] ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : 'bg-emerald-50/40 dark:bg-emerald-950/15'} cursor-pointer">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-emerald-400/70 dark:border-emerald-700 appearance-none shrink-0" ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)">
-                                        <span class="text-xs font-bold ${completedMap[kFri] ? 'line-through text-slate-400' : 'text-emerald-700 dark:text-emerald-400'} truncate">${row.fri}</span>
-                                    </div>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0">Fri Long</span>
-                                </label>`}
+                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kMon] ? 'bg-emerald-500/10' : 'bg-slate-100/60 dark:bg-white/5'} cursor-pointer"><div class="flex items-center gap-3 min-w-0"><input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0" ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)"><span class="text-xs font-semibold ${completedMap[kMon] ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'} truncate">${row.mon}</span></div><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Mon</span></label>
+                            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kWed] ? 'bg-emerald-500/10' : 'bg-slate-100/60 dark:bg-white/5'} cursor-pointer"><div class="flex items-center gap-3 min-w-0"><input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none shrink-0" ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)"><span class="text-xs font-semibold ${completedMap[kWed] ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'} truncate">${row.wed}</span></div><span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0">Wed</span></label>
+                            ${isRaceWeek ? `<div class="flex items-center justify-between p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25"><span class="text-xs font-bold text-amber-800 dark:text-amber-300">🏁 ${row.raceLabel}</span><span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Race</span></div>` : `<label class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${completedMap[kFri] ? 'bg-emerald-500/10' : 'bg-emerald-500/5'} cursor-pointer"><div class="flex items-center gap-3 min-w-0"><input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-emerald-400/70 dark:border-emerald-700 appearance-none shrink-0" ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)"><span class="text-xs font-bold ${completedMap[kFri] ? 'line-through text-slate-400' : 'text-emerald-700 dark:text-emerald-400'} truncate">${row.fri}</span></div><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0">Fri Long</span></label>`}
                         </div>
                     </div>`;
             }).join("");
 
             tbody.innerHTML = filtered.map((row, idx) => {
-                const sum = row.monKm + row.wedKm + row.friKm;
-                const totalKm = sum.toFixed(sum % 1 ? 1 : 0);
+                const sum = row.monKm + row.wedKm + row.friKm, totalKm = sum.toFixed(sum % 1 ? 1 : 0);
                 const kMon = `w${row.w}_mon`, kWed = `w${row.w}_wed`, kFri = `w${row.w}_fri`;
                 const isRaceWeek = isRaceWeekNum(row.w);
                 const isAllDone = completedMap[kMon] && completedMap[kWed] && (isRaceWeek || completedMap[kFri]);
-                const zebra = idx % 2 === 1 ? 'bg-slate-50/50 dark:bg-slate-800/15' : '';
-                const rowBg = isRaceWeek
-                    ? 'bg-amber-50/60 dark:bg-amber-950/20 border-l-amber-500'
-                    : (isAllDone ? 'bg-emerald-50/45 dark:bg-emerald-950/20 border-l-emerald-500' : `${zebra} border-l-transparent`);
-
+                const zebra = idx % 2 === 1 ? 'bg-slate-100/40 dark:bg-white/[0.02]' : '';
+                const rowBg = isRaceWeek ? 'bg-amber-500/10 border-l-amber-500' : (isAllDone ? 'bg-emerald-500/10 border-l-emerald-500' : `${zebra} border-l-transparent`);
                 return `
-                    <tr id="week-row-${row.w}" class="${rowBg} hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition border-l-4">
-                        <td class="py-4 px-5 font-extrabold text-slate-900 dark:text-white tabular-nums">
-                            <span class="inline-flex items-center gap-1.5">W${row.w} ${isAllDone ? '<span class="text-xs text-emerald-600 dark:text-emerald-400">✓</span>' : ''}</span>
-                        </td>
-                        <td class="py-4 px-4">
-                            <label class="inline-flex items-center gap-3 cursor-pointer select-none">
-                                <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0" ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)">
-                                <span class="text-sm ${completedMap[kMon] ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${row.mon}</span>
-                            </label>
-                        </td>
-                        <td class="py-4 px-4">
-                            <label class="inline-flex items-center gap-3 cursor-pointer select-none">
-                                <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0" ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)">
-                                <span class="text-sm font-medium ${completedMap[kWed] ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${row.wed}</span>
-                            </label>
-                        </td>
-                        <td class="py-4 px-4">
-                            ${isRaceWeek ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold">🏁 ${row.raceLabel}</span>` : `
-                                <label class="inline-flex items-center gap-3 cursor-pointer select-none">
-                                    <input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-emerald-400/70 dark:border-emerald-700 appearance-none cursor-pointer shrink-0" ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)">
-                                    <span class="text-sm font-semibold ${completedMap[kFri] ? 'line-through text-slate-400' : 'text-emerald-700 dark:text-emerald-400'}">${row.fri}</span>
-                                </label>`}
-                        </td>
+                    <tr id="week-row-${row.w}" class="${rowBg} hover:bg-slate-100/80 dark:hover:bg-white/5 transition border-l-4">
+                        <td class="py-4 px-5 font-extrabold text-slate-900 dark:text-white tabular-nums"><span class="inline-flex items-center gap-1.5">W${row.w} ${isAllDone ? '<span class="text-xs text-emerald-600 dark:text-emerald-400">✓</span>' : ''}</span></td>
+                        <td class="py-4 px-4"><label class="inline-flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0" ${completedMap[kMon] ? 'checked' : ''} onchange="toggleWorkout('${kMon}', this.checked)"><span class="text-sm ${completedMap[kMon] ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${row.mon}</span></label></td>
+                        <td class="py-4 px-4"><label class="inline-flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer shrink-0" ${completedMap[kWed] ? 'checked' : ''} onchange="toggleWorkout('${kWed}', this.checked)"><span class="text-sm font-medium ${completedMap[kWed] ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${row.wed}</span></label></td>
+                        <td class="py-4 px-4">${isRaceWeek ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">🏁 ${row.raceLabel}</span>` : `<label class="inline-flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" class="workout-check w-5 h-5 rounded-md border-2 border-emerald-400/70 dark:border-emerald-700 appearance-none cursor-pointer shrink-0" ${completedMap[kFri] ? 'checked' : ''} onchange="toggleWorkout('${kFri}', this.checked)"><span class="text-sm font-semibold ${completedMap[kFri] ? 'line-through text-slate-400' : 'text-emerald-700 dark:text-emerald-400'}">${row.fri}</span></label>`}</td>
                         <td class="py-4 px-4 text-right font-bold text-sm tabular-nums text-slate-700 dark:text-slate-200">~${totalKm} km</td>
-                        <td class="py-4 px-4 text-center">
-                            <span class="tooltip-trigger text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400" tabindex="0">
-                                <span class="text-xs font-bold">ⓘ</span>
-                                <span class="tooltip-content khmer-text text-xs leading-relaxed bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 rounded-xl shadow-xl border border-slate-700">${row.note}</span>
-                            </span>
-                        </td>
+                        <td class="py-4 px-4 text-center"><span class="tooltip-trigger text-slate-400 hover:text-emerald-600 dark:hover:text-amber-300" tabindex="0"><span class="text-xs font-bold">ⓘ</span><span class="tooltip-content khmer-text text-xs leading-relaxed bg-obsidian-950 text-white px-3 py-2 rounded-xl shadow-xl border border-white/15">${row.note}</span></span></td>
                     </tr>`;
             }).join("");
             refreshRevealTargets();
         }
 
-        function toggleWorkout(key, checked) {
-            if (checked) completedMap[key] = true; else delete completedMap[key];
-            syncPlanRunToHistory(key, checked);
-            saveProgress();
-            renderPlanTable();
-        }
+        function toggleWorkout(key, checked) { if (checked) completedMap[key] = true; else delete completedMap[key]; syncPlanRunToHistory(key, checked); saveProgress(); renderPlanTable(); }
 
         function updateStats() {
             let totalWorkouts = 0, doneWorkouts = 0, totalKmPlan = 0, doneKm = 0, highestPhase = 1, activeWeeks = 0;
@@ -2146,7 +1847,6 @@
                 }
                 if (weekDone) activeWeeks++;
             });
-
             const pct = totalWorkouts ? Math.round((doneWorkouts / totalWorkouts) * 100) : 0;
             document.getElementById("stat-percent").textContent = `${pct}%`;
             document.getElementById("stat-progress-bar").style.width = `${pct}%`;
@@ -2157,10 +1857,8 @@
             document.getElementById("stat-km-total").textContent = `/ ${Math.round(totalKmPlan)} KM`;
             document.getElementById("stat-streak").textContent = activeWeeks;
             document.getElementById("stat-streak-label").textContent = activeWeeks > 0 ? `បន្តភាពទៀងទាត់បាន ${activeWeeks} សប្ដាហ៍!` : "ចាប់ផ្ដើមសប្ដាហ៍ទី 1 ថ្ងៃនេះ!";
-
             const pObj = phases.find(p => p.id === highestPhase);
             document.getElementById("stat-phase").textContent = `${pObj.name}: ${pObj.title}`;
-
             const next = getNextIncompleteWorkout();
             if (next) {
                 document.getElementById("hero-current-week-badge").textContent = `Week ${next.week} • Jump`;
@@ -2173,35 +1871,11 @@
 
         function renderChart() {
             const canvas = document.getElementById("kmChart");
-            if (!canvas) return;
-            if (typeof Chart === "undefined") {
-                canvas.hidden = true;
-                const wrapper = canvas.parentElement;
-                let fallback = wrapper.querySelector("[data-chart-fallback]");
-                if (!fallback) {
-                    fallback = document.createElement("div");
-                    fallback.setAttribute("data-chart-fallback", "true");
-                    fallback.setAttribute("role", "img");
-                    fallback.setAttribute("aria-label", "Weekly planned and completed running distance chart");
-                    fallback.className = "absolute inset-0 flex items-end gap-[2px] px-1 pt-3 pb-6";
-                    wrapper.appendChild(fallback);
-                }
-                const maxKm = Math.max(1, ...weeksData.map(w => w.monKm + w.wedKm + w.friKm));
-                fallback.innerHTML = weeksData.map(w => {
-                    const done = (completedMap[`w${w.w}_mon`] ? w.monKm : 0) + (completedMap[`w${w.w}_wed`] ? w.wedKm : 0) + (!isRaceWeekNum(w.w) && completedMap[`w${w.w}_fri`] ? w.friKm : 0);
-                    const planned = w.monKm + w.wedKm + (isRaceWeekNum(w.w) ? 0 : w.friKm);
-                    const height = Math.max(5, planned / maxKm * 100);
-                    const doneHeight = done / Math.max(planned, 1) * 100;
-                    const bgClass = isRaceWeekNum(w.w) ? "bg-amber-300 dark:bg-amber-500/60" : "bg-emerald-100 dark:bg-emerald-950/70";
-                    return `<div title="Week ${w.w}: ${done.toFixed(1)} / ${planned.toFixed(1)} KM" class="relative flex-1 h-full min-w-0 flex items-end"><div class="relative w-full rounded-t-sm ${bgClass}" style="height:${height}%"><div class="absolute bottom-0 left-0 right-0 rounded-t-sm bg-emerald-500" style="height:${doneHeight}%"></div></div></div>`;
-                }).join("");
-                return;
-            }
-            canvas.hidden = false;
+            if (!canvas || typeof Chart === "undefined") return;
             const ctx = canvas.getContext("2d");
             const isDark = document.documentElement.classList.contains("dark");
-            const gridColor = isDark ? "rgba(148,163,184,0.12)" : "rgba(148,163,184,0.2)";
-            const textColor = isDark ? "#94a3b8" : "#64748b";
+            const gridColor = isDark ? "rgba(255,255,255,0.06)" : "rgba(13,31,24,0.07)";
+            const textColor = isDark ? "#94a3b8" : "#5e6d66";
             if (kmChartInstance) kmChartInstance.destroy();
 
             const completedData = weeksData.map(w => {
@@ -2211,27 +1885,17 @@
                 if (!isRaceWeekNum(w.w) && completedMap[`w${w.w}_fri`]) km += w.friKm;
                 return +km.toFixed(1);
             });
-
-            const remainingData = weeksData.map((w, i) => {
-                const total = +(w.monKm + w.wedKm + w.friKm).toFixed(1);
-                return Math.max(0, +(total - completedData[i]).toFixed(1));
-            });
+            const remainingData = weeksData.map((w, i) => Math.max(0, +((w.monKm + w.wedKm + w.friKm) - completedData[i]).toFixed(1)));
 
             kmChartInstance = new Chart(ctx, {
                 type: "bar",
                 data: {
                     labels: weeksData.map(w => isRaceWeekNum(w.w) ? `🏁W${w.w}` : `W${w.w}`),
                     datasets: [
-                        { label: "Completed KM", data: completedData, backgroundColor: "#10b981", borderRadius: 4, stack: "vol" },
+                        { label: "Completed KM", data: completedData, backgroundColor: "#10b981", borderRadius: 5, stack: "vol" },
                         {
-                            label: "Planned / Remaining KM",
-                            data: remainingData,
-                            backgroundColor: weeksData.map(w => {
-                                if (isRaceWeekNum(w.w)) return "#f59e0b";
-                                return phases.find(p => p.id === w.p).color + (isDark ? "66" : "80");
-                            }),
-                            borderRadius: 4,
-                            stack: "vol"
+                            label: "Planned / Remaining KM", data: remainingData, borderRadius: 5, stack: "vol",
+                            backgroundColor: weeksData.map(w => isRaceWeekNum(w.w) ? "#f59e0b" : phases.find(p => p.id === w.p).color + (isDark ? "66" : "88"))
                         }
                     ]
                 },
@@ -2242,11 +1906,7 @@
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
-                                title: (items) => {
-                                    const idx = items[0].dataIndex;
-                                    const w = weeksData[idx];
-                                    return isRaceWeekNum(w.w) ? `Week ${w.w} — ${w.raceLabel}` : `Week ${w.w} (Phase ${w.p})`;
-                                },
+                                title: (items) => { const w = weeksData[items[0].dataIndex]; return isRaceWeekNum(w.w) ? `Week ${w.w} — ${w.raceLabel}` : `Week ${w.w} (Phase ${w.p})`; },
                                 footer: (items) => `Total: ${items.reduce((a, b) => a + b.parsed.y, 0).toFixed(1)} KM`
                             }
                         }
@@ -2261,14 +1921,11 @@
 
         function exportProgress() {
             const payload = { app: "Angkor Dual 21.1KM 2027 - YIM KLOK", exportedAt: new Date().toISOString(), completedMap, preRaceMap, runHistory, athleteProfile };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url; a.download = "angkor-dual-21k-2027-progress.json";
+            const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+            const a = document.createElement("a"); a.href = url; a.download = "angkor-dual-21k-2027-progress.json";
             document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
             showToast("✓ បាន Export ឯកសារ Backup");
         }
-
         function importProgress(event) {
             const file = event.target.files?.[0];
             if (!file) return;
@@ -2288,44 +1945,24 @@
 
         function selectCountdownRace(raceId) {
             selectedCountdownRace = raceId;
-            const t1 = document.getElementById("cd-tab-r1");
-            const t2 = document.getElementById("cd-tab-r2");
-            const activeCls = "bg-amber-400 text-slate-950 shadow-sm";
-            const inactiveCls = "text-emerald-100 hover:text-white";
-            t1.className = `px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${raceId === 1 ? activeCls : inactiveCls}`;
-            t2.className = `px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${raceId === 2 ? activeCls : inactiveCls}`;
+            const activeCls = "bg-amber-400 text-slate-950 shadow-sm", inactiveCls = "text-emerald-100 hover:text-white";
+            document.getElementById("cd-tab-r1").className = `px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${raceId === 1 ? activeCls : inactiveCls}`;
+            document.getElementById("cd-tab-r2").className = `px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${raceId === 2 ? activeCls : inactiveCls}`;
             updateCountdown();
         }
-
-        function getDaysLeft(iso) {
-            const target = new Date(iso).getTime();
-            const diff = Math.max(0, target - Date.now());
-            return Math.floor(diff / (1000 * 60 * 60 * 24));
-        }
-
+        function getDaysLeft(iso) { return Math.floor(Math.max(0, new Date(iso).getTime() - Date.now()) / (1000 * 60 * 60 * 24)); }
         function updateCountdown() {
-            const now = Date.now();
-            const d1 = getDaysLeft(RACES[1].dateIso);
-            const d2 = getDaysLeft(RACES[2].dateIso);
-
-            const r1Ms = new Date(RACES[1].dateIso).getTime();
-            const nextRaceLabel = r1Ms > now ? `R1: ${d1}d left` : `R2: ${d2}d left`;
-            document.getElementById("nav-countdown").textContent = nextRaceLabel;
+            const now = Date.now(), d1 = getDaysLeft(RACES[1].dateIso), d2 = getDaysLeft(RACES[2].dateIso);
+            document.getElementById("nav-countdown").textContent = new Date(RACES[1].dateIso).getTime() > now ? `R1: ${d1}d left` : `R2: ${d2}d left`;
             document.getElementById("cd-mini-r1").innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> Empire 21.1K: ${d1}d`;
             document.getElementById("cd-mini-r2").innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Angkor Wat 21.1K: ${d2}d`;
-
             const activeRace = RACES[selectedCountdownRace];
             document.getElementById("cd-race-date-label").textContent = activeRace.dateLabel;
-            const raceDate = new Date(activeRace.dateIso).getTime();
-            const diff = Math.max(0, raceDate - now);
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / (1000 * 60)) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-            document.getElementById("cd-days").textContent = String(days).padStart(3, "0");
-            document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-            document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-            document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+            const diff = Math.max(0, new Date(activeRace.dateIso).getTime() - now);
+            document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(3, "0");
+            document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+            document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+            document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
         }
 
         function initTheme() {
@@ -2344,109 +1981,56 @@
                 renderChart();
             });
         }
-
         function initScrollProgress() {
             window.addEventListener("scroll", () => {
                 const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
-                document.getElementById("scroll-progress").style.width = `${pct}%`;
+                document.getElementById("scroll-progress").style.width = `${docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0}%`;
             }, { passive: true });
         }
-
         function refreshRevealTargets() {
             if (!revealObserver) return;
-            const targets = document.querySelectorAll('main > section, #best-records-grid > div, #plan-cards-mobile > div');
-            targets.forEach(el => {
+            document.querySelectorAll('main > section, #best-records-grid > div, #plan-cards-mobile > div').forEach(el => {
                 if (el.dataset.revealBound === "true") return;
-                el.dataset.revealBound = "true";
-                el.setAttribute("data-reveal", "");
-                revealObserver.observe(el);
+                el.dataset.revealBound = "true"; el.setAttribute("data-reveal", ""); revealObserver.observe(el);
             });
         }
-
         function initMotionEffects() {
             const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const targets = document.querySelectorAll('main > section, #best-records-grid > div, #plan-cards-mobile > div');
-            if (reduceMotion || !("IntersectionObserver" in window)) {
-                targets.forEach(el => el.classList.add("is-visible"));
-                return;
-            }
+            if (reduceMotion || !("IntersectionObserver" in window)) { targets.forEach(el => el.classList.add("is-visible")); return; }
             document.documentElement.classList.add("motion-ready");
             revealObserver = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); } });
             }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
             refreshRevealTargets();
         }
-
         function initOverlayKeyboardSupport() {
             window.addEventListener("keydown", event => {
                 if (event.key === "Escape") {
-                    const modal = document.getElementById("custom-modal");
-                    const sheet = document.getElementById("info-sheet");
-                    if (!modal.classList.contains("hidden")) closeModal();
-                    else if (!sheet.classList.contains("hidden")) closeInfoSheet();
-                }
-                const modal = document.getElementById("custom-modal");
-                if (event.key === "Tab" && !modal.classList.contains("hidden")) {
-                    const focusables = [...modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')];
-                    if (!focusables.length) return;
-                    const first = focusables[0], last = focusables[focusables.length - 1];
-                    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-                    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+                    if (!document.getElementById("custom-modal").classList.contains("hidden")) closeModal();
+                    else if (!document.getElementById("info-sheet").classList.contains("hidden")) closeInfoSheet();
                 }
             });
-
-            const panel = document.getElementById("info-sheet-panel");
-            let startY = 0;
-            panel.addEventListener("touchstart", event => {
-                startY = event.touches[0].clientY;
-            }, { passive: true });
-            panel.addEventListener("touchend", event => {
-                const deltaY = event.changedTouches[0].clientY - startY;
-                if (deltaY > 110 && panel.scrollTop <= 0) closeInfoSheet();
-            }, { passive: true });
         }
 
         document.getElementById("reset-progress-btn").addEventListener("click", () => {
-            openModal(
-                "Reset Training Progress?",
+            openModal("Reset Training Progress?",
                 `<p class="khmer-text text-sm text-slate-600 dark:text-slate-300">តើអ្នកប្រាកដជាចង់លុបវឌ្ឍនភាពហ្វឹកហាត់ទាំងអស់មែនទេ? (កំណត់ត្រារត់ដែលកើតពី Plan នឹងត្រូវលុបចេញផងដែរ)</p>`,
-                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/10 transition">Cancel</button>
                  <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 transition">Yes, Reset</button>`
             );
         });
-
         function confirmResetProgress() {
-            completedMap = {};
-            runHistory = runHistory.filter(r => !r.sourceKey);
-            saveRuns();
-            saveProgress();
-            renderPlanTable();
-            closeModal();
-            showToast("បាន Reset ទិន្នន័យរួចរាល់");
+            completedMap = {}; runHistory = runHistory.filter(r => !r.sourceKey);
+            saveRuns(); saveProgress(); renderPlanTable(); closeModal(); showToast("បាន Reset ទិន្នន័យរួចរាល់");
         }
 
         window.addEventListener("DOMContentLoaded", () => {
-            initTheme();
-            initScrollProgress();
-            initDynamicNav();
-            renderAthleteCard();
-            renderPaceGuide();
-            renderWeeklySchedule();
-            renderRaceWeekSection();
-            renderPhaseTabs();
-            renderPlanTable();
-            updateStats();
-            renderChart();
-            initMotionEffects();
-            initOverlayKeyboardSupport();
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
+            initTheme(); initScrollProgress(); initDynamicNav();
+            renderAthleteCard(); renderPaceGuide(); renderWeeklySchedule();
+            renderRaceWeekSection(); renderPhaseTabs(); renderPlanTable();
+            updateStats(); renderChart(); initMotionEffects();
+            initOverlayKeyboardSupport(); updateCountdown(); setInterval(updateCountdown, 1000);
         });
     </script>
 </body>
